@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,23 +19,15 @@
     --border:#e9e7ef;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-html{
-    scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
     font-family:Arial,sans-serif;
     background:var(--background);
     color:var(--text);
 }
-
-/* NAVIGATION */
 
 header{
     background:white;
@@ -81,8 +72,6 @@ nav{
     color:var(--secondary);
     font-weight:bold;
 }
-
-/* HERO */
 
 .hero{
     background:white;
@@ -144,20 +133,14 @@ nav{
     color:white;
 }
 
-.btn-primary:hover{
-    background:var(--secondary);
-}
+.btn-primary:hover{background:var(--secondary)}
 
 .btn-outline{
     border:1px solid var(--primary);
     color:var(--primary);
 }
 
-.btn-outline:hover{
-    background:#f1edf8;
-}
-
-/* SECTIONS */
+.btn-outline:hover{background:#f1edf8}
 
 .container{
     max-width:1150px;
@@ -181,8 +164,6 @@ nav{
     font-size:14px;
     line-height:1.8;
 }
-
-/* CARTES */
 
 .cards{
     display:grid;
@@ -229,8 +210,6 @@ nav{
     font-size:14px;
     font-weight:bold;
 }
-
-/* GALERIE */
 
 .gallery{
     background:white;
@@ -300,13 +279,9 @@ nav{
     font-size:14px;
 }
 
-.slide-controls button:hover{
-    background:var(--secondary);
-}
+.slide-controls button:hover{background:var(--secondary)}
 
-.slide-controls .play{
-    background:var(--blue);
-}
+.slide-controls .play{background:var(--blue)}
 
 .gallery-link{
     display:inline-block;
@@ -316,8 +291,6 @@ nav{
     font-size:14px;
     font-weight:bold;
 }
-
-/* HISTOIRE */
 
 .history{
     max-width:800px;
@@ -338,8 +311,6 @@ nav{
     line-height:2;
 }
 
-/* FOOTER */
-
 footer{
     background:var(--primary);
     color:white;
@@ -358,20 +329,10 @@ footer .copyright{
     font-size:12px;
 }
 
-/* RESPONSIVE */
-
 @media(max-width:850px){
-    .cards{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .hero h1{
-        font-size:40px;
-    }
-
-    .slideshow{
-        height:420px;
-    }
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:40px}
+    .slideshow{height:420px}
 }
 
 @media(max-width:600px){
@@ -385,29 +346,17 @@ footer .copyright{
         gap:15px;
     }
 
-    .nav-links a{
-        font-size:12px;
-    }
+    .nav-links a{font-size:12px}
 
-    .hero{
-        padding:70px 20px;
-    }
+    .hero{padding:70px 20px}
 
-    .hero h1{
-        font-size:32px;
-    }
+    .hero h1{font-size:32px}
 
-    .hero p{
-        font-size:14px;
-    }
+    .hero p{font-size:14px}
 
-    .cards{
-        grid-template-columns:1fr;
-    }
+    .cards{grid-template-columns:1fr}
 
-    .slideshow{
-        height:300px;
-    }
+    .slideshow{height:300px}
 }
 </style>
 </head>
@@ -420,15 +369,12 @@ footer .copyright{
 
     <div class="nav-links">
         <a href="index.html" class="active">Accueil</a>
-        <a href="promotion.html">Promotion</a>
-        <a href="personalites.html">Personnalités</a>
+        <a href="personnalites.html">Personnalités</a>
         <a href="galerie.html">Galerie</a>
         <a href="events.html">Événements</a>
     </div>
 </nav>
 </header>
-
-<!-- ACCUEIL -->
 
 <section class="hero">
 
@@ -453,8 +399,8 @@ footer .copyright{
     </p>
 
     <div class="buttons">
-        <a href="promotion.html" class="btn btn-primary">
-            Découvrir notre promotion
+        <a href="personnalites.html" class="btn btn-primary">
+            Découvrir nos personnalités
         </a>
 
         <a href="galerie.html" class="btn btn-outline">
@@ -464,28 +410,26 @@ footer .copyright{
 
 </section>
 
-<!-- ESPACES DU SITE -->
-
 <main class="container">
 
     <div class="section-title">
         <h2>Notre univers</h2>
         <p>
-            Plusieurs pages pour raconter les différentes
-            facettes de notre aventure universitaire.
+            Découvrez les personnes et les moments
+            qui composent notre aventure universitaire.
         </p>
     </div>
 
     <div class="cards">
 
         <article class="card">
-            <div class="card-number">01 — PROMOTION</div>
+            <div class="card-number">01 — ÉTUDIANTS</div>
             <h3>Nos étudiants</h3>
             <p>
-                Découvrir les 41 étudiants qui composent
+                Découvrez les 41 étudiants qui composent
                 notre promotion AG II.
             </p>
-            <a href="promotion.html">Découvrir la promotion →</a>
+            <a href="personnalites.html">Découvrir les étudiants →</a>
         </article>
 
         <article class="card">
@@ -496,14 +440,14 @@ footer .copyright{
                 des qualités et des comportements qui rendent
                 chacun unique.
             </p>
-            <a href="personalites.html">Découvrir les portraits →</a>
+            <a href="personnalites.html">Découvrir les portraits →</a>
         </article>
 
         <article class="card">
             <div class="card-number">03 — PHOTOGRAPHIES</div>
             <h3>Notre galerie</h3>
             <p>
-                Retrouver les photographies de notre parcours,
+                Retrouvez les photographies de notre parcours,
                 les moments partagés et les souvenirs
                 de notre promotion.
             </p>
@@ -513,8 +457,6 @@ footer .copyright{
     </div>
 
 </main>
-
-<!-- DIAPORAMA -->
 
 <section class="gallery">
 
@@ -553,8 +495,6 @@ footer .copyright{
 
 </section>
 
-<!-- NOTRE HISTOIRE -->
-
 <section class="history">
 
     <h2>Une aventure commune</h2>
@@ -585,7 +525,6 @@ footer .copyright{
 </footer>
 
 <script>
-
 let photos = [];
 let currentSlide = 0;
 let playing = true;
@@ -596,10 +535,7 @@ const currentPhoto = document.getElementById("currentPhoto");
 const totalPhotos = document.getElementById("totalPhotos");
 const playButton = document.getElementById("playButton");
 
-/* Prépare les chemins possibles */
-
 function getPhotoPaths(filename){
-
     filename = String(filename).trim();
 
     if(filename.startsWith("http://") || filename.startsWith("https://")){
@@ -607,52 +543,35 @@ function getPhotoPaths(filename){
     }
 
     if(filename.startsWith("images/")){
-        return [
-            filename,
-            filename.substring(7)
-        ];
+        return [filename, filename.substring(7)];
     }
 
-    return [
-        filename,
-        "images/" + filename
-    ];
+    return [filename, "images/" + filename];
 }
 
-/* Charge une photo avec plusieurs chemins possibles */
-
 function loadSlideImage(filename){
-
     const paths = getPhotoPaths(filename);
-
     let attempt = 0;
 
     function tryPath(){
-
         const image = new Image();
 
         image.onload = function(){
-
             slide.src = image.src;
             slide.alt = "Souvenir de la promotion AG II";
             slide.style.opacity = "1";
-
         };
 
         image.onerror = function(){
-
             attempt++;
 
             if(attempt < paths.length){
                 tryPath();
             }else{
-
                 slide.removeAttribute("src");
                 slide.alt = "Photographie indisponible";
-
                 console.error("Photo introuvable :", filename);
             }
-
         };
 
         image.src = paths[attempt];
@@ -662,12 +581,8 @@ function loadSlideImage(filename){
     tryPath();
 }
 
-/* Chargement de photos.json */
-
 async function loadPhotos(){
-
     try{
-
         const response = await fetch("./photos.json");
 
         if(!response.ok){
@@ -688,7 +603,6 @@ async function loadPhotos(){
         startSlideshow();
 
     }catch(error){
-
         console.error(error);
 
         document.querySelector(".gallery-description").textContent =
@@ -696,14 +610,10 @@ async function loadPhotos(){
 
         playButton.textContent = "Indisponible";
         playButton.disabled = true;
-
     }
 }
 
-/* Afficher la photo actuelle */
-
 function showSlide(){
-
     if(!photos.length) return;
 
     const photo = photos[currentSlide];
@@ -713,59 +623,40 @@ function showSlide(){
         : photo.src || photo.url || photo.filename || photo.name;
 
     loadSlideImage(filename);
-
     currentPhoto.textContent = currentSlide + 1;
 }
 
-/* Photo suivante */
-
 function nextSlide(){
-
     if(!photos.length) return;
 
     currentSlide = (currentSlide + 1) % photos.length;
-
     showSlide();
 }
-
-/* Photo précédente */
 
 function previousSlide(){
-
     if(!photos.length) return;
 
-    currentSlide =
-        (currentSlide - 1 + photos.length) % photos.length;
-
+    currentSlide = (currentSlide - 1 + photos.length) % photos.length;
     showSlide();
 }
 
-/* Démarrer le diaporama */
-
 function startSlideshow(){
-
     clearInterval(timer);
 
     playing = true;
     playButton.textContent = "Pause";
 
-    timer = setInterval(nextSlide, 5000);
+    timer = setInterval(nextSlide, 1000);
 }
 
-/* Arrêter le diaporama */
-
 function stopSlideshow(){
-
     clearInterval(timer);
 
     playing = false;
     playButton.textContent = "Lecture";
 }
 
-/* Bouton pause / lecture */
-
 function toggleSlideshow(){
-
     if(playing){
         stopSlideshow();
     }else{
@@ -773,10 +664,7 @@ function toggleSlideshow(){
     }
 }
 
-/* Initialisation */
-
 loadPhotos();
-
 </script>
 
 </body>
