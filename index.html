@@ -1,0 +1,962 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Mémoires Agronomie AUC : un espace consacré aux souvenirs, aux étudiants et aux moments marquants de notre promotion.">
+
+  <title>Mémoires | Agronomie AUC</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #14243A;
+      --navy-light: #203752;
+      --gold: #B69A63;
+      --white: #FFFFFF;
+      --gray: #F3F5F7;
+      --text: #343A40;
+      --muted: #77818C;
+      --border: #E5E9ED;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: none;
+      color: var(--navy);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 590px;
+      background:
+        linear-gradient(90deg, rgba(20,36,58,.94), rgba(20,36,58,.50)),
+        url('images/promotion.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.13;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: rgba(255,255,255,.82);
+      font-size: 16px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 25px;
+      background: var(--gold);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: white;
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* BANDEAU DES NOMS */
+
+    .names-section {
+      background: var(--navy);
+      padding: 22px 0;
+      overflow: hidden;
+      color: white;
+    }
+
+    .names-label {
+      text-align: center;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .names-track {
+      display: flex;
+      width: max-content;
+      animation: scrollNames 35s linear infinite;
+    }
+
+    .names-track span {
+      padding: 0 30px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .names-track span::after {
+      content: "•";
+      color: var(--gold);
+      margin-left: 30px;
+    }
+
+    @keyframes scrollNames {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* PRESENTATION */
+
+    .presentation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .presentation-image {
+      height: 430px;
+      background: #E7EAED url('images/photo1.jpg') center/cover no-repeat;
+    }
+
+    .presentation-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 39px;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 22px;
+    }
+
+    .presentation-text p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    /* STATISTIQUES */
+
+    .statistics {
+      background: var(--gray);
+      padding: 55px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 30px;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* GALERIE */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: #E7EAED;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(20,36,58,.7));
+      pointer-events: none;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      z-index: 2;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* VIDEOS */
+
+    .videos-section {
+      background: var(--gray);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .video-card {
+      background: white;
+      border: 1px solid var(--border);
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #111;
+      object-fit: cover;
+    }
+
+    .video-info {
+      padding: 22px;
+    }
+
+    .video-info h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* EVENEMENTS */
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .event-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .event-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .event-date {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .event-card h3 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .event-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CITATION */
+
+    .quote-section {
+      background: var(--navy);
+      text-align: center;
+      color: white;
+      padding: 85px 20px;
+    }
+
+    .quote-section blockquote {
+      max-width: 780px;
+      margin: auto;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(25px, 4vw, 37px);
+      line-height: 1.5;
+    }
+
+    .quote-section p {
+      margin-top: 24px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #101C2B;
+      color: white;
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #AEB8C4;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links h4 {
+      color: white;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 22px;
+      text-align: center;
+      color: #8591A0;
+      font-size: 11px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .presentation-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .presentation-image {
+        height: 320px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 240px 180px 180px;
+      }
+
+      .gallery-item:first-child {
+        grid-row: span 1;
+        grid-column: span 2;
+      }
+
+      .events-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .hero {
+        min-height: 530px;
+      }
+
+      .hero-content {
+        padding: 75px 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .videos-grid,
+      .events-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 150px 150px;
+        gap: 9px;
+      }
+
+      .gallery-item:first-child {
+        grid-column: span 2;
+      }
+
+      .presentation-text h2 {
+        font-size: 32px;
+      }
+
+      .footer-grid {
+        gap: 30px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">
+      MÉMOIRES<span>.</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="promotion.html">Promotion</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="evenements.html">Événements</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      ☰
+    </button>
+
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">Université Américaine des Caraïbes</div>
+
+      <h1>Une promotion.<br>Des souvenirs.<br>Une histoire.</h1>
+
+      <p>
+        Un espace consacré aux moments partagés, aux rencontres,
+        aux expériences et aux souvenirs de la promotion Agronomie.
+      </p>
+
+      <a href="galerie.html" class="btn">Découvrir nos souvenirs</a>
+
+    </div>
+  </div>
+</section>
+
+<!-- NOMS DES ETUDIANTS -->
+
+<div class="names-section">
+
+  <div class="names-label">LES VISAGES DE NOTRE PROMOTION</div>
+
+  <div class="names-track" id="namesTrack">
+
+    <span>Nom de l'étudiant 1</span>
+    <span>Nom de l'étudiant 2</span>
+    <span>Nom de l'étudiant 3</span>
+    <span>Nom de l'étudiant 4</span>
+    <span>Nom de l'étudiant 5</span>
+    <span>Nom de l'étudiant 6</span>
+    <span>Nom de l'étudiant 1</span>
+    <span>Nom de l'étudiant 2</span>
+    <span>Nom de l'étudiant 3</span>
+    <span>Nom de l'étudiant 4</span>
+    <span>Nom de l'étudiant 5</span>
+    <span>Nom de l'étudiant 6</span>
+
+  </div>
+</div>
+
+<!-- PRESENTATION -->
+
+<section>
+  <div class="container presentation-grid">
+
+    <div class="presentation-image"></div>
+
+    <div class="presentation-text">
+
+      <div class="eyebrow">Notre histoire</div>
+
+      <h2>Bien plus qu'une formation universitaire.</h2>
+
+      <p>
+        Chaque parcours universitaire est composé de rencontres,
+        de défis, d'apprentissages et de moments qui méritent
+        d'être conservés.
+      </p>
+
+      <p>
+        Cette plateforme rassemble les souvenirs de notre
+        promotion d'agronomie à l'AUC et témoigne d'une
+        aventure collective.
+      </p>
+
+      <a href="promotion.html" class="text-link">
+        Découvrir la promotion →
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- STATISTIQUES -->
+
+<div class="statistics">
+  <div class="container stats-grid">
+
+    <div>
+      <div class="stat-number">—</div>
+      <div class="stat-label">Étudiants</div>
+    </div>
+
+    <div>
+      <div class="stat-number">—</div>
+      <div class="stat-label">Souvenirs photographiques</div>
+    </div>
+
+    <div>
+      <div class="stat-number">—</div>
+      <div class="stat-label">Moments partagés</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GALERIE -->
+
+<section>
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">En images</div>
+      <h2>Les souvenirs qui nous rassemblent.</h2>
+      <p>
+        Quelques instants de notre parcours, conservés
+        pour les années à venir.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img src="images/photo1.jpg" alt="Souvenir de la promotion">
+        <div class="gallery-caption">Notre parcours</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/photo2.jpg" alt="Moment entre étudiants">
+        <div class="gallery-caption">Nos rencontres</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/photo3.jpg" alt="Activité universitaire">
+        <div class="gallery-caption">Nos activités</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/photo4.jpg" alt="Souvenir universitaire">
+        <div class="gallery-caption">Nos moments</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/photo5.jpg" alt="Souvenir de groupe">
+        <div class="gallery-caption">Notre histoire</div>
+      </div>
+
+    </div>
+
+    <a href="galerie.html" class="text-link" style="margin-top:30px;">
+      Voir toute la galerie →
+    </a>
+
+  </div>
+</section>
+
+<!-- VIDEOS -->
+
+<section class="videos-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">En vidéo</div>
+      <h2>Revivez les moments importants.</h2>
+      <p>
+        Des vidéos pour retrouver l'ambiance et les émotions
+        de notre parcours.
+      </p>
+    </div>
+
+    <div class="videos-grid">
+
+      <article class="video-card">
+        <video controls preload="metadata">
+          <source src="videos/souvenir1.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge cette vidéo.
+        </video>
+
+        <div class="video-info">
+          <h3>Nos souvenirs</h3>
+          <p>Les moments qui ont marqué notre promotion.</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <video controls preload="metadata">
+          <source src="videos/souvenir2.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge cette vidéo.
+        </video>
+
+        <div class="video-info">
+          <h3>Notre aventure</h3>
+          <p>Un regard sur notre expérience universitaire.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <a href="videos.html" class="text-link">Voir toutes les vidéos →</a>
+
+  </div>
+</section>
+
+<!-- EVENEMENTS -->
+
+<section>
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Notre parcours</div>
+      <h2>Les moments qui ont marqué notre histoire.</h2>
+      <p>
+        Les activités, les rencontres et les événements
+        qui ont construit notre expérience collective.
+      </p>
+    </div>
+
+    <div class="events-grid">
+
+      <article class="event-card">
+        <div class="event-date">ÉVÉNEMENT 01</div>
+        <h3>Premières rencontres</h3>
+        <p>
+          Le début d'une aventure universitaire et
+          la découverte de nouvelles personnes.
+        </p>
+      </article>
+
+      <article class="event-card">
+        <div class="event-date">ÉVÉNEMENT 02</div>
+        <h3>Activités académiques</h3>
+        <p>
+          Les expériences et les activités qui ont
+          enrichi notre apprentissage.
+        </p>
+      </article>
+
+      <article class="event-card">
+        <div class="event-date">ÉVÉNEMENT 03</div>
+        <h3>Moments de promotion</h3>
+        <p>
+          Des instants partagés qui resteront
+          dans nos mémoires.
+        </p>
+      </article>
+
+    </div>
+
+    <a href="evenements.html" class="text-link">Explorer les événements →</a>
+
+  </div>
+</section>
+
+<!-- CITATION -->
+
+<div class="quote-section">
+
+  <blockquote>
+    « Les années passent, les chemins changent,
+    mais les souvenirs restent. »
+  </blockquote>
+
+  <p>Mémoires — Agronomie AUC</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">MÉMOIRES.</div>
+        <p>
+          Un espace dédié à la mémoire, aux rencontres
+          et à l'histoire de notre promotion d'agronomie
+          à l'AUC.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="index.html">Accueil</a>
+        <a href="promotion.html">Promotion</a>
+        <a href="galerie.html">Galerie</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Souvenirs</h4>
+        <a href="videos.html">Vidéos</a>
+        <a href="evenements.html">Événements</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> MÉMOIRES — AGRONOMIE AUC.
+      Tous droits réservés.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-label",
+      isOpen ? "Fermer le menu" : "Ouvrir le menu"
+    );
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
+```
