@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +7,7 @@
 <meta name="theme-color" content="#24113f">
 
 <title>Nos personnalités | Mes Souvenirs</title>
-<meta name="description" content="Découvrez les personnalités de notre promotion.">
+<meta name="description" content="Les portraits et personnalités de notre promotion universitaire.">
 
 <style>
 :root{
@@ -24,6 +25,8 @@
     padding:0;
     box-sizing:border-box;
 }
+
+html{scroll-behavior:smooth}
 
 body{
     font-family:Arial,sans-serif;
@@ -134,7 +137,7 @@ nav{
 
 .search-box{
     max-width:500px;
-    margin:30px auto 40px;
+    margin:30px auto 35px;
 }
 
 .search-box input{
@@ -150,6 +153,13 @@ nav{
     border-color:var(--secondary);
 }
 
+.stats{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:30px;
+}
+
 .student-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -162,6 +172,8 @@ nav{
     border-radius:7px;
     padding:25px;
     transition:.2s;
+    display:flex;
+    flex-direction:column;
 }
 
 .student-card:hover{
@@ -189,15 +201,17 @@ nav{
     line-height:1.8;
 }
 
-.student-card .tag{
+.tag{
     display:inline-block;
-    margin-top:17px;
+    align-self:flex-start;
+    margin-top:18px;
     padding:6px 10px;
     background:#f1edf8;
     color:var(--secondary);
     border-radius:4px;
-    font-size:11px;
+    font-size:10px;
     font-weight:bold;
+    letter-spacing:.5px;
 }
 
 .empty{
@@ -218,6 +232,12 @@ footer{
 footer p{
     font-size:13px;
     line-height:1.8;
+}
+
+footer .copyright{
+    color:#c9bdd9;
+    margin-top:10px;
+    font-size:12px;
 }
 
 @media(max-width:850px){
@@ -267,6 +287,7 @@ footer p{
 </header>
 
 <section class="hero">
+
     <div class="hero-label">MES SOUVENIRS</div>
 
     <h1>Nos personnalités</h1>
@@ -278,15 +299,18 @@ footer p{
         des qualités et des façons d'être qui rendent
         chaque personne unique.
     </p>
+
 </section>
 
 <main class="container">
 
     <div class="intro">
         <h2>Découvrez nos portraits</h2>
+
         <p>
-            Chaque étudiant possède sa propre personnalité
-            et apporte quelque chose de particulier à notre histoire.
+            Derrière chaque nom se trouve une personnalité,
+            une manière de penser et une façon particulière
+            de participer à notre histoire commune.
         </p>
     </div>
 
@@ -299,6 +323,8 @@ footer p{
         >
     </div>
 
+    <div class="stats" id="stats"></div>
+
     <div class="student-grid" id="studentGrid"></div>
 
     <div class="empty" id="empty">
@@ -309,7 +335,9 @@ footer p{
 
 <footer>
     <p>MES SOUVENIRS</p>
-    <p>41 étudiants, des personnalités différentes, une histoire commune.</p>
+    <p class="copyright">
+        Des personnalités différentes, une histoire commune.
+    </p>
 </footer>
 
 <script>
@@ -318,207 +346,248 @@ const students = [
 
 {
 name:"JOSEPH Rony Andy Paola",
-description:"Portrait à compléter."
+description:"Je ne le connais pas encore suffisamment pour dresser son portrait.",
+tag:"À DÉCOUVRIR"
 },
 
 {
 name:"JOSEPH Ruth-Mania",
-description:"Portrait à compléter."
+description:"Calme et réservée, elle possède une personnalité discrète. Sa tranquillité fait partie de ce qui la distingue.",
+tag:"CALME ET RÉSERVÉE"
 },
 
 {
 name:"LAGUERRE Ernst",
-description:"Portrait à compléter."
+description:"Très calme, il se distingue par sa tranquillité et sa discrétion dans la salle.",
+tag:"TRÈS CALME"
 },
 
 {
 name:"LALOIRE Mikele",
-description:"Passionné par l'élevage, il possède une expérience pratique dans le domaine animalier. Son intérêt pour l'agronomie se manifeste notamment à travers son attachement à l'élevage."
+description:"Très calme et passionné par l'élevage, il possède un intérêt particulier pour le domaine animalier et l'agriculture pratique.",
+tag:"PASSIONNÉ D'ÉLEVAGE"
 },
 
 {
 name:"LAPEINE Frantzy",
-description:"Portrait à compléter."
+description:"Communicatif et motivant, il aime échanger et contribue à faire grandir l'intérêt pour l'agronomie.",
+tag:"COMMUNICATIF"
 },
 
 {
 name:"LAURENT Adler",
-description:"Portrait à compléter."
+description:"Très calme et particulièrement réservé, il préfère rester discret dans la salle.",
+tag:"RÉSERVÉ"
 },
 
 {
 name:"LEVEILLE Schadrac",
-description:"Portrait à compléter."
+description:"Très populaire dans la salle grâce à son style et à son comportement. Il aime parler et se faire remarquer par sa présence.",
+tag:"POPULAIRE"
 },
 
 {
 name:"LOMING Naica",
-description:"Portrait à compléter."
+description:"Calme et concentrée, elle se distingue par son sérieux et son attention.",
+tag:"CALME ET CONCENTRÉE"
 },
 
 {
 name:"LOUIS Doriane Rose Naica",
-description:"Portrait à compléter."
+description:"Très concentrée et motivée, elle manifeste également un intérêt particulier pour l'agronomie.",
+tag:"CONCENTRÉE ET MOTIVÉE"
 },
 
 {
 name:"LOUIS Melissa",
-description:"Portrait à compléter."
+description:"Réservée, calme et motivée, elle avance avec discrétion et détermination.",
+tag:"CALME ET MOTIVÉE"
 },
 
 {
 name:"LOUIS Shavensky",
-description:"Portrait à compléter."
+description:"Calme, réservé et motivé, il possède une personnalité discrète et sérieuse.",
+tag:"RÉSERVÉ ET MOTIVÉ"
 },
 
 {
 name:"LOZIN Prinneciano",
-description:"Portrait à compléter."
+description:"Il réalise les choses avec précision et discipline. Extrêmement réservé, il se distingue par son sérieux et sa rigueur.",
+tag:"PRÉCISION ET DISCIPLINE"
 },
 
 {
 name:"LUCAS Jean Richard",
-description:"Portrait à compléter."
+description:"C'est l'un des étudiants qui sait le mieux faire bouger la salle. Très motivé, il apporte de l'énergie à la vie du groupe.",
+tag:"ÉNERGIE ET MOTIVATION"
 },
 
 {
 name:"MAITRE Woodley",
-description:"Portrait à compléter."
+description:"Le roi de l'ambiance ! Très fier d'être agronome et particulièrement motivé, il apporte une énergie remarquable à la promotion.",
+tag:"ROI DE L'AMBIANCE"
 },
 
 {
 name:"MARDY Matthew Marlens",
-description:"Portrait à compléter."
+description:"Motivé, sérieux et réservé, il avance avec détermination tout en gardant une personnalité discrète.",
+tag:"SÉRIEUX ET MOTIVÉ"
 },
 
 {
 name:"MATILUS Celline",
-description:"Portrait à compléter."
+description:"Très calme et particulièrement réservée, elle possède une personnalité discrète.",
+tag:"TRÈS RÉSERVÉE"
 },
 
 {
 name:"METELUS Jephté",
-description:"Connu pour son humour et sa capacité à mettre de l'ambiance dans la salle, il sait aussi encourager les autres à travailler. Il apporte une énergie particulière à la vie de la classe."
+description:"Le comédien de la salle ! Il aime faire rire les autres, mais sait également motiver particulièrement les étudiants à travailler.",
+tag:"HUMOUR ET MOTIVATION"
 },
 
 {
 name:"METELUS John Junior Schneider",
-description:"Président de la classe, il assume ses responsabilités et veille à la discipline ainsi qu'au bon fonctionnement du groupe."
+description:"Président de la classe, il joue un rôle important dans l'organisation du groupe et apporte de la discipline dans la salle.",
+tag:"PRÉSIDENT DE CLASSE"
 },
 
 {
 name:"METTELUS Luderson",
-description:"Intelligent et précis, il aime prendre la parole et partager ses idées. Il se distingue par sa manière de s'exprimer et de participer aux échanges."
+description:"L'un des grands cerveaux de la salle. Intelligent et précis, il aime prendre la parole et partager ses idées.",
+tag:"INTELLIGENCE ET PRÉCISION"
 },
 
 {
 name:"MICHEL Thaïly-Shmyr Francess N",
-description:"Portrait à compléter."
+description:"Très calme et réservée, elle se distingue par sa discrétion.",
+tag:"CALME ET RÉSERVÉE"
 },
 
 {
 name:"MONTINE Wolph-Kender",
-description:"Passionné de jeux vidéo, il est également motivé et travailleur. Il sait associer ses centres d'intérêt à son engagement dans ses études."
+description:"Passionné de jeux vidéo, il est également motivé et travailleur. Il sait associer ses centres d'intérêt à son engagement dans ses études.",
+tag:"PASSIONNÉ ET MOTIVÉ"
 },
 
 {
 name:"MONVIL Vanessa",
-description:"Portrait à compléter."
+description:"Une étudiante très calme et motivée. Elle se distingue par sa tranquillité et sa détermination.",
+tag:"CALME ET MOTIVÉE"
 },
 
 {
 name:"NOURRISSANT Esmeralda",
-description:"Portrait à compléter."
+description:"Très calme et motivée, elle reste discrète tout en appréciant les conversations. Elle sait trouver son équilibre entre tranquillité et échanges.",
+tag:"DISCRÈTE ET MOTIVÉE"
 },
 
 {
 name:"NUMA Doodly",
-description:"Portrait à compléter."
+description:"Réservé et calme, il aime travailler. Il préfère avancer avec discrétion et se concentrer sur ses activités.",
+tag:"CALME ET TRAVAILLEUR"
 },
 
 {
 name:"ORESTAL John Kerry",
-description:"Portrait à compléter."
+description:"Le requin de la salle ! Il aime nager et possède une motivation particulière pour devenir un agronome accompli.",
+tag:"LE REQUIN DE LA SALLE"
 },
 
 {
 name:"PIERRE LOUIS Widline",
-description:"Portrait à compléter."
+description:"Sage et motivée, elle manifeste un réel intérêt pour l'agronomie et avance avec sérieux.",
+tag:"SAGE ET MOTIVÉE"
 },
 
 {
 name:"PIERRE Nadjie",
-description:"Portrait à compléter."
+description:"Elle aime parler et manifeste également un intérêt particulier pour l'agronomie. Elle associe volontiers les échanges à sa passion pour ce domaine.",
+tag:"COMMUNICATIVE ET PASSIONNÉE"
 },
 
 {
 name:"PIERRE Nehissa Christie",
-description:"Portrait à compléter."
+description:"Très calme, elle aime également parler et raconter des histoires. Elle possède une personnalité qui rappelle beaucoup l'agronomie.",
+tag:"CALME ET CONVIVIALE"
 },
 
 {
 name:"POULARD Daana Yves-Flore",
-description:"Portrait à compléter."
+description:"Vice-présidente de la classe, elle est très curieuse et cherche toujours à comprendre. Motivante et particulièrement mature dans son comportement, elle apporte une belle contribution au groupe.",
+tag:"VICE-PRÉSIDENTE"
 },
 
 {
 name:"REGIS Fawenbert Ashley",
-description:"Calme et motivé, il avance avec détermination et participe à la construction de cette aventure commune."
+description:"Calme et motivé, il avance avec détermination et participe à la construction de cette aventure commune.",
+tag:"CALME ET MOTIVÉ"
 },
 
 {
 name:"ROBERT Kersy",
-description:"Portrait à compléter."
+description:"Connu pour son côté un peu paresseux, il possède une place bien particulière dans les souvenirs et les petites histoires de la promotion.",
+tag:"LE PLUS PARESSEUX"
 },
 
 {
 name:"ROMELUS Woodro Brucelee",
-description:"Portrait à compléter."
+description:"Très fermé et particulièrement réservé, il garde généralement ses pensées pour lui et préfère rester discret.",
+tag:"TRÈS RÉSERVÉ"
 },
 
 {
 name:"SALOMON Jaira Sanduleika",
-description:"Portrait à compléter."
+description:"Calme et réservée, elle possède une personnalité discrète et tranquille.",
+tag:"CALME ET RÉSERVÉE"
 },
 
 {
-name:"SENAT Achmyr Kervens",
-description:"Portrait à compléter."
+name:"CENAT Achmyr Kervens",
+description:"Un agronome sans papier ! Une manière particulière de rappeler son attachement à l'identité d'agronome.",
+tag:"AGRONOME SANS PAPIER"
 },
 
 {
 name:"SIMILCA Dave Meller",
-description:"Portrait à compléter."
+description:"Motivée et curieuse, elle manifeste un intérêt pour la découverte et l'apprentissage.",
+tag:"CURIEUSE ET MOTIVÉE"
 },
 
 {
 name:"SIMON Jude Braumanoir",
-description:"Portrait à compléter."
+description:"Très réservé, mais doté d'un charme particulier. Discret dans la salle, il sait néanmoins attirer l'attention à l'université.",
+tag:"DISCRET ET SINGULIER"
 },
 
 {
 name:"SINVIL Merlande",
-description:"Portrait à compléter."
+description:"Son portrait personnel reste à compléter.",
+tag:"À COMPLÉTER"
 },
 
 {
 name:"ST MARTIN Yonglee",
-description:"Portrait à compléter."
+description:"Son portrait personnel reste à compléter.",
+tag:"À COMPLÉTER"
 },
 
 {
 name:"ST-DIC Pierre Lens Aguéro",
-description:"Portrait à compléter."
+description:"Son portrait personnel reste à compléter.",
+tag:"À COMPLÉTER"
 },
 
 {
 name:"THEOPHILE Lucie",
-description:"Portrait à compléter."
+description:"Son portrait personnel reste à compléter.",
+tag:"À COMPLÉTER"
 },
 
 {
 name:"TREZIL Roodeline",
-description:"Portrait à compléter."
+description:"Son portrait personnel reste à compléter.",
+tag:"À COMPLÉTER"
 }
 
 ];
@@ -526,19 +595,28 @@ description:"Portrait à compléter."
 const grid = document.getElementById("studentGrid");
 const search = document.getElementById("search");
 const empty = document.getElementById("empty");
+const stats = document.getElementById("stats");
+
+function normalizeText(text){
+    return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"");
+}
 
 function displayStudents(list){
 
     grid.innerHTML = "";
 
-    list.forEach((student,index)=>{
+    list.forEach(student=>{
 
         const card = document.createElement("article");
         card.className = "student-card";
 
         const number = document.createElement("div");
         number.className = "student-number";
-        number.textContent = String(students.indexOf(student)+1).padStart(2,"0");
+        number.textContent =
+            String(students.indexOf(student)+1).padStart(2,"0");
 
         const name = document.createElement("h3");
         name.textContent = student.name;
@@ -548,9 +626,7 @@ function displayStudents(list){
 
         const tag = document.createElement("span");
         tag.className = "tag";
-        tag.textContent = student.description === "Portrait à compléter."
-            ? "PORTRAIT À COMPLÉTER"
-            : "PORTRAIT";
+        tag.textContent = student.tag;
 
         card.append(number,name,description,tag);
         grid.appendChild(card);
@@ -558,21 +634,18 @@ function displayStudents(list){
     });
 
     empty.style.display = list.length ? "none" : "block";
+
+    stats.textContent =
+        list.length + " étudiant(s) affiché(s) sur " +
+        students.length;
 }
 
 search.addEventListener("input",()=>{
 
-    const value = search.value
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g,"");
+    const value = normalizeText(search.value);
 
     const filtered = students.filter(student=>
-        student.name
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g,"")
-            .includes(value)
+        normalizeText(student.name).includes(value)
     );
 
     displayStudents(filtered);
@@ -585,3 +658,4 @@ displayStudents(students);
 
 </body>
 </html>
+```
