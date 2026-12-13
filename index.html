@@ -1,11 +1,15 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#24113f">
 
 <title>Mes Souvenirs | Agronomie AUC</title>
+
+<meta name="description" content="Les souvenirs de la promotion Agronomie AG II de l'AUC.">
 
 <style>
 :root{
@@ -15,6 +19,7 @@
     --background:#f7f8fc;
     --text:#252333;
     --muted:#777789;
+    --border:#e9e7ef;
 }
 
 *{
@@ -23,8 +28,12 @@
     box-sizing:border-box;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
-    font-family:Arial,sans-serif;
+    font-family:Arial, sans-serif;
     background:var(--background);
     color:var(--text);
 }
@@ -33,44 +42,54 @@ body{
 
 header{
     background:white;
-    border-bottom:1px solid #eee;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
 }
 
 nav{
-    max-width:1200px;
+    max-width:1150px;
     margin:auto;
-    padding:20px;
+    padding:19px 20px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    flex-wrap:wrap;
     gap:20px;
 }
 
 .logo{
-    font-size:20px;
-    font-weight:bold;
     color:var(--primary);
+    font-size:19px;
+    font-weight:bold;
     letter-spacing:1px;
 }
 
-nav a{
+.nav-links{
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
     text-decoration:none;
     color:#555;
     font-size:14px;
-    margin-left:20px;
+    transition:.2s;
 }
 
-nav a:hover{
+.nav-links a:hover,
+.nav-links .active{
     color:var(--secondary);
+    font-weight:bold;
 }
 
 /* HERO */
 
 .hero{
     background:white;
-    padding:95px 20px;
     text-align:center;
+    padding:105px 20px;
 }
 
 .hero-label{
@@ -78,45 +97,44 @@ nav a:hover{
     font-size:12px;
     font-weight:bold;
     letter-spacing:3px;
-    margin-bottom:20px;
+    margin-bottom:23px;
 }
 
 .hero h1{
     color:var(--primary);
     font-size:48px;
-    line-height:1.2;
-    margin-bottom:20px;
-}
-
-.hero p{
-    max-width:680px;
-    margin:auto;
-    color:var(--muted);
-    font-size:16px;
-    line-height:1.8;
+    line-height:1.25;
+    margin-bottom:22px;
 }
 
 .divider{
-    width:60px;
+    width:55px;
     height:4px;
     background:var(--secondary);
     margin:25px auto;
     border-radius:5px;
 }
 
-/* BOUTONS */
+.hero p{
+    max-width:690px;
+    margin:auto;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.9;
+}
 
 .buttons{
-    margin-top:30px;
+    margin-top:32px;
     display:flex;
     justify-content:center;
-    gap:12px;
+    gap:13px;
     flex-wrap:wrap;
 }
 
 .btn{
+    display:inline-block;
     padding:14px 23px;
-    border-radius:6px;
+    border-radius:5px;
     text-decoration:none;
     font-size:14px;
     font-weight:bold;
@@ -138,14 +156,14 @@ nav a:hover{
 }
 
 .btn-outline:hover{
-    background:#f0ebf8;
+    background:#f1edf8;
 }
 
-/* INTRODUCTION */
+/* SECTIONS */
 
 .container{
     max-width:1150px;
-    margin:70px auto;
+    margin:75px auto;
     padding:0 20px;
 }
 
@@ -163,7 +181,7 @@ nav a:hover{
 .section-title p{
     color:var(--muted);
     font-size:14px;
-    line-height:1.7;
+    line-height:1.8;
 }
 
 /* CARTES */
@@ -176,8 +194,8 @@ nav a:hover{
 
 .card{
     background:white;
-    border:1px solid #eae8f0;
-    border-radius:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
     padding:30px;
     transition:.2s;
 }
@@ -188,16 +206,16 @@ nav a:hover{
 }
 
 .card-number{
+    color:var(--blue);
     font-size:12px;
     font-weight:bold;
-    color:var(--blue);
     margin-bottom:20px;
 }
 
 .card h3{
     color:var(--primary);
     font-size:19px;
-    margin-bottom:14px;
+    margin-bottom:15px;
 }
 
 .card p{
@@ -209,78 +227,100 @@ nav a:hover{
 
 .card a{
     color:var(--secondary);
+    text-decoration:none;
     font-size:14px;
     font-weight:bold;
-    text-decoration:none;
 }
 
 /* GALERIE */
 
 .gallery{
     background:white;
-    padding:65px 20px;
-    margin-top:70px;
+    padding:75px 20px;
+    margin-top:75px;
 }
 
 .gallery-inner{
-    max-width:1100px;
+    max-width:1050px;
     margin:auto;
     text-align:center;
 }
 
 .gallery h2{
     color:var(--primary);
-    font-size:29px;
-    margin-bottom:15px;
+    font-size:30px;
 }
 
-.gallery p{
+.gallery-description{
     color:var(--muted);
-    margin-bottom:30px;
     font-size:14px;
+    margin-bottom:30px;
+    line-height:1.8;
 }
 
 .slideshow{
-    max-width:850px;
-    margin:auto;
-    position:relative;
-    background:#f0edf5;
-    border-radius:9px;
+    width:100%;
+    height:530px;
+    background:#f1eff5;
+    border-radius:7px;
     overflow:hidden;
 }
 
 .slideshow img{
     width:100%;
-    height:450px;
-    object-fit:cover;
+    height:100%;
+    object-fit:contain;
     display:block;
+    transition:opacity .3s;
+}
+
+.photo-counter{
+    margin-top:18px;
+    color:var(--muted);
+    font-size:14px;
 }
 
 .slide-controls{
     display:flex;
     justify-content:center;
-    gap:15px;
-    margin-top:20px;
+    align-items:center;
+    gap:12px;
+    margin-top:22px;
+    flex-wrap:wrap;
 }
 
 .slide-controls button{
     border:0;
+    padding:13px 22px;
     background:var(--primary);
     color:white;
-    padding:12px 20px;
     border-radius:5px;
     cursor:pointer;
+    font-size:14px;
 }
 
 .slide-controls button:hover{
     background:var(--secondary);
 }
 
+.slide-controls .play{
+    background:var(--blue);
+}
+
+.gallery-link{
+    display:inline-block;
+    margin-top:28px;
+    color:var(--secondary);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+}
+
 /* HISTOIRE */
 
 .history{
     max-width:800px;
-    margin:75px auto;
+    margin:85px auto;
     padding:0 20px;
     text-align:center;
 }
@@ -294,7 +334,7 @@ nav a:hover{
 .history p{
     color:var(--muted);
     font-size:15px;
-    line-height:1.9;
+    line-height:2;
 }
 
 /* FOOTER */
@@ -302,8 +342,8 @@ nav a:hover{
 footer{
     background:var(--primary);
     color:white;
-    text-align:center;
     padding:40px 20px;
+    text-align:center;
 }
 
 footer p{
@@ -319,47 +359,53 @@ footer .copyright{
 
 /* RESPONSIVE */
 
-@media(max-width:800px){
-
+@media(max-width:850px){
     .cards{
         grid-template-columns:repeat(2,1fr);
     }
 
     .hero h1{
-        font-size:38px;
+        font-size:40px;
     }
 
-    .slideshow img{
-        height:350px;
+    .slideshow{
+        height:420px;
     }
 }
 
-@media(max-width:550px){
-
+@media(max-width:600px){
     nav{
-        justify-content:center;
-        text-align:center;
+        flex-direction:column;
+        gap:18px;
     }
 
-    nav a{
-        margin:5px;
+    .nav-links{
+        justify-content:center;
+        gap:15px;
+    }
+
+    .nav-links a{
         font-size:12px;
     }
 
-    .cards{
-        grid-template-columns:1fr;
-    }
-
     .hero{
-        padding:65px 20px;
+        padding:70px 20px;
     }
 
     .hero h1{
         font-size:32px;
     }
 
-    .slideshow img{
-        height:250px;
+    .hero p{
+        font-size:14px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .slideshow{
+        height:300px;
     }
 }
 </style>
@@ -369,15 +415,15 @@ footer .copyright{
 
 <header>
 <nav>
-
     <div class="logo">MES SOUVENIRS</div>
 
-    <div>
-        <a href="index.html">Accueil</a>
-        <a href="etudiants.html">Étudiants</a>
-        <a href="personnalites.html">Personnalités</a>
+    <div class="nav-links">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="promotion.html">Promotion</a>
+        <a href="personalites.html">Personnalités</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="events.html">Événements</a>
     </div>
-
 </nav>
 </header>
 
@@ -385,7 +431,7 @@ footer .copyright{
 
 <section class="hero">
 
-    <div class="hero-label">ACADÉMIE — AGRONOMIE AUC</div>
+    <div class="hero-label">AGRONOMIE — AUC — AG II</div>
 
     <h1>
         Une promotion,<br>
@@ -396,132 +442,111 @@ footer .copyright{
 
     <p>
         Bienvenue dans notre espace de souvenirs.
+
         Un endroit consacré à notre parcours universitaire,
         aux personnes qui composent notre promotion et
-        aux moments qui rendent cette aventure inoubliable.
+        aux moments qui rendent cette aventure particulière.
+
+        Parce que certaines rencontres et certaines expériences
+        méritent de rester dans nos mémoires.
     </p>
 
     <div class="buttons">
-
-        <a href="etudiants.html" class="btn btn-primary">
-            Découvrir les étudiants
+        <a href="promotion.html" class="btn btn-primary">
+            Découvrir notre promotion
         </a>
 
-        <a href="personnalites.html" class="btn btn-outline">
-            Nos personnalités
+        <a href="galerie.html" class="btn btn-outline">
+            Voir nos souvenirs
         </a>
-
     </div>
 
 </section>
 
-<!-- NOS ESPACES -->
+<!-- ESPACES DU SITE -->
 
 <main class="container">
 
     <div class="section-title">
-
-        <h2>Notre promotion AG II</h2>
-
+        <h2>Notre univers</h2>
         <p>
-            Découvrez les différentes facettes de notre
-            aventure universitaire.
+            Plusieurs pages pour raconter les différentes
+            facettes de notre aventure universitaire.
         </p>
-
     </div>
 
     <div class="cards">
 
         <article class="card">
-
             <div class="card-number">01 — PROMOTION</div>
-
             <h3>Nos étudiants</h3>
-
             <p>
-                Découvrez les 41 étudiants qui composent
-                notre promotion d'agronomie.
+                Découvrir les 41 étudiants qui composent
+                notre promotion AG II.
             </p>
-
-            <a href="etudiants.html">
-                Découvrir les étudiants →
-            </a>
-
+            <a href="promotion.html">Découvrir la promotion →</a>
         </article>
 
         <article class="card">
-
             <div class="card-number">02 — PERSONNALITÉS</div>
-
             <h3>Nos personnalités</h3>
-
             <p>
                 Des caractères différents, des habitudes,
-                des qualités et des comportements qui
-                rendent chacun unique.
+                des qualités et des comportements qui rendent
+                chacun unique.
             </p>
-
-            <a href="personnalites.html">
-                Découvrir les portraits →
-            </a>
-
+            <a href="personalites.html">Découvrir les portraits →</a>
         </article>
 
         <article class="card">
-
-            <div class="card-number">03 — SOUVENIRS</div>
-
+            <div class="card-number">03 — PHOTOGRAPHIES</div>
             <h3>Notre galerie</h3>
-
             <p>
-                Retrouvez les images de notre parcours,
+                Retrouver les photographies de notre parcours,
                 les moments partagés et les souvenirs
                 de notre promotion.
             </p>
-
-            <a href="#galerie">
-                Voir les souvenirs →
-            </a>
-
+            <a href="galerie.html">Explorer la galerie →</a>
         </article>
 
     </div>
 
 </main>
 
-<!-- GALERIE -->
+<!-- DIAPORAMA -->
 
-<section class="gallery" id="galerie">
+<section class="gallery">
 
     <div class="gallery-inner">
 
-        <h2>Quelques souvenirs</h2>
+        <h2>Nos souvenirs en images</h2>
+        <div class="divider"></div>
 
-        <p>
-            Des images qui racontent notre histoire.
+        <p class="gallery-description">
+            Des photographies qui racontent notre histoire
+            et conservent les moments de notre promotion.
         </p>
 
         <div class="slideshow">
+            <img id="slide" src="" alt="Souvenir de la promotion AG II">
+        </div>
 
-            <img
-                id="slide"
-                src="images/photo1.jpg"
-                alt="Souvenir de la promotion AG II"
-            >
-
+        <div class="photo-counter">
+            Photo <span id="currentPhoto">0</span>
+            sur <span id="totalPhotos">0</span>
         </div>
 
         <div class="slide-controls">
-
-            <button onclick="previousSlide()">
-                Précédent
+            <button onclick="previousSlide()">Précédent</button>
+            <button class="play" id="playButton" onclick="toggleSlideshow()">
+                Pause
             </button>
-
-            <button onclick="nextSlide()">
-                Suivant
-            </button>
-
+            <button onclick="nextSlide()">Suivant</button>
         </div>
+
+        <a href="galerie.html" class="gallery-link">
+            Voir toutes les photographies →
+        </a>
 
     </div>
 
@@ -532,13 +557,13 @@ footer .copyright{
 <section class="history">
 
     <h2>Une aventure commune</h2>
-
     <div class="divider"></div>
 
     <p>
-        L'université représente bien plus qu'un lieu
-        d'apprentissage. C'est aussi un espace de rencontres,
-        de découvertes, de défis et de construction personnelle.
+        L'université représente bien plus qu'un lieu d'apprentissage.
+
+        C'est aussi un espace de rencontres, de découvertes,
+        de défis et de construction personnelle.
 
         Au fil du temps, chacun apporte sa personnalité,
         son expérience et sa manière de contribuer à la vie
@@ -552,63 +577,137 @@ footer .copyright{
 </section>
 
 <footer>
-
     <p>MES SOUVENIRS — AGRONOMIE AUC</p>
-
     <p class="copyright">
         Une promotion, 41 personnalités, une histoire commune.
     </p>
-
 </footer>
 
 <script>
 
-/* PHOTOS DU DIAPORAMA */
-
-const photos = [
-    "images/photo1.jpg",
-    "images/photo2.jpg",
-    "images/photo3.jpg",
-    "images/photo4.jpg"
-];
-
+let photos = [];
 let currentSlide = 0;
+let playing = true;
+let timer = null;
 
 const slide = document.getElementById("slide");
+const currentPhoto = document.getElementById("currentPhoto");
+const totalPhotos = document.getElementById("totalPhotos");
+const playButton = document.getElementById("playButton");
+
+async function loadPhotos(){
+
+    try{
+
+        const response = await fetch("photos.json");
+
+        if(!response.ok){
+            throw new Error("Impossible de charger photos.json");
+        }
+
+        const data = await response.json();
+
+        const photoList = Array.isArray(data)
+            ? data
+            : data.photos;
+
+        if(!Array.isArray(photoList) || photoList.length === 0){
+            throw new Error("Aucune photographie trouvée.");
+        }
+
+        photos = photoList.map(photo => {
+
+            const filename = typeof photo === "string"
+                ? photo
+                : photo.filename;
+
+            return "images/" + filename;
+
+        });
+
+        totalPhotos.textContent = photos.length;
+
+        showSlide();
+        startSlideshow();
+
+    }catch(error){
+
+        console.error(error);
+
+        document.querySelector(".gallery-description").textContent =
+            "Impossible de charger les photographies. Vérifiez photos.json.";
+
+    }
+}
 
 function showSlide(){
 
-    slide.src = photos[currentSlide];
+    if(photos.length === 0) return;
 
+    slide.style.opacity = "0";
+
+    const image = new Image();
+
+    image.onload = function(){
+        slide.src = image.src;
+        slide.style.opacity = "1";
+    };
+
+    image.onerror = function(){
+        console.error("Photo introuvable :", photos[currentSlide]);
+        slide.alt = "Photographie indisponible";
+        slide.style.opacity = "1";
+    };
+
+    image.src = photos[currentSlide];
+
+    currentPhoto.textContent = currentSlide + 1;
 }
 
 function nextSlide(){
 
-    currentSlide++;
+    if(photos.length === 0) return;
 
-    if(currentSlide >= photos.length){
-        currentSlide = 0;
-    }
-
+    currentSlide = (currentSlide + 1) % photos.length;
     showSlide();
-
 }
 
 function previousSlide(){
 
-    currentSlide--;
+    if(photos.length === 0) return;
 
-    if(currentSlide < 0){
-        currentSlide = photos.length - 1;
-    }
-
+    currentSlide = (currentSlide - 1 + photos.length) % photos.length;
     showSlide();
-
 }
 
-/* DÉFILEMENT AUTOMATIQUE */
+function startSlideshow(){
 
-setInterval(nextSlide,5000);
+    clearInterval(timer);
+
+    playing = true;
+    playButton.textContent = "Pause";
+
+    timer = setInterval(nextSlide, 5000);
+}
+
+function stopSlideshow(){
+
+    clearInterval(timer);
+
+    playing = false;
+    playButton.textContent = "Lecture";
+}
+
+function toggleSlideshow(){
+
+    if(playing){
+        stopSlideshow();
+    }else{
+        startSlideshow();
+    }
+}
+
+loadPhotos();
 
 </script>
 
