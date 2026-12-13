@@ -7,254 +7,54 @@
 
 <title>Mémoires — Agronomie AUC</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-    --navy: #14243A;
-    --gold: #B69A63;
-    --white: #FFFFFF;
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--navy);
-    color: white;
+html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    background: #14243A;
 }
 
-/* DIAPORAMA */
-
 .slideshow {
+    position: relative;
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    position: relative;
 }
 
 .slide {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    padding: 8%;
     opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.9s ease, visibility 0.9s ease;
-    background-size: cover;
-    background-position: center;
+    transition: opacity 1.5s ease-in-out;
 }
 
 .slide.active {
     opacity: 1;
-    visibility: visible;
-    z-index: 1;
 }
 
-/* IMAGE ET FILTRE */
-
-.slide::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(10, 23, 39, 0.88),
-        rgba(10, 23, 39, 0.48),
-        rgba(10, 23, 39, 0.12)
-    );
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-.slide-content {
-    position: relative;
-    z-index: 2;
-    max-width: 750px;
-    animation: appear 1s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.tag {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 25px;
-    font-weight: 700;
-}
-
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-h1 {
-    font-size: clamp(42px, 7vw, 88px);
-}
-
-h2 {
-    font-size: clamp(36px, 5vw, 65px);
-}
-
-.slide-content p {
-    margin-top: 25px;
-    max-width: 600px;
-    font-size: 17px;
-    line-height: 1.9;
-    color: rgba(255,255,255,0.85);
-}
-
-.gold-line {
-    width: 75px;
-    height: 3px;
-    background: var(--gold);
-    margin-top: 30px;
-}
-
-/* EN-TÊTE */
-
-.brand {
-    position: absolute;
-    top: 35px;
-    left: 6%;
-    z-index: 10;
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-.brand span {
-    color: var(--gold);
-}
-
-/* NAVIGATION */
-
-.controls {
-    position: absolute;
-    right: 6%;
-    bottom: 45px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.arrow {
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(255,255,255,0.5);
-    background: transparent;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.arrow:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-}
-
-.counter {
-    font-size: 13px;
-    letter-spacing: 2px;
-    min-width: 55px;
-    text-align: center;
-}
-
-/* INDICATEURS */
-
-.indicators {
-    position: absolute;
-    left: 6%;
-    bottom: 62px;
-    display: flex;
-    gap: 9px;
-    z-index: 10;
-}
-
-.indicator {
-    width: 28px;
-    height: 3px;
-    background: rgba(255,255,255,0.4);
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.indicator.active {
-    width: 55px;
-    background: var(--gold);
-}
-
-/* BARRE DE PROGRESSION */
-
+/* Indicateur discret */
 .progress {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 3px;
+    background: #B69A63;
     width: 0;
-    background: var(--gold);
-    z-index: 20;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 600px) {
-    .slide {
-        padding: 8%;
-        align-items: center;
-    }
-
-    .slide::before {
-        background: linear-gradient(
-            0deg,
-            rgba(10,23,39,0.92),
-            rgba(10,23,39,0.45)
-        );
-    }
-
-    .slide-content p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-
-    .brand {
-        top: 25px;
-        font-size: 10px;
-    }
-
-    .controls {
-        right: 7%;
-        bottom: 35px;
-    }
-
-    .indicators {
-        left: 7%;
-        bottom: 55px;
-    }
-
-    .arrow {
-        width: 40px;
-        height: 40px;
-    }
+    z-index: 5;
 }
 </style>
 </head>
@@ -263,137 +63,28 @@ h2 {
 
 <main class="slideshow">
 
-    <div class="brand">
-        MÉMOIRES <span> / </span> AGRONOMIE AUC
+    <div class="slide active">
+        <img src="images/promotion.jpg" alt="Notre promotion">
     </div>
 
-    <!-- DIAPOSITIVE 1 -->
-    <section class="slide active"
-        style="background-image:url('images/promotion.jpg')">
+    <div class="slide">
+        <img src="images/photo1.jpg" alt="Souvenir de la promotion">
+    </div>
 
-        <div class="slide-content">
-            <div class="tag">Université Américaine des Caraïbes</div>
+    <div class="slide">
+        <img src="images/photo2.jpg" alt="Souvenir universitaire">
+    </div>
 
-            <h1>Nos années<br>en agronomie.</h1>
+    <div class="slide">
+        <img src="images/photo3.jpg" alt="Activité de la promotion">
+    </div>
 
-            <p>
-                Une histoire de rencontres, d'apprentissage,
-                de découvertes et de souvenirs qui resteront
-                gravés dans nos mémoires.
-            </p>
+    <div class="slide">
+        <img src="images/photo4.jpg" alt="Moment partagé">
+    </div>
 
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- DIAPOSITIVE 2 -->
-    <section class="slide"
-        style="background-image:url('images/photo1.jpg')">
-
-        <div class="slide-content">
-            <div class="tag">Notre promotion</div>
-
-            <h2>Une aventure<br>commune.</h2>
-
-            <p>
-                Nous avons partagé les mêmes espaces,
-                les mêmes défis et une passion commune
-                pour le monde agricole.
-            </p>
-
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- DIAPOSITIVE 3 -->
-    <section class="slide"
-        style="background-image:url('images/photo2.jpg')">
-
-        <div class="slide-content">
-            <div class="tag">Nos souvenirs</div>
-
-            <h2>Des moments<br>inoubliables.</h2>
-
-            <p>
-                Chaque instant vécu ensemble constitue
-                une partie de notre histoire.
-                Ces images en gardent la mémoire.
-            </p>
-
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- DIAPOSITIVE 4 -->
-    <section class="slide"
-        style="background-image:url('images/photo3.jpg')">
-
-        <div class="slide-content">
-            <div class="tag">La vie universitaire</div>
-
-            <h2>Apprendre,<br>expérimenter.</h2>
-
-            <p>
-                Entre les cours, les travaux pratiques
-                et les découvertes, chaque expérience
-                a contribué à notre parcours.
-            </p>
-
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- DIAPOSITIVE 5 -->
-    <section class="slide"
-        style="background-image:url('images/photo4.jpg')">
-
-        <div class="slide-content">
-            <div class="tag">Notre identité</div>
-
-            <h2>Une promotion.<br>Des parcours.</h2>
-
-            <p>
-                Derrière chaque nom se trouve une histoire,
-                une ambition et un avenir à construire.
-            </p>
-
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- DIAPOSITIVE 6 -->
-    <section class="slide"
-        style="background-image:url('images/photo5.jpg')">
-
-        <div class="slide-content">
-            <div class="tag">Pour toujours</div>
-
-            <h2>Les souvenirs<br>restent.</h2>
-
-            <p>
-                Les années passent, les chemins évoluent,
-                mais les moments partagés resteront
-                une partie de notre histoire.
-            </p>
-
-            <div class="gold-line"></div>
-        </div>
-    </section>
-
-    <!-- INDICATEURS -->
-    <div class="indicators" id="indicators"></div>
-
-    <!-- COMMANDES -->
-    <div class="controls">
-        <div class="counter" id="counter">01 / 06</div>
-
-        <button class="arrow" id="prev" aria-label="Diapositive précédente">
-            ‹
-        </button>
-
-        <button class="arrow" id="next" aria-label="Diapositive suivante">
-            ›
-        </button>
+    <div class="slide">
+        <img src="images/photo5.jpg" alt="Souvenir d'agronomie">
     </div>
 
     <div class="progress" id="progress"></div>
@@ -402,52 +93,17 @@ h2 {
 
 <script>
 const slides = document.querySelectorAll('.slide');
-const indicators = document.getElementById('indicators');
-const counter = document.getElementById('counter');
 const progress = document.getElementById('progress');
 
 let current = 0;
-let timer;
-const duration = 7000;
-
-slides.forEach((slide, index) => {
-    const button = document.createElement('div');
-
-    button.className = 'indicator';
-    button.addEventListener('click', () => showSlide(index));
-
-    indicators.appendChild(button);
-});
-
-const indicatorItems = document.querySelectorAll('.indicator');
-
-function showSlide(index) {
-    slides[current].classList.remove('active');
-    indicatorItems[current].classList.remove('active');
-
-    current = (index + slides.length) % slides.length;
-
-    slides[current].classList.add('active');
-    indicatorItems[current].classList.add('active');
-
-    counter.textContent =
-        String(current + 1).padStart(2, '0') +
-        ' / ' +
-        String(slides.length).padStart(2, '0');
-
-    restartTimer();
-}
+const duration = 5000;
 
 function nextSlide() {
-    showSlide(current + 1);
-}
+    slides[current].classList.remove('active');
 
-function prevSlide() {
-    showSlide(current - 1);
-}
+    current = (current + 1) % slides.length;
 
-function restartTimer() {
-    clearInterval(timer);
+    slides[current].classList.add('active');
 
     progress.style.transition = 'none';
     progress.style.width = '0';
@@ -458,20 +114,12 @@ function restartTimer() {
             progress.style.width = '100%';
         });
     });
-
-    timer = setInterval(nextSlide, duration);
 }
 
-document.getElementById('next').addEventListener('click', nextSlide);
-document.getElementById('prev').addEventListener('click', prevSlide);
+progress.style.transition = `width ${duration}ms linear`;
+progress.style.width = '100%';
 
-document.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') nextSlide();
-    if (event.key === 'ArrowLeft') prevSlide();
-});
-
-indicatorItems[0].classList.add('active');
-restartTimer();
+setInterval(nextSlide, duration);
 </script>
 
 </body>
