@@ -5,52 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#24113f">
 
-<title>Galerie photos | Nos souvenirs AG II</title>
+<title>Galerie | Mes Souvenirs AG II</title>
 
 <style>
+:root {
+    --primary: #24113f;
+    --secondary: #4b2481;
+    --blue: #1764c0;
+    --background: #f7f8fc;
+    --text: #252333;
+    --muted: #777789;
+    --border: #e9e7ef;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --purple: #24113f;
-    --purple-light: #4b2481;
-    --blue: #1764c0;
-    --background: #f5f6fa;
-    --text: #20212a;
-    --muted: #747987;
-}
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
     background: var(--background);
     color: var(--text);
 }
 
-/* NAVIGATION */
-
 header {
     background: white;
-    border-bottom: 1px solid #e8e8ee;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.navbar {
+nav {
     max-width: 1150px;
     margin: auto;
-    padding: 18px 22px;
+    padding: 19px 20px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 20px;
 }
 
 .logo {
-    color: var(--purple);
-    font-size: 21px;
-    font-weight: 800;
-    text-decoration: none;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .nav-links {
@@ -63,295 +65,241 @@ header {
     text-decoration: none;
     color: #555;
     font-size: 14px;
-    font-weight: 600;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
-    color: var(--blue);
+.nav-links .active {
+    color: var(--secondary);
+    font-weight: bold;
 }
-
-/* INTRODUCTION */
 
 .hero {
     background: white;
-    padding: 65px 20px 50px;
     text-align: center;
-    border-bottom: 1px solid #ececf2;
+    padding: 65px 20px;
 }
 
-.hero .tag {
-    display: inline-block;
-    background: #eee8f8;
-    color: var(--purple-light);
-    padding: 8px 15px;
-    border-radius: 30px;
+.hero-label {
+    color: var(--secondary);
     font-size: 12px;
     font-weight: bold;
-    margin-bottom: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(30px, 5vw, 43px);
-    color: var(--purple);
-    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 40px;
+}
+
+.divider {
+    width: 55px;
+    height: 4px;
+    background: var(--secondary);
+    margin: 23px auto;
+    border-radius: 5px;
 }
 
 .hero p {
-    max-width: 600px;
+    max-width: 650px;
     margin: auto;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.8;
     font-size: 15px;
 }
 
-/* GALERIE */
-
 .container {
     max-width: 1150px;
-    margin: auto;
-    padding: 45px 22px 70px;
+    margin: 55px auto;
+    padding: 0 20px;
 }
 
-.gallery-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.gallery-heading h2 {
-    color: var(--purple);
-    font-size: 23px;
+.section-title h2 {
+    color: var(--primary);
+    font-size: 27px;
 }
 
 .counter {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* DIAPORAMA */
+
+.slideshow {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    background: #eceaf1;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.slide-info {
+    text-align: center;
+    margin-top: 15px;
     color: var(--muted);
     font-size: 14px;
 }
 
-.gallery {
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: 0;
+    padding: 13px 22px;
+    background: var(--primary);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: var(--secondary);
+}
+
+button.play {
+    background: var(--blue);
+}
+
+/* GRILLE */
+
+.gallery-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 15px;
+    margin-top: 65px;
 }
 
 .photo-card {
-    position: relative;
-    height: 235px;
+    height: 220px;
+    background: #eceaf1;
+    border-radius: 6px;
     overflow: hidden;
-    background: #e9e8ef;
-    border-radius: 9px;
     cursor: pointer;
-    border: 1px solid #e4e4eb;
 }
 
 .photo-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform .35s ease;
+    transition: transform .3s;
 }
 
 .photo-card:hover img {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
-.photo-number {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    background: rgba(36,17,63,.85);
-    color: white;
-    font-size: 12px;
-    padding: 6px 10px;
-    border-radius: 4px;
-}
-
-/* CHARGEMENT */
-
-.message {
+.status {
     text-align: center;
-    padding: 55px 15px;
+    padding: 25px;
     color: var(--muted);
-    grid-column: 1 / -1;
-    line-height: 1.7;
 }
 
-.loader {
-    width: 35px;
-    height: 35px;
-    border: 3px solid #ddd;
-    border-top-color: var(--purple-light);
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-    margin: 0 auto 15px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-/* PHOTO INTROUVABLE */
-
-.photo-error {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    color: #777;
-    font-size: 13px;
-    text-align: center;
-    padding: 15px;
-    gap: 8px;
-}
-
-/* LIGHTBOX */
+/* AGRANDISSEMENT */
 
 .lightbox {
+    display: none;
     position: fixed;
     inset: 0;
-    z-index: 1000;
-    background: rgba(10, 8, 18, .96);
-    display: none;
-    align-items: center;
+    background: rgba(15, 10, 25, .95);
+    z-index: 500;
     justify-content: center;
-    padding: 60px 65px;
-}
-
-.lightbox.open {
-    display: flex;
+    align-items: center;
+    padding: 20px;
 }
 
 .lightbox img {
-    max-width: 100%;
-    max-height: 82vh;
+    max-width: 90%;
+    max-height: 85vh;
     object-fit: contain;
-    border-radius: 5px;
 }
 
 .close {
     position: absolute;
-    top: 18px;
+    top: 20px;
     right: 25px;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
+    font-size: 30px;
     background: none;
-    border: none;
 }
 
-.arrow {
+.lightbox-controls {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: rgba(255,255,255,.13);
-    color: white;
-    width: 45px;
-    height: 55px;
-    font-size: 27px;
-    cursor: pointer;
-    border-radius: 5px;
+    bottom: 20px;
+    display: flex;
+    gap: 15px;
 }
-
-.arrow:hover {
-    background: rgba(255,255,255,.3);
-}
-
-.previous {
-    left: 15px;
-}
-
-.next {
-    right: 15px;
-}
-
-.photo-position {
-    position: absolute;
-    bottom: 18px;
-    color: white;
-    font-size: 13px;
-}
-
-/* PIED DE PAGE */
 
 footer {
-    background: var(--purple);
+    background: var(--primary);
     color: white;
     text-align: center;
-    padding: 27px 15px;
+    padding: 35px 20px;
     font-size: 13px;
     line-height: 1.8;
 }
 
-footer span {
-    color: #cbb7ed;
-}
-
-/* RESPONSIVE */
-
 @media(max-width: 850px) {
-    .gallery {
+    .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .photo-card {
-        height: 210px;
+    .slideshow {
+        height: 420px;
     }
 }
 
 @media(max-width: 600px) {
-    .navbar {
+    nav {
         flex-direction: column;
     }
 
     .nav-links {
         justify-content: center;
-        gap: 15px;
+        gap: 13px;
     }
 
-    .hero {
-        padding: 45px 18px;
+    .nav-links a {
+        font-size: 12px;
     }
 
-    .gallery {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
 
     .photo-card {
-        height: 170px;
+        height: 150px;
     }
 
-    .container {
-        padding: 30px 12px 50px;
-    }
-
-    .lightbox {
-        padding: 55px 12px;
-    }
-
-    .previous {
-        left: 5px;
-    }
-
-    .next {
-        right: 5px;
-    }
-}
-
-@media(max-width: 350px) {
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .photo-card {
-        height: 230px;
+    .slideshow {
+        height: 300px;
     }
 }
 </style>
@@ -360,203 +308,283 @@ footer span {
 <body>
 
 <header>
-    <nav class="navbar">
-        <a href="index.html" class="logo">AGRONOMIE AUC</a>
+<nav>
+    <div class="logo">MES SOUVENIRS</div>
 
-        <div class="nav-links">
-            <a href="index.html">Accueil</a>
-            <a href="promotion.html">Promotion</a>
-            <a href="galerie.html" class="active">Galerie</a>
-            <a href="events.html">Souvenirs</a>
-            <a href="personalites.html">Personnalités</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="promotion.html">Promotion</a>
+        <a href="personalites.html">Personnalités</a>
+        <a href="galerie.html" class="active">Galerie</a>
+        <a href="events.html">Événements</a>
+    </div>
+</nav>
 </header>
 
 <section class="hero">
-    <span class="tag">NOS SOUVENIRS · AG II</span>
+    <div class="hero-label">AGRONOMIE — AUC — AG II</div>
 
-    <h1>La galerie de nos souvenirs</h1>
+    <h1>Notre galerie de souvenirs</h1>
+
+    <div class="divider"></div>
 
     <p>
-        Des moments partagés, des visages familiers et des souvenirs
-        qui resteront gravés dans notre parcours à l'Université
-        Américaine des Caraïbes.
+        Chaque photographie conserve un moment de notre histoire.
+        Retrouvez ici les images de notre parcours universitaire
+        et les souvenirs de notre promotion.
     </p>
 </section>
 
 <main class="container">
 
-    <div class="gallery-heading">
-        <h2>Nos photographies</h2>
-        <span class="counter" id="counter">Chargement...</span>
+    <div class="section-title">
+        <h2>Diaporama</h2>
     </div>
 
-    <div class="gallery" id="gallery">
-        <div class="message">
-            <div class="loader"></div>
-            Chargement des photographies...
-        </div>
+    <div class="slideshow">
+        <img id="mainImage" src="" alt="Souvenir AG II">
     </div>
+
+    <div class="slide-info">
+        Photo <span id="current">0</span> sur
+        <span id="total">0</span>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousPhoto()">Précédent</button>
+        <button class="play" id="playButton" onclick="togglePlay()">Pause</button>
+        <button onclick="nextPhoto()">Suivant</button>
+    </div>
+
+    <div class="section-title" style="margin-top:75px;">
+        <h2>Toutes nos photographies</h2>
+    </div>
+
+    <div class="counter" id="gridCounter">
+        Chargement des photographies...
+    </div>
+
+    <div class="gallery-grid" id="gallery"></div>
+
+    <div class="status" id="status"></div>
 
 </main>
 
+<!-- LIGHTBOX -->
+
 <div class="lightbox" id="lightbox">
 
-    <button class="close" id="close" aria-label="Fermer">&times;</button>
-
-    <button class="arrow previous" id="previous" aria-label="Précédent">&#10094;</button>
+    <button class="close" onclick="closeLightbox()">×</button>
 
     <img id="lightboxImage" src="" alt="Photographie agrandie">
 
-    <button class="arrow next" id="next" aria-label="Suivant">&#10095;</button>
-
-    <div class="photo-position" id="photoPosition"></div>
+    <div class="lightbox-controls">
+        <button onclick="lightboxPrevious()">Précédent</button>
+        <button onclick="lightboxNext()">Suivant</button>
+    </div>
 
 </div>
 
 <footer>
-    <p>AGRonomie AUC — AG II</p>
-    <span>Des souvenirs, une promotion, une histoire.</span>
+    <p>MES SOUVENIRS — AGRONOMIE AUC</p>
+    <p>41 personnalités, une histoire commune.</p>
 </footer>
 
 <script>
-const gallery = document.getElementById("gallery");
-const counter = document.getElementById("counter");
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const photoPosition = document.getElementById("photoPosition");
-
 let photos = [];
 let currentIndex = 0;
+let playing = true;
+let timer = null;
 
-/*
-  Prépare les chemins possibles.
+const mainImage = document.getElementById("mainImage");
+const gallery = document.getElementById("gallery");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
 
-  Si la photo est dans images/ :
-  images/nom.jpg
+function getPhotoPaths(filename) {
+    filename = String(filename).trim();
 
-  Si elle est à la racine :
-  nom.jpg
-
-  Le code essaie les deux emplacements.
-*/
-
-function getPhotoCandidates(filename) {
-
-    const clean = String(filename).trim().replace(/^\.?\//, "");
-
-    if (clean.startsWith("http://") || clean.startsWith("https://")) {
-        return [clean];
+    if (filename.startsWith("http://") ||
+        filename.startsWith("https://")) {
+        return [filename];
     }
 
-    if (clean.startsWith("images/")) {
-        return [
-            clean,
-            clean.substring("images/".length)
-        ];
+    if (filename.startsWith("images/")) {
+        return [filename, filename.substring(7)];
     }
 
-    return [
-        "images/" + clean,
-        clean
-    ];
+    return [filename, "images/" + filename];
 }
 
-/* Essaie les différents chemins */
+function getFilename(photo) {
+    if (typeof photo === "string") return photo;
 
-function loadImage(img, filename, onSuccess, onError) {
+    return photo.src || photo.url ||
+           photo.filename || photo.name;
+}
 
-    const paths = getPhotoCandidates(filename);
+/* Charge une image en essayant plusieurs chemins */
 
-    let index = 0;
+function loadImage(filename, callback) {
+    const paths = getPhotoPaths(filename);
+    let attempt = 0;
 
-    img.onerror = function() {
-        index++;
+    function tryPath() {
+        const img = new Image();
 
-        if (index < paths.length) {
-            img.src = paths[index];
-        } else {
-            img.onerror = null;
+        img.onload = () => callback(img.src);
 
-            if (onError) {
-                onError();
+        img.onerror = () => {
+            attempt++;
+
+            if (attempt < paths.length) {
+                tryPath();
+            } else {
+                callback(null);
             }
-        }
-    };
+        };
 
-    img.onload = function() {
-        img.onerror = null;
+        img.src = paths[attempt];
+    }
 
-        if (onSuccess) {
-            onSuccess();
-        }
-    };
-
-    img.src = paths[index];
+    tryPath();
 }
 
-/* Affiche une photo */
+/* Affichage du diaporama */
 
-function createPhoto(filename, index) {
+function showPhoto() {
+    if (!photos.length) return;
 
-    const card = document.createElement("div");
-    card.className = "photo-card";
+    const filename = getFilename(photos[currentIndex]);
 
-    const img = document.createElement("img");
+    document.getElementById("current").textContent =
+        currentIndex + 1;
 
-    img.alt = "Souvenir AG II numéro " + (index + 1);
-    img.loading = "lazy";
-
-    const number = document.createElement("span");
-    number.className = "photo-number";
-    number.textContent = "Photo " + (index + 1);
-
-    card.appendChild(img);
-    card.appendChild(number);
-
-    loadImage(
-        img,
-        filename,
-        function() {
-            card.addEventListener("click", function() {
-                openLightbox(index);
-            });
-        },
-        function() {
-            card.innerHTML = "";
-
-            const error = document.createElement("div");
-            error.className = "photo-error";
-
-            const title = document.createElement("strong");
-            title.textContent = "Photo introuvable";
-
-            const name = document.createElement("span");
-            name.textContent = filename;
-
-            error.appendChild(title);
-            error.appendChild(name);
-
-            card.appendChild(error);
-            card.style.cursor = "default";
+    loadImage(filename, src => {
+        if (src && currentIndex >= 0) {
+            mainImage.src = src;
+        } else {
+            mainImage.removeAttribute("src");
+            mainImage.alt = "Photographie indisponible";
         }
-    );
-
-    return card;
+    });
 }
 
-/* Charge le fichier JSON */
+function nextPhoto() {
+    if (!photos.length) return;
+
+    currentIndex = (currentIndex + 1) % photos.length;
+    showPhoto();
+}
+
+function previousPhoto() {
+    if (!photos.length) return;
+
+    currentIndex =
+        (currentIndex - 1 + photos.length) % photos.length;
+
+    showPhoto();
+}
+
+/* Lecture automatique : une seconde */
+
+function startPlay() {
+    clearInterval(timer);
+    playing = true;
+    document.getElementById("playButton").textContent = "Pause";
+
+    timer = setInterval(nextPhoto, 1000);
+}
+
+function stopPlay() {
+    clearInterval(timer);
+    playing = false;
+    document.getElementById("playButton").textContent = "Lecture";
+}
+
+function togglePlay() {
+    playing ? stopPlay() : startPlay();
+}
+
+/* Création de la grille */
+
+function createGallery() {
+    gallery.innerHTML = "";
+
+    photos.forEach((photo, index) => {
+        const filename = getFilename(photo);
+
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = "Souvenir AG II";
+
+        loadImage(filename, src => {
+            if (src) {
+                img.src = src;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        card.appendChild(img);
+
+        card.onclick = () => {
+            currentIndex = index;
+            showLightbox();
+        };
+
+        gallery.appendChild(card);
+    });
+}
+
+/* Agrandissement */
+
+function showLightbox() {
+    const filename = getFilename(photos[currentIndex]);
+
+    loadImage(filename, src => {
+        if (src) {
+            lightboxImage.src = src;
+            lightbox.style.display = "flex";
+        }
+    });
+}
+
+function closeLightbox() {
+    lightbox.style.display = "none";
+}
+
+function lightboxNext() {
+    nextPhoto();
+    showLightbox();
+}
+
+function lightboxPrevious() {
+    previousPhoto();
+    showLightbox();
+}
+
+/* Clavier */
+
+document.addEventListener("keydown", event => {
+    if (lightbox.style.display !== "flex") return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") lightboxNext();
+    if (event.key === "ArrowLeft") lightboxPrevious();
+});
+
+/* Chargement des photos */
 
 async function loadPhotos() {
-
     try {
-
         const response = await fetch("./photos.json");
 
         if (!response.ok) {
-            throw new Error("Le fichier photos.json est introuvable.");
+            throw new Error("photos.json introuvable");
         }
 
         const data = await response.json();
@@ -564,166 +592,28 @@ async function loadPhotos() {
         photos = Array.isArray(data) ? data : data.photos;
 
         if (!Array.isArray(photos) || photos.length === 0) {
-            throw new Error("Aucune photographie n'est enregistrée dans photos.json.");
+            throw new Error("Aucune photo dans photos.json");
         }
 
-        gallery.innerHTML = "";
+        document.getElementById("total").textContent =
+            photos.length;
 
-        photos.forEach(function(photo, index) {
+        document.getElementById("gridCounter").textContent =
+            photos.length + " photographies répertoriées";
 
-            let filename = typeof photo === "string"
-                ? photo
-                : photo.src || photo.url || photo.filename || photo.name;
+        showPhoto();
+        createGallery();
+        startPlay();
 
-            if (!filename) return;
-
-            gallery.appendChild(createPhoto(filename, index));
-
-        });
-
-        counter.textContent = photos.length + " photographies";
-
-    } catch(error) {
-
-        gallery.innerHTML = "";
-
-        const message = document.createElement("div");
-        message.className = "message";
-
-        const title = document.createElement("strong");
-        title.textContent = "Impossible de charger la galerie.";
-
-        const detail = document.createElement("p");
-        detail.textContent = error.message;
-
-        const advice = document.createElement("p");
-        advice.textContent = "Vérifie que photos.json existe à la racine du dépôt.";
-
-        message.appendChild(title);
-        message.appendChild(detail);
-        message.appendChild(advice);
-
-        gallery.appendChild(message);
-
-        counter.textContent = "Erreur de chargement";
-
+    } catch (error) {
         console.error(error);
+
+        document.getElementById("status").textContent =
+            "Impossible de charger les photographies. Vérifiez photos.json.";
     }
 }
-
-/* Ouvre une photographie */
-
-function openLightbox(index) {
-
-    currentIndex = index;
-
-    showCurrentPhoto();
-
-    lightbox.classList.add("open");
-
-    document.body.style.overflow = "hidden";
-}
-
-/* Affiche la photographie sélectionnée */
-
-function showCurrentPhoto() {
-
-    const photo = photos[currentIndex];
-
-    const filename = typeof photo === "string"
-        ? photo
-        : photo.src || photo.url || photo.filename || photo.name;
-
-    loadImage(
-        lightboxImage,
-        filename,
-        null,
-        function() {
-            lightboxImage.alt = "Photo introuvable";
-        }
-    );
-
-    photoPosition.textContent =
-        (currentIndex + 1) + " / " + photos.length;
-}
-
-/* Photo suivante */
-
-function nextPhoto() {
-
-    currentIndex++;
-
-    if (currentIndex >= photos.length) {
-        currentIndex = 0;
-    }
-
-    showCurrentPhoto();
-}
-
-/* Photo précédente */
-
-function previousPhoto() {
-
-    currentIndex--;
-
-    if (currentIndex < 0) {
-        currentIndex = photos.length - 1;
-    }
-
-    showCurrentPhoto();
-}
-
-/* Fermer */
-
-function closeLightbox() {
-
-    lightbox.classList.remove("open");
-
-    document.body.style.overflow = "";
-
-    lightboxImage.src = "";
-}
-
-document.getElementById("close").addEventListener("click", closeLightbox);
-
-document.getElementById("next").addEventListener("click", nextPhoto);
-
-document.getElementById("previous").addEventListener("click", previousPhoto);
-
-/* Fermer en cliquant sur le fond */
-
-lightbox.addEventListener("click", function(event) {
-
-    if (event.target === lightbox) {
-        closeLightbox();
-    }
-
-});
-
-/* Navigation au clavier */
-
-document.addEventListener("keydown", function(event) {
-
-    if (!lightbox.classList.contains("open")) return;
-
-    if (event.key === "Escape") {
-        closeLightbox();
-    }
-
-    if (event.key === "ArrowRight") {
-        nextPhoto();
-    }
-
-    if (event.key === "ArrowLeft") {
-        previousPhoto();
-    }
-
-});
-
-/* Démarrage */
 
 loadPhotos();
-
 </script>
 
 </body>
