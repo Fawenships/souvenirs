@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -31,6 +32,8 @@ body{
     color:var(--text);
 }
 
+/* NAVIGATION */
+
 header{
     background:white;
     border-bottom:1px solid var(--border);
@@ -53,6 +56,7 @@ nav{
     color:var(--primary);
     font-size:19px;
     font-weight:bold;
+    letter-spacing:1px;
 }
 
 .nav-links{
@@ -94,20 +98,20 @@ nav{
     margin:20px 0;
 }
 
-.intro p{
-    color:var(--muted);
-    line-height:1.8;
-    max-width:650px;
-    margin:auto;
-    font-size:14px;
-}
-
 .line{
     width:50px;
     height:4px;
     background:var(--secondary);
     margin:22px auto;
     border-radius:5px;
+}
+
+.intro p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+    margin:auto;
+    font-size:14px;
 }
 
 /* GALERIE */
@@ -141,6 +145,7 @@ nav{
 #photoCount{
     color:var(--secondary);
     font-weight:bold;
+    font-size:14px;
 }
 
 .photo-grid{
@@ -185,13 +190,13 @@ nav{
     line-height:1.8;
 }
 
-/* IMAGE AGRANDIE */
+/* LIGHTBOX */
 
 .lightbox{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(15,10,25,.95);
+    background:rgba(15,10,25,.96);
     z-index:1000;
     justify-content:center;
     align-items:center;
@@ -312,6 +317,7 @@ footer{
 
 <header>
 <nav>
+
     <div class="logo">MES SOUVENIRS</div>
 
     <div class="nav-links">
@@ -321,6 +327,7 @@ footer{
         <a href="galerie.html" class="active">Galerie</a>
         <a href="events.html">Événements</a>
     </div>
+
 </nav>
 </header>
 
@@ -343,31 +350,39 @@ footer{
 <main class="gallery-container">
 
     <div class="gallery-header">
+
         <div>
             <h2>Toutes nos photographies</h2>
             <p>Une collection de souvenirs de notre promotion.</p>
         </div>
 
         <div id="photoCount">Chargement...</div>
+
     </div>
 
     <div id="photoGrid" class="photo-grid">
-        <div class="loading">Chargement des photographies...</div>
+        <div class="loading">
+            Chargement des photographies...
+        </div>
     </div>
 
 </main>
 
-<!-- IMAGE AGRANDIE -->
+<!-- PHOTO AGRANDIE -->
 
 <div class="lightbox" id="lightbox">
 
     <button class="close" onclick="closeLightbox()">×</button>
 
-    <button class="lightbox-button previous" onclick="changePhoto(-1)">‹</button>
+    <button class="lightbox-button previous" onclick="changePhoto(-1)">
+        ‹
+    </button>
 
     <img id="largeImage" src="" alt="Photographie agrandie">
 
-    <button class="lightbox-button next" onclick="changePhoto(1)">›</button>
+    <button class="lightbox-button next" onclick="changePhoto(1)">
+        ›
+    </button>
 
     <div class="lightbox-counter" id="lightboxCounter"></div>
 
@@ -387,7 +402,31 @@ let currentIndex = 0;
 const grid = document.getElementById("photoGrid");
 const count = document.getElementById("photoCount");
 
-/* CHARGER LE FICHIER JSON */
+/* CONSTRUIRE LE CHEMIN DES PHOTOS */
+
+function getPhotoPath(filename){
+
+    filename = filename.replace(/\\/g,"/");
+
+    if(
+        filename.startsWith("http://") ||
+        filename.startsWith("https://")
+    ){
+        return filename;
+    }
+
+    if(filename.startsWith("images/")){
+        return "./" + filename;
+    }
+
+    if(filename.startsWith("/")){
+        return "." + filename;
+    }
+
+    return "./images/" + filename;
+}
+
+/* CHARGER PHOTOS.JSON */
 
 async function loadGallery(){
 
@@ -401,41 +440,23 @@ async function loadGallery(){
 
         const data = await response.json();
 
-        const list = Array.isArray(data) ? data : data.photos;
+        const list = Array.isArray(data)
+            ? data
+            : data.photos;
 
         if(!Array.isArray(list) || list.length === 0){
-            throw new Error("Aucune photographie dans photos.json.");
+            throw new Error("Aucune photographie trouvée.");
         }
 
         photos = list.map(item => {
 
-            let filename = typeof item === "string"
+            const filename = typeof item === "string"
                 ? item
                 : item.filename || item.src || item.name;
 
-            if(!filename){
-                return null;
-            }
-
-            filename = filename.replace(/\\/g,"/");
-
-            if(
-                filename.startsWith("http://") ||
-                filename.startsWith("https://") ||
-                filename.startsWith("/")
-            ){
-                return filename;
-            }
-
-            if(filename.startsWith("images/")){
-                return "./" + filename;
-            }
-
-            return "./images/" + filename;
+            return filename ? getPhotoPath(filename) : null;
 
         }).filter(Boolean);
-
-        count.textContent = photos.length + " photographies";
 
         if(photos.length === 0){
             throw new Error("Aucun nom de fichier valide.");
@@ -447,24 +468,26 @@ async function loadGallery(){
 
         console.error(error);
 
-        count.textContent = "Erreur de chargement";
+        count.textContent = "Erreur";
 
         grid.innerHTML = `
             <div class="error">
                 <strong>Impossible de charger les photographies.</strong>
                 <br>${error.message}
-                <br>Vérifiez le fichier photos.json et le dossier images.
+                <br>Vérifiez le fichier photos.json.
             </div>
         `;
 
     }
 }
 
-/* AFFICHER TOUTES LES PHOTOS */
+/* AFFICHER LES PHOTOS */
 
 function displayPhotos(){
 
     grid.innerHTML = "";
+
+    let displayed = 0;
 
     photos.forEach((photo,index)=>{
 
@@ -478,11 +501,23 @@ function displayPhotos(){
         img.loading = "lazy";
 
         img.onerror = function(){
+
             card.remove();
+
             count.textContent =
-                document.querySelectorAll(".photo-card").length +
-                " photographies affichées";
+                displayed + " photographies affichées";
+
             console.error("Image introuvable :",photo);
+
+        };
+
+        img.onload = function(){
+
+            displayed++;
+
+            count.textContent =
+                displayed + " / " + photos.length + " photographies";
+
         };
 
         card.onclick = function(){
@@ -490,6 +525,7 @@ function displayPhotos(){
         };
 
         const number = document.createElement("div");
+
         number.className = "photo-number";
         number.textContent = "Photographie " + (index+1);
 
@@ -502,7 +538,7 @@ function displayPhotos(){
 
 }
 
-/* AGRANDIR UNE PHOTO */
+/* AGRANDIR */
 
 function openLightbox(index){
 
@@ -514,18 +550,17 @@ function openLightbox(index){
 
 }
 
-/* METTRE À JOUR L'IMAGE */
+/* CHANGER DE PHOTO */
 
 function updateLightbox(){
 
-    document.getElementById("largeImage").src = photos[currentIndex];
+    document.getElementById("largeImage").src =
+        photos[currentIndex];
 
     document.getElementById("lightboxCounter").textContent =
         (currentIndex+1) + " / " + photos.length;
 
 }
-
-/* CHANGER D'IMAGE */
 
 function changePhoto(direction){
 
@@ -563,6 +598,8 @@ document.addEventListener("keydown",function(event){
     }
 
 });
+
+/* INITIALISATION */
 
 loadGallery();
 
