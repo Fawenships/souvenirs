@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,232 +6,247 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#24113f">
 
-<title>Nos Personnalités | Agronomie AG II</title>
+<title>Nos personnalités | Mes Souvenirs</title>
+<meta name="description" content="Découvrez les personnalités de notre promotion.">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+    --primary:#24113f;
+    --secondary:#4b2481;
+    --blue:#1764c0;
+    --background:#f7f8fc;
+    --text:#252333;
+    --muted:#777789;
+    --border:#e9e7ef;
 }
 
-:root {
-    --primary: #24113f;
-    --secondary: #4b2481;
-    --blue: #1764c0;
-    --background: #f7f8fc;
-    --text: #252333;
-    --muted: #777789;
-    --border: #e9e7ef;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
+body{
+    font-family:Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
 }
 
-header {
-    background: white;
-    border-bottom: 1px solid var(--border);
+header{
+    background:white;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
 }
 
-nav {
-    max-width: 1150px;
-    margin: auto;
-    padding: 19px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+nav{
+    max-width:1150px;
+    margin:auto;
+    padding:19px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
 }
 
-.logo {
-    color: var(--primary);
-    font-weight: bold;
-    font-size: 19px;
-    letter-spacing: 1px;
+.logo{
+    color:var(--primary);
+    font-size:19px;
+    font-weight:bold;
+    letter-spacing:1px;
 }
 
-.nav-links {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
+.nav-links{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
 }
 
-.nav-links a {
-    text-decoration: none;
-    color: #555;
-    font-size: 14px;
+.nav-links a{
+    text-decoration:none;
+    color:#555;
+    font-size:14px;
 }
 
 .nav-links a:hover,
-.nav-links .active {
-    color: var(--secondary);
-    font-weight: bold;
+.nav-links .active{
+    color:var(--secondary);
+    font-weight:bold;
 }
 
-.hero {
-    background: white;
-    text-align: center;
-    padding: 75px 20px;
+.hero{
+    background:white;
+    text-align:center;
+    padding:75px 20px;
 }
 
-.hero-label {
-    color: var(--secondary);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+.hero-label{
+    color:var(--secondary);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:20px;
 }
 
-.hero h1 {
-    color: var(--primary);
-    font-size: 40px;
-    margin-bottom: 18px;
+.hero h1{
+    color:var(--primary);
+    font-size:42px;
 }
 
-.hero p {
-    max-width: 650px;
-    margin: auto;
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 15px;
+.divider{
+    width:55px;
+    height:4px;
+    background:var(--secondary);
+    margin:23px auto;
+    border-radius:5px;
 }
 
-.divider {
-    width: 55px;
-    height: 4px;
-    background: var(--secondary);
-    margin: 23px auto;
-    border-radius: 5px;
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
 }
 
-.container {
-    max-width: 1150px;
-    margin: 55px auto;
-    padding: 0 20px;
+.container{
+    max-width:1150px;
+    margin:55px auto;
+    padding:0 20px;
 }
 
-.search-box {
-    max-width: 500px;
-    margin: 0 auto 35px;
+.intro{
+    text-align:center;
+    margin-bottom:35px;
 }
 
-.search-box input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    outline: none;
-    font-size: 14px;
+.intro h2{
+    color:var(--primary);
+    font-size:27px;
+    margin-bottom:12px;
 }
 
-.search-box input:focus {
-    border-color: var(--secondary);
+.intro p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
 }
 
-.counter {
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 25px;
+.search-box{
+    max-width:500px;
+    margin:30px auto 40px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+.search-box input{
+    width:100%;
+    padding:15px 17px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    font-size:14px;
+    outline:none;
 }
 
-.card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 25px;
-    transition: .2s;
+.search-box input:focus{
+    border-color:var(--secondary);
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #cbbbe0;
+.student-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
 }
 
-.number {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 17px;
+.student-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:25px;
+    transition:.2s;
 }
 
-.card h2 {
-    color: var(--primary);
-    font-size: 17px;
-    line-height: 1.5;
-    margin-bottom: 13px;
+.student-card:hover{
+    transform:translateY(-4px);
+    border-color:#cbbbe0;
 }
 
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
+.student-number{
+    color:var(--blue);
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:15px;
 }
 
-.tag {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 6px 10px;
-    background: #f1edf8;
-    color: var(--secondary);
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: bold;
+.student-card h3{
+    color:var(--primary);
+    font-size:17px;
+    line-height:1.5;
+    margin-bottom:13px;
 }
 
-.empty {
-    display: none;
-    text-align: center;
-    color: var(--muted);
-    padding: 35px;
+.student-card p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
 }
 
-footer {
-    margin-top: 70px;
-    padding: 35px 20px;
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.8;
+.student-card .tag{
+    display:inline-block;
+    margin-top:17px;
+    padding:6px 10px;
+    background:#f1edf8;
+    color:var(--secondary);
+    border-radius:4px;
+    font-size:11px;
+    font-weight:bold;
 }
 
-@media(max-width: 850px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:35px;
+    display:none;
+}
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:75px;
+}
+
+footer p{
+    font-size:13px;
+    line-height:1.8;
+}
+
+@media(max-width:850px){
+    .student-grid{
+        grid-template-columns:repeat(2,1fr);
     }
 }
 
-@media(max-width: 600px) {
-    nav {
-        flex-direction: column;
+@media(max-width:600px){
+    nav{
+        flex-direction:column;
     }
 
-    .nav-links {
-        justify-content: center;
-        gap: 13px;
+    .nav-links{
+        justify-content:center;
+        gap:15px;
     }
 
-    .nav-links a {
-        font-size: 12px;
+    .nav-links a{
+        font-size:12px;
     }
 
-    .hero h1 {
-        font-size: 30px;
+    .hero h1{
+        font-size:32px;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    .student-grid{
+        grid-template-columns:1fr;
     }
 }
 </style>
@@ -244,8 +260,7 @@ footer {
 
     <div class="nav-links">
         <a href="index.html">Accueil</a>
-        <a href="promotion.html">Promotion</a>
-        <a href="personalites.html" class="active">Personnalités</a>
+        <a href="personnalites.html" class="active">Personnalités</a>
         <a href="galerie.html">Galerie</a>
         <a href="events.html">Événements</a>
     </div>
@@ -253,325 +268,39 @@ footer {
 </header>
 
 <section class="hero">
-    <div class="hero-label">AGRONOMIE — AUC — AG II</div>
+    <div class="hero-label">MES SOUVENIRS</div>
 
     <h1>Nos personnalités</h1>
 
     <div class="divider"></div>
 
     <p>
-        41 étudiants, 41 personnalités différentes.
-        Derrière chaque nom se trouve une manière de penser,
-        de parler, de travailler et de participer à la vie
-        de notre promotion.
+        Des caractères différents, des habitudes,
+        des qualités et des façons d'être qui rendent
+        chaque personne unique.
     </p>
 </section>
 
 <main class="container">
+
+    <div class="intro">
+        <h2>Découvrez nos portraits</h2>
+        <p>
+            Chaque étudiant possède sa propre personnalité
+            et apporte quelque chose de particulier à notre histoire.
+        </p>
+    </div>
 
     <div class="search-box">
         <input
             type="search"
             id="search"
             placeholder="Rechercher un étudiant..."
-            oninput="searchStudents()"
+            aria-label="Rechercher un étudiant"
         >
     </div>
 
-    <div class="counter">
-        <span id="count">41</span> personnalités
-    </div>
-
-    <div class="grid" id="students">
-
-        <article class="card">
-            <div class="number">01</div>
-            <h2>JOSEPH Rony Andy Paola</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">02</div>
-            <h2>JOSEPH Ruth-Mania</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">03</div>
-            <h2>LAGUERRE Ernst</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">04</div>
-            <h2>LALOIRE Mikele</h2>
-            <p>Passionné par l'élevage, il possède une expérience pratique dans le domaine agricole.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">05</div>
-            <h2>LAPEINE Frantzy</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">06</div>
-            <h2>LAURENT Adler</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">07</div>
-            <h2>LEVEILLE Schadrac</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">08</div>
-            <h2>LOMING Naica</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">09</div>
-            <h2>LOUIS Doriane Rose Naica</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">10</div>
-            <h2>LOUIS Melissa</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">11</div>
-            <h2>LOUIS Shavensky</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">12</div>
-            <h2>LOZIN Prinneciano</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">13</div>
-            <h2>LUCAS Jean Richard</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">14</div>
-            <h2>MAITRE Woodley</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">15</div>
-            <h2>MARDY Matthew Marlens</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">16</div>
-            <h2>MATILUS Celline</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">17</div>
-            <h2>METELUS Jephté</h2>
-            <p>Celui qui apporte de l'humour à la salle et encourage les autres à travailler.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">18</div>
-            <h2>METELUS John Junior Schneider</h2>
-            <p>Président de la classe, il veille à la discipline, à l'ordre et aux responsabilités.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">19</div>
-            <h2>METTELUS Luderson</h2>
-            <p>Une personne intelligente, précise, qui aime prendre la parole et partager ses idées.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">20</div>
-            <h2>MICHEL Thaïly-Shmyr Francess N</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">21</div>
-            <h2>MONTINE Wolph-Kender</h2>
-            <p>Passionné de jeux vidéo, il reste motivé et déterminé dans son travail.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">22</div>
-            <h2>MONVIL Vanessa</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">23</div>
-            <h2>NOURRISSANT Esmeralda</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">24</div>
-            <h2>NUMA Doodly</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">25</div>
-            <h2>ORESTAL John Kerry</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">26</div>
-            <h2>PIERRE LOUIS Widline</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">27</div>
-            <h2>PIERRE Nadjie</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">28</div>
-            <h2>PIERRE Nehissa Christie</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">29</div>
-            <h2>POULARD Daana Yves-Flore</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">30</div>
-            <h2>REGIS Fawenbert Ashley</h2>
-            <p>Calme et motivé, il avance avec détermination dans son parcours universitaire.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">31</div>
-            <h2>ROBERT Kersy</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">32</div>
-            <h2>ROMELUS Woodro Brucelee</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">33</div>
-            <h2>SALOMON Jaira Sanduleika</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">34</div>
-            <h2>SENAT Achmyr Kervens</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">35</div>
-            <h2>SIMILCA Dave Meller</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">36</div>
-            <h2>SIMON Jude Braumanoir</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">37</div>
-            <h2>SINVIL Merlande</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">38</div>
-            <h2>ST MARTIN Yonglee</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">39</div>
-            <h2>ST-DIC Pierre Lens Aguéro</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">40</div>
-            <h2>THEOPHILE Lucie</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-        <article class="card">
-            <div class="number">41</div>
-            <h2>TREZIL Roodeline</h2>
-            <p>Portrait à compléter.</p>
-            <span class="tag">AG II</span>
-        </article>
-
-    </div>
+    <div class="student-grid" id="studentGrid"></div>
 
     <div class="empty" id="empty">
         Aucun étudiant trouvé.
@@ -580,35 +309,281 @@ footer {
 </main>
 
 <footer>
-    <p>MES SOUVENIRS — AGRONOMIE AUC</p>
-    <p>41 personnalités, une histoire commune.</p>
+    <p>MES SOUVENIRS</p>
+    <p>41 étudiants, des personnalités différentes, une histoire commune.</p>
 </footer>
 
 <script>
-function searchStudents() {
-    const input = document.getElementById("search");
-    const filter = input.value.toLowerCase().trim();
 
-    const cards = document.querySelectorAll(".card");
-    let visible = 0;
+const students = [
 
-    cards.forEach(card => {
-        const name = card.querySelector("h2").textContent.toLowerCase();
-        const description = card.querySelector("p").textContent.toLowerCase();
+{
+name:"JOSEPH Rony Andy Paola",
+description:"Portrait à compléter."
+},
 
-        const match = name.includes(filter) || description.includes(filter);
+{
+name:"JOSEPH Ruth-Mania",
+description:"Portrait à compléter."
+},
 
-        card.style.display = match ? "block" : "none";
+{
+name:"LAGUERRE Ernst",
+description:"Portrait à compléter."
+},
 
-        if (match) visible++;
+{
+name:"LALOIRE Mikele",
+description:"Passionné par l'élevage, il possède une expérience pratique dans le domaine animalier. Son intérêt pour l'agronomie se manifeste notamment à travers son attachement à l'élevage."
+},
+
+{
+name:"LAPEINE Frantzy",
+description:"Portrait à compléter."
+},
+
+{
+name:"LAURENT Adler",
+description:"Portrait à compléter."
+},
+
+{
+name:"LEVEILLE Schadrac",
+description:"Portrait à compléter."
+},
+
+{
+name:"LOMING Naica",
+description:"Portrait à compléter."
+},
+
+{
+name:"LOUIS Doriane Rose Naica",
+description:"Portrait à compléter."
+},
+
+{
+name:"LOUIS Melissa",
+description:"Portrait à compléter."
+},
+
+{
+name:"LOUIS Shavensky",
+description:"Portrait à compléter."
+},
+
+{
+name:"LOZIN Prinneciano",
+description:"Portrait à compléter."
+},
+
+{
+name:"LUCAS Jean Richard",
+description:"Portrait à compléter."
+},
+
+{
+name:"MAITRE Woodley",
+description:"Portrait à compléter."
+},
+
+{
+name:"MARDY Matthew Marlens",
+description:"Portrait à compléter."
+},
+
+{
+name:"MATILUS Celline",
+description:"Portrait à compléter."
+},
+
+{
+name:"METELUS Jephté",
+description:"Connu pour son humour et sa capacité à mettre de l'ambiance dans la salle, il sait aussi encourager les autres à travailler. Il apporte une énergie particulière à la vie de la classe."
+},
+
+{
+name:"METELUS John Junior Schneider",
+description:"Président de la classe, il assume ses responsabilités et veille à la discipline ainsi qu'au bon fonctionnement du groupe."
+},
+
+{
+name:"METTELUS Luderson",
+description:"Intelligent et précis, il aime prendre la parole et partager ses idées. Il se distingue par sa manière de s'exprimer et de participer aux échanges."
+},
+
+{
+name:"MICHEL Thaïly-Shmyr Francess N",
+description:"Portrait à compléter."
+},
+
+{
+name:"MONTINE Wolph-Kender",
+description:"Passionné de jeux vidéo, il est également motivé et travailleur. Il sait associer ses centres d'intérêt à son engagement dans ses études."
+},
+
+{
+name:"MONVIL Vanessa",
+description:"Portrait à compléter."
+},
+
+{
+name:"NOURRISSANT Esmeralda",
+description:"Portrait à compléter."
+},
+
+{
+name:"NUMA Doodly",
+description:"Portrait à compléter."
+},
+
+{
+name:"ORESTAL John Kerry",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE LOUIS Widline",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE Nadjie",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE Nehissa Christie",
+description:"Portrait à compléter."
+},
+
+{
+name:"POULARD Daana Yves-Flore",
+description:"Portrait à compléter."
+},
+
+{
+name:"REGIS Fawenbert Ashley",
+description:"Calme et motivé, il avance avec détermination et participe à la construction de cette aventure commune."
+},
+
+{
+name:"ROBERT Kersy",
+description:"Portrait à compléter."
+},
+
+{
+name:"ROMELUS Woodro Brucelee",
+description:"Portrait à compléter."
+},
+
+{
+name:"SALOMON Jaira Sanduleika",
+description:"Portrait à compléter."
+},
+
+{
+name:"SENAT Achmyr Kervens",
+description:"Portrait à compléter."
+},
+
+{
+name:"SIMILCA Dave Meller",
+description:"Portrait à compléter."
+},
+
+{
+name:"SIMON Jude Braumanoir",
+description:"Portrait à compléter."
+},
+
+{
+name:"SINVIL Merlande",
+description:"Portrait à compléter."
+},
+
+{
+name:"ST MARTIN Yonglee",
+description:"Portrait à compléter."
+},
+
+{
+name:"ST-DIC Pierre Lens Aguéro",
+description:"Portrait à compléter."
+},
+
+{
+name:"THEOPHILE Lucie",
+description:"Portrait à compléter."
+},
+
+{
+name:"TREZIL Roodeline",
+description:"Portrait à compléter."
+}
+
+];
+
+const grid = document.getElementById("studentGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function displayStudents(list){
+
+    grid.innerHTML = "";
+
+    list.forEach((student,index)=>{
+
+        const card = document.createElement("article");
+        card.className = "student-card";
+
+        const number = document.createElement("div");
+        number.className = "student-number";
+        number.textContent = String(students.indexOf(student)+1).padStart(2,"0");
+
+        const name = document.createElement("h3");
+        name.textContent = student.name;
+
+        const description = document.createElement("p");
+        description.textContent = student.description;
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = student.description === "Portrait à compléter."
+            ? "PORTRAIT À COMPLÉTER"
+            : "PORTRAIT";
+
+        card.append(number,name,description,tag);
+        grid.appendChild(card);
+
     });
 
-    document.getElementById("count").textContent = visible;
-
-    document.getElementById("empty").style.display =
-        visible === 0 ? "block" : "none";
+    empty.style.display = list.length ? "none" : "block";
 }
+
+search.addEventListener("input",()=>{
+
+    const value = search.value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"");
+
+    const filtered = students.filter(student=>
+        student.name
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .includes(value)
+    );
+
+    displayStudents(filtered);
+
+});
+
+displayStudents(students);
+
 </script>
 
 </body>
 </html>
+```
