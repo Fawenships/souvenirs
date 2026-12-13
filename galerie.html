@@ -1,537 +1,574 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
-<head>
 
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#14243A">
+<meta name="theme-color" content="#24113f">
 
-<title>Galerie — Mémoires Agronomie AUC</title>
+<title>Galerie | Mes Souvenirs AG II</title>
 
 <style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+    --primary:#24113f;
+    --secondary:#4b2481;
+    --blue:#1764c0;
+    --background:#f7f8fc;
+    --text:#252333;
+    --muted:#777789;
+    --border:#e9e7ef;
 }
 
-body {
-    background: #f5f6f8;
-    color: #14243A;
-    font-family: Arial, sans-serif;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-header {
-    height: 75px;
-    background: #14243A;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
+body{
+    font-family:Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
 }
 
-.logo {
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-decoration: none;
+header{
+    background:white;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
 }
 
-nav {
-    display: flex;
-    gap: 28px;
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:19px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+.logo{
+    color:var(--primary);
+    font-size:19px;
+    font-weight:bold;
 }
 
-nav a:hover {
-    color: #B69A63;
+.nav-links{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
 }
 
-.hero {
-    background: linear-gradient(
-        rgba(20,36,58,.94),
-        rgba(20,36,58,.94)
-    );
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
+.nav-links a{
+    text-decoration:none;
+    color:#555;
+    font-size:14px;
 }
 
-.hero h1 {
-    font-size: clamp(30px, 5vw, 46px);
-    margin-bottom: 15px;
+.nav-links a:hover,
+.nav-links .active{
+    color:var(--secondary);
+    font-weight:bold;
 }
 
-.hero p {
-    color: #d5d9df;
-    line-height: 1.7;
+/* INTRODUCTION */
+
+.intro{
+    background:white;
+    text-align:center;
+    padding:65px 20px;
 }
 
-.container {
-    width: min(1200px, 92%);
-    margin: 50px auto;
+.intro span{
+    color:var(--secondary);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
 }
 
-.gallery-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 15px;
+.intro h1{
+    color:var(--primary);
+    font-size:38px;
+    margin:20px 0;
 }
 
-.gallery-heading h2 {
-    font-size: 25px;
+.intro p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+    margin:auto;
+    font-size:14px;
 }
 
-.count {
-    color: #777;
-    font-size: 14px;
+.line{
+    width:50px;
+    height:4px;
+    background:var(--secondary);
+    margin:22px auto;
+    border-radius:5px;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+/* GALERIE */
+
+.gallery-container{
+    max-width:1200px;
+    margin:55px auto;
+    padding:0 20px;
 }
 
-.gallery-item {
-    border: none;
-    background: white;
-    height: 260px;
-    overflow: hidden;
-    cursor: pointer;
-    border-radius: 5px;
+.gallery-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
 }
 
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .5s ease;
+.gallery-header h2{
+    color:var(--primary);
+    font-size:23px;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.05);
+.gallery-header p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:7px;
 }
 
-.loading {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 50px 10px;
-    color: #777;
+#photoCount{
+    color:var(--secondary);
+    font-weight:bold;
 }
 
-footer {
-    margin-top: 70px;
-    padding: 30px 15px;
-    background: #14243A;
-    color: white;
-    text-align: center;
-    font-size: 13px;
+.photo-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
 }
 
-/* Visionneuse */
-
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.96);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 20px;
+.photo-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.lightbox.active {
-    display: flex;
+.photo-card:hover{
+    transform:translateY(-4px);
+    border-color:#bba8d6;
 }
 
-.lightbox img {
-    max-width: 90%;
-    max-height: 80vh;
-    object-fit: contain;
+.photo-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+    background:#eeeaf3;
 }
 
-.lightbox button {
-    position: absolute;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
-    padding: 10px;
+.photo-number{
+    padding:12px;
+    font-size:12px;
+    color:var(--muted);
 }
 
-.close {
-    top: 15px;
-    right: 25px;
+.loading,
+.error{
+    text-align:center;
+    padding:45px 15px;
+    color:var(--muted);
+    line-height:1.8;
 }
 
-.previous {
-    left: 15px;
-    top: 50%;
+/* IMAGE AGRANDIE */
+
+.lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,10,25,.95);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
 }
 
-.next {
-    right: 15px;
-    top: 50%;
+.lightbox.active{
+    display:flex;
 }
 
-.caption {
-    position: absolute;
-    bottom: 20px;
-    color: white;
-    font-size: 14px;
+.lightbox img{
+    max-width:100%;
+    max-height:80vh;
+    object-fit:contain;
 }
 
-@media(max-width:800px) {
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:35px;
+    color:white;
+    background:none;
+    border:0;
+    cursor:pointer;
+}
 
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+.lightbox-button{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:25px;
+    padding:15px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.previous{
+    left:15px;
+}
+
+.next{
+    right:15px;
+}
+
+.lightbox-counter{
+    position:absolute;
+    bottom:20px;
+    color:white;
+    font-size:14px;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+    .photo-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:650px){
+
+    nav{
+        flex-direction:column;
     }
 
-    .gallery-item {
-        height: 210px;
+    .nav-links{
+        justify-content:center;
+        gap:14px;
     }
 
-    header {
-        padding: 0 5%;
+    .intro h1{
+        font-size:30px;
     }
 
-    nav {
-        gap: 13px;
+    .photo-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
     }
 
-    nav a {
-        font-size: 12px;
+    .photo-card img{
+        height:170px;
+    }
+
+    .lightbox-button{
+        font-size:18px;
+        padding:10px;
     }
 }
 
-@media(max-width:500px) {
-
-    .gallery-grid {
-        grid-template-columns: 1fr;
+@media(max-width:380px){
+    .photo-grid{
+        grid-template-columns:1fr;
     }
 
-    .gallery-item {
-        height: 250px;
+    .photo-card img{
+        height:230px;
     }
-
-    .logo {
-        font-size: 16px;
-    }
-
-    nav {
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
+<nav>
+    <div class="logo">MES SOUVENIRS</div>
 
-    <a href="index.html" class="logo">KEDASSA</a>
-
-    <nav>
+    <div class="nav-links">
         <a href="index.html">Accueil</a>
-        <a href="galerie.html">Galerie</a>
         <a href="promotion.html">Promotion</a>
-        <a href="evenements.html">Événements</a>
-    </nav>
-
+        <a href="personalites.html">Personnalités</a>
+        <a href="galerie.html" class="active">Galerie</a>
+        <a href="events.html">Événements</a>
+    </div>
+</nav>
 </header>
 
-<section class="hero">
+<section class="intro">
 
-    <h1>Nos souvenirs en images</h1>
+    <span>AGRONOMIE — AUC — AG II</span>
+
+    <h1>Notre galerie de souvenirs</h1>
+
+    <div class="line"></div>
 
     <p>
-        Les moments qui ont marqué notre parcours
-        au sein de la promotion Agronomie AUC.
+        Chaque photographie conserve un instant de notre histoire.
+        Retrouvez ici les moments partagés, les rencontres
+        et les souvenirs de notre promotion.
     </p>
 
 </section>
 
-<main class="container">
+<main class="gallery-container">
 
-    <div class="gallery-heading">
+    <div class="gallery-header">
+        <div>
+            <h2>Toutes nos photographies</h2>
+            <p>Une collection de souvenirs de notre promotion.</p>
+        </div>
 
-        <h2>Photographies</h2>
-
-        <span class="count">
-            <span id="photoCount">0</span> photos
-        </span>
-
+        <div id="photoCount">Chargement...</div>
     </div>
 
-    <div class="gallery-grid" id="galleryGrid">
-
-        <p class="loading">Chargement des photographies...</p>
-
+    <div id="photoGrid" class="photo-grid">
+        <div class="loading">Chargement des photographies...</div>
     </div>
 
 </main>
 
-<footer>
-
-    © <span id="year"></span> — Mémoires Agronomie AUC
-
-</footer>
+<!-- IMAGE AGRANDIE -->
 
 <div class="lightbox" id="lightbox">
 
-    <button class="close" id="closeLightbox" aria-label="Fermer">
-        ×
-    </button>
+    <button class="close" onclick="closeLightbox()">×</button>
 
-    <button class="previous" id="prevPhoto" aria-label="Précédent">
-        &#10094;
-    </button>
+    <button class="lightbox-button previous" onclick="changePhoto(-1)">‹</button>
 
-    <img id="lightboxImage" src="" alt="Photographie agrandie">
+    <img id="largeImage" src="" alt="Photographie agrandie">
 
-    <button class="next" id="nextPhoto" aria-label="Suivant">
-        &#10095;
-    </button>
+    <button class="lightbox-button next" onclick="changePhoto(1)">›</button>
 
-    <div class="caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
 
 </div>
 
+<footer>
+    MES SOUVENIRS — AGRONOMIE AUC AG II
+    <br>
+    Une promotion, une histoire, des souvenirs.
+</footer>
+
 <script>
 
-const OWNER = "Fawenships";
-const REPO = "kedassa";
-const BRANCH = "main";
-
-const galleryGrid = document.getElementById("galleryGrid");
-const photoCount = document.getElementById("photoCount");
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxCaption = document.getElementById("lightboxCaption");
-
 let photos = [];
-let currentPhoto = 0;
-let previousFocus = null;
+let currentIndex = 0;
 
-async function chargerGalerie() {
+const grid = document.getElementById("photoGrid");
+const count = document.getElementById("photoCount");
 
-    try {
+/* CHARGER LE FICHIER JSON */
 
-        const response = await fetch(
-            `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`
-        );
+async function loadGallery(){
 
-        if (!response.ok) {
-            throw new Error("Impossible de consulter GitHub.");
+    try{
+
+        const response = await fetch("./photos.json");
+
+        if(!response.ok){
+            throw new Error("Le fichier photos.json est introuvable.");
         }
 
-        const fichiers = await response.json();
+        const data = await response.json();
 
-        const images = fichiers
-            .filter(fichier =>
-                fichier.type === "file" &&
-                /\.(jpg|jpeg|png|webp)$/i.test(fichier.name)
-            )
-            .sort((a, b) =>
-                a.name.localeCompare(b.name, undefined, {
-                    numeric: true
-                })
-            );
+        const list = Array.isArray(data) ? data : data.photos;
 
-        const resultats = await Promise.all(
-            images.map(photo => verifierImage(photo))
-        );
+        if(!Array.isArray(list) || list.length === 0){
+            throw new Error("Aucune photographie dans photos.json.");
+        }
 
-        photos = resultats.filter(Boolean);
+        photos = list.map(item => {
 
-        afficherGalerie();
+            let filename = typeof item === "string"
+                ? item
+                : item.filename || item.src || item.name;
 
-    } catch (error) {
+            if(!filename){
+                return null;
+            }
+
+            filename = filename.replace(/\\/g,"/");
+
+            if(
+                filename.startsWith("http://") ||
+                filename.startsWith("https://") ||
+                filename.startsWith("/")
+            ){
+                return filename;
+            }
+
+            if(filename.startsWith("images/")){
+                return "./" + filename;
+            }
+
+            return "./images/" + filename;
+
+        }).filter(Boolean);
+
+        count.textContent = photos.length + " photographies";
+
+        if(photos.length === 0){
+            throw new Error("Aucun nom de fichier valide.");
+        }
+
+        displayPhotos();
+
+    }catch(error){
 
         console.error(error);
 
-        galleryGrid.innerHTML =
-        '<p class="loading">Erreur de chargement des photographies. Réessaie plus tard.</p>';
+        count.textContent = "Erreur de chargement";
+
+        grid.innerHTML = `
+            <div class="error">
+                <strong>Impossible de charger les photographies.</strong>
+                <br>${error.message}
+                <br>Vérifiez le fichier photos.json et le dossier images.
+            </div>
+        `;
 
     }
-
 }
 
-function verifierImage(photo) {
+/* AFFICHER TOUTES LES PHOTOS */
 
-    return new Promise(resolve => {
+function displayPhotos(){
 
-        const img = new Image();
+    grid.innerHTML = "";
 
-        img.onload = () => resolve({
-            src: photo.download_url,
-            title: photo.name
-        });
+    photos.forEach((photo,index)=>{
 
-        img.onerror = () => resolve(null);
-
-        img.src = photo.download_url;
-
-    });
-
-}
-
-function afficherGalerie() {
-
-    galleryGrid.innerHTML = "";
-
-    photoCount.textContent = photos.length;
-
-    if (photos.length === 0) {
-
-        galleryGrid.innerHTML =
-        '<p class="loading">Aucune photographie trouvée dans le dépôt.</p>';
-
-        return;
-
-    }
-
-    photos.forEach((photo, index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "gallery-item";
-        button.type = "button";
-        button.setAttribute("aria-label", "Agrandir la photographie");
+        const card = document.createElement("div");
+        card.className = "photo-card";
 
         const img = document.createElement("img");
 
-        img.src = photo.src;
-        img.alt = "Souvenir de la promotion Agronomie AUC";
+        img.src = photo;
+        img.alt = "Souvenir AG II numéro " + (index+1);
         img.loading = "lazy";
 
-        button.appendChild(img);
+        img.onerror = function(){
+            card.remove();
+            count.textContent =
+                document.querySelectorAll(".photo-card").length +
+                " photographies affichées";
+            console.error("Image introuvable :",photo);
+        };
 
-        button.addEventListener("click", () => {
-            ouvrirPhoto(index);
-        });
+        card.onclick = function(){
+            openLightbox(index);
+        };
 
-        galleryGrid.appendChild(button);
+        const number = document.createElement("div");
+        number.className = "photo-number";
+        number.textContent = "Photographie " + (index+1);
+
+        card.appendChild(img);
+        card.appendChild(number);
+
+        grid.appendChild(card);
 
     });
 
 }
 
-function ouvrirPhoto(index) {
+/* AGRANDIR UNE PHOTO */
 
-    currentPhoto = index;
-    previousFocus = document.activeElement;
+function openLightbox(index){
 
-    actualiserPhoto();
+    currentIndex = index;
 
-    lightbox.classList.add("active");
+    updateLightbox();
 
-    document.body.style.overflow = "hidden";
-
-    document.getElementById("closeLightbox").focus();
+    document.getElementById("lightbox").classList.add("active");
 
 }
 
-function actualiserPhoto() {
+/* METTRE À JOUR L'IMAGE */
 
-    const photo = photos[currentPhoto];
+function updateLightbox(){
 
-    lightboxImage.src = photo.src;
-    lightboxImage.alt = photo.title;
+    document.getElementById("largeImage").src = photos[currentIndex];
 
-    lightboxCaption.textContent =
-    `${currentPhoto + 1} / ${photos.length}`;
+    document.getElementById("lightboxCounter").textContent =
+        (currentIndex+1) + " / " + photos.length;
 
 }
 
-function fermerPhoto() {
+/* CHANGER D'IMAGE */
 
-    lightbox.classList.remove("active");
+function changePhoto(direction){
 
-    document.body.style.overflow = "";
+    currentIndex =
+        (currentIndex + direction + photos.length) % photos.length;
 
-    if (previousFocus) {
-        previousFocus.focus();
+    updateLightbox();
+
+}
+
+/* FERMER */
+
+function closeLightbox(){
+
+    document.getElementById("lightbox").classList.remove("active");
+
+}
+
+document.addEventListener("keydown",function(event){
+
+    const lightbox = document.getElementById("lightbox");
+
+    if(!lightbox.classList.contains("active")) return;
+
+    if(event.key === "Escape"){
+        closeLightbox();
     }
 
-}
+    if(event.key === "ArrowRight"){
+        changePhoto(1);
+    }
 
-function photoSuivante() {
-
-    if (photos.length === 0) return;
-
-    currentPhoto = (currentPhoto + 1) % photos.length;
-
-    actualiserPhoto();
-
-}
-
-function photoPrecedente() {
-
-    if (photos.length === 0) return;
-
-    currentPhoto =
-    (currentPhoto - 1 + photos.length) % photos.length;
-
-    actualiserPhoto();
-
-}
-
-document.getElementById("closeLightbox")
-.addEventListener("click", fermerPhoto);
-
-document.getElementById("nextPhoto")
-.addEventListener("click", photoSuivante);
-
-document.getElementById("prevPhoto")
-.addEventListener("click", photoPrecedente);
-
-lightbox.addEventListener("click", event => {
-
-    if (event.target === lightbox) {
-        fermerPhoto();
+    if(event.key === "ArrowLeft"){
+        changePhoto(-1);
     }
 
 });
 
-document.addEventListener("keydown", event => {
-
-    if (!lightbox.classList.contains("active")) return;
-
-    if (event.key === "Escape") fermerPhoto();
-
-    if (event.key === "ArrowRight") photoSuivante();
-
-    if (event.key === "ArrowLeft") photoPrecedente();
-
-});
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-chargerGalerie();
+loadGallery();
 
 </script>
 
 </body>
 </html>
+```
