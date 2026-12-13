@@ -3,9 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mémoires — Agronomie AUC</title>
 
+<meta name="description" content="Un espace de souvenirs consacré à la promotion d'agronomie de l'Université Américaine des Caraïbes.">
+
+<meta name="theme-color" content="#14243A">
+
 <style>
+:root {
+    --navy: #14243A;
+    --gold: #B69A63;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +26,8 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #14243A;
+    background: var(--navy);
+    font-family: Arial, sans-serif;
 }
 
 .slideshow {
@@ -24,17 +35,29 @@ html, body {
     width: 100%;
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
+    background: var(--navy);
 }
+
+/* PHOTOGRAPHIES */
 
 .slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 1.5s ease;
+    visibility: hidden;
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .slide.active {
     opacity: 1;
+    visibility: visible;
+    z-index: 1;
 }
 
 .slide img {
@@ -44,14 +67,59 @@ html, body {
     display: block;
 }
 
+/* PROGRESSION */
+
 .progress {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 3px;
-    background: #B69A63;
     width: 0;
+    background: var(--gold);
+    z-index: 10;
+}
+
+/* CHARGEMENT */
+
+.loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 20px;
     z-index: 5;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+/* ERREUR */
+
+.error {
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .slide img {
+        object-fit: contain;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide {
+        transition: opacity 0.3s ease;
+    }
 }
 </style>
 </head>
@@ -59,80 +127,189 @@ html, body {
 <body>
 
 <main class="slideshow" id="slideshow">
+
+    <div class="loading" id="loading">
+        Chargement des souvenirs...
+    </div>
+
     <div class="progress" id="progress"></div>
+
 </main>
 
 <script>
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const CONFIG = {
+    owner: "Fawenships",
+    repository: "kedassa",
+    branch: "main",
+    interval: 5000,
+    extensions: [".jpg", ".jpeg", ".png", ".webp"]
+};
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
 const slideshow = document.getElementById("slideshow");
 const progress = document.getElementById("progress");
+const loading = document.getElementById("loading");
 
 let slides = [];
 let current = 0;
-const duration = 5000;
+let timer = null;
+let progressionTimer = null;
+
+/* =====================================
+   RECUPERATION DES PHOTOS
+===================================== */
 
 async function chargerPhotos() {
+
     try {
-        const response = await fetch("photos.json");
+
+        const apiURL =
+            `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repository}/contents/?ref=${CONFIG.branch}`;
+
+        const response = await fetch(apiURL);
 
         if (!response.ok) {
-            throw new Error("Impossible de charger photos.json");
+            throw new Error(
+                "Impossible de récupérer les fichiers GitHub."
+            );
         }
 
-        const data = await response.json();
+        const fichiers = await response.json();
 
-        if (!Array.isArray(data.photos) || data.photos.length === 0) {
-            throw new Error("Aucune photo dans photos.json");
+        if (!Array.isArray(fichiers)) {
+            throw new Error("Réponse GitHub invalide.");
         }
 
-        for (const chemin of data.photos) {
-            const slide = document.createElement("div");
-            slide.className = "slide";
+        const photos = fichiers
+            .filter(fichier => {
 
-            const img = document.createElement("img");
-            img.src = chemin;
-            img.alt = "Souvenir de la promotion Agronomie AUC";
-
-            img.onerror = () => {
-                slide.remove();
-                slides = [...document.querySelectorAll(".slide")];
-
-                if (slides.length === 0) {
-                    slideshow.insertAdjacentHTML(
-                        "beforeend",
-                        '<p style="color:white;text-align:center;padding-top:40px;">Aucune photo trouvée. Vérifie les noms des fichiers.</p>'
-                    );
+                if (fichier.type !== "file") {
+                    return false;
                 }
-            };
 
-            slide.appendChild(img);
-            slideshow.insertBefore(slide, progress);
+                const nom = fichier.name.toLowerCase();
+
+                return CONFIG.extensions.some(extension =>
+                    nom.endsWith(extension)
+                );
+
+            })
+            .sort((a, b) =>
+                a.name.localeCompare(
+                    b.name,
+                    undefined,
+                    { numeric: true, sensitivity: "base" }
+                )
+            );
+
+        if (photos.length === 0) {
+            throw new Error(
+                "Aucune photo trouvée à la racine du dépôt."
+            );
         }
 
-        slides = [...document.querySelectorAll(".slide")];
-
-        if (slides.length === 0) {
-            throw new Error("Aucune photo disponible.");
-        }
-
-        slides[0].classList.add("active");
-
-        if (slides.length > 1) {
-            demarrerDiaporama();
-        }
+        await afficherPhotos(photos);
 
     } catch (error) {
-        console.error(error);
 
-        slideshow.insertAdjacentHTML(
-            "beforeend",
-            '<p style="color:white;text-align:center;padding:40px;">Erreur de chargement des photos. Vérifie photos.json et le dossier images.</p>'
-        );
+        console.error("Erreur :", error);
+
+        loading.innerHTML = `
+            <div class="error">
+                <h2>Impossible de charger les photographies.</h2>
+                <p>${error.message}</p>
+                <p>Vérifie que les photos sont bien à la racine du dépôt GitHub.</p>
+            </div>
+        `;
     }
 }
 
+/* =====================================
+   CREATION DES DIAPOSITIVES
+===================================== */
+
+async function afficherPhotos(photos) {
+
+    const chargements = photos.map(photo => {
+
+        return new Promise(resolve => {
+
+            const slide = document.createElement("section");
+            slide.className = "slide";
+
+            const img = document.createElement("img");
+
+            img.src = photo.download_url;
+            img.alt = "Souvenir de la promotion Agronomie AUC";
+            img.loading = "eager";
+            img.decoding = "async";
+
+            img.onload = () => {
+                resolve({ slide, valide: true });
+            };
+
+            img.onerror = () => {
+                console.warn("Photo inaccessible :", photo.name);
+                resolve({ slide, valide: false });
+            };
+
+            slide.appendChild(img);
+
+        });
+
+    });
+
+    const resultats = await Promise.all(chargements);
+
+    resultats.forEach(resultat => {
+
+        if (resultat.valide) {
+            slideshow.insertBefore(resultat.slide, progress);
+        }
+
+    });
+
+    slides = Array.from(
+        slideshow.querySelectorAll(".slide")
+    );
+
+    if (slides.length === 0) {
+        throw new Error("Aucune photographie n'a pu être affichée.");
+    }
+
+    slides[0].classList.add("active");
+
+    loading.classList.add("hidden");
+
+    if (slides.length > 1) {
+        demarrerDiaporama();
+    }
+
+    console.log(
+        `${slides.length} photographies chargées.`
+    );
+}
+
+/* =====================================
+   DIAPORAMA AUTOMATIQUE
+===================================== */
+
 function demarrerDiaporama() {
-    setInterval(() => {
-        if (!slides.length) return;
+
+    clearInterval(timer);
+
+    clearInterval(progressionTimer);
+
+    progression();
+
+    timer = setInterval(() => {
 
         slides[current].classList.remove("active");
 
@@ -140,29 +317,41 @@ function demarrerDiaporama() {
 
         slides[current].classList.add("active");
 
-        progress.style.transition = "none";
-        progress.style.width = "0";
+        progression();
 
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                progress.style.transition = `width ${duration}ms linear`;
-                progress.style.width = "100%";
-            });
-        });
+    }, CONFIG.interval);
+}
 
-    }, duration);
+/* =====================================
+   BARRE DE PROGRESSION
+===================================== */
+
+function progression() {
+
+    progress.style.transition = "none";
+    progress.style.width = "0";
 
     requestAnimationFrame(() => {
+
         requestAnimationFrame(() => {
-            progress.style.transition = `width ${duration}ms linear`;
+
+            progress.style.transition =
+                `width ${CONFIG.interval}ms linear`;
+
             progress.style.width = "100%";
+
         });
+
     });
 }
 
+/* =====================================
+   LANCEMENT
+===================================== */
+
 chargerPhotos();
+
 </script>
 
 </body>
 </html>
-```
