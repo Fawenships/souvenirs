@@ -1,10 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Mémoires — Agronomie AUC</title>
 
 <style>
@@ -32,7 +30,7 @@ html, body {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 1.5s ease-in-out;
+    transition: opacity 1.5s ease;
 }
 
 .slide.active {
@@ -46,7 +44,6 @@ html, body {
     display: block;
 }
 
-/* Indicateur discret */
 .progress {
     position: absolute;
     bottom: 0;
@@ -61,65 +58,109 @@ html, body {
 
 <body>
 
-<main class="slideshow">
-
-    <div class="slide active">
-        <img src="images/promotion.jpg" alt="Notre promotion">
-    </div>
-
-    <div class="slide">
-        <img src="images/photo1.jpg" alt="Souvenir de la promotion">
-    </div>
-
-    <div class="slide">
-        <img src="images/photo2.jpg" alt="Souvenir universitaire">
-    </div>
-
-    <div class="slide">
-        <img src="images/photo3.jpg" alt="Activité de la promotion">
-    </div>
-
-    <div class="slide">
-        <img src="images/photo4.jpg" alt="Moment partagé">
-    </div>
-
-    <div class="slide">
-        <img src="images/photo5.jpg" alt="Souvenir d'agronomie">
-    </div>
-
+<main class="slideshow" id="slideshow">
     <div class="progress" id="progress"></div>
-
 </main>
 
 <script>
-const slides = document.querySelectorAll('.slide');
-const progress = document.getElementById('progress');
+const slideshow = document.getElementById("slideshow");
+const progress = document.getElementById("progress");
 
+let slides = [];
 let current = 0;
 const duration = 5000;
 
-function nextSlide() {
-    slides[current].classList.remove('active');
+async function chargerPhotos() {
+    try {
+        const response = await fetch("photos.json");
 
-    current = (current + 1) % slides.length;
+        if (!response.ok) {
+            throw new Error("Impossible de charger photos.json");
+        }
 
-    slides[current].classList.add('active');
+        const data = await response.json();
 
-    progress.style.transition = 'none';
-    progress.style.width = '0';
+        if (!Array.isArray(data.photos) || data.photos.length === 0) {
+            throw new Error("Aucune photo dans photos.json");
+        }
+
+        for (const chemin of data.photos) {
+            const slide = document.createElement("div");
+            slide.className = "slide";
+
+            const img = document.createElement("img");
+            img.src = chemin;
+            img.alt = "Souvenir de la promotion Agronomie AUC";
+
+            img.onerror = () => {
+                slide.remove();
+                slides = [...document.querySelectorAll(".slide")];
+
+                if (slides.length === 0) {
+                    slideshow.insertAdjacentHTML(
+                        "beforeend",
+                        '<p style="color:white;text-align:center;padding-top:40px;">Aucune photo trouvée. Vérifie les noms des fichiers.</p>'
+                    );
+                }
+            };
+
+            slide.appendChild(img);
+            slideshow.insertBefore(slide, progress);
+        }
+
+        slides = [...document.querySelectorAll(".slide")];
+
+        if (slides.length === 0) {
+            throw new Error("Aucune photo disponible.");
+        }
+
+        slides[0].classList.add("active");
+
+        if (slides.length > 1) {
+            demarrerDiaporama();
+        }
+
+    } catch (error) {
+        console.error(error);
+
+        slideshow.insertAdjacentHTML(
+            "beforeend",
+            '<p style="color:white;text-align:center;padding:40px;">Erreur de chargement des photos. Vérifie photos.json et le dossier images.</p>'
+        );
+    }
+}
+
+function demarrerDiaporama() {
+    setInterval(() => {
+        if (!slides.length) return;
+
+        slides[current].classList.remove("active");
+
+        current = (current + 1) % slides.length;
+
+        slides[current].classList.add("active");
+
+        progress.style.transition = "none";
+        progress.style.width = "0";
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progress.style.transition = `width ${duration}ms linear`;
+                progress.style.width = "100%";
+            });
+        });
+
+    }, duration);
 
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             progress.style.transition = `width ${duration}ms linear`;
-            progress.style.width = '100%';
+            progress.style.width = "100%";
         });
     });
 }
 
-progress.style.transition = `width ${duration}ms linear`;
-progress.style.width = '100%';
-
-setInterval(nextSlide, duration);
+chargerPhotos();
 </script>
 
 </body>
