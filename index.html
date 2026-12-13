@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#24113f">
 
 <title>Mes Souvenirs | Agronomie AUC</title>
-
 <meta name="description" content="Les souvenirs de la promotion Agronomie AG II de l'AUC.">
 
 <style>
@@ -32,7 +31,7 @@ html{
 }
 
 body{
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:var(--background);
     color:var(--text);
 }
@@ -263,6 +262,9 @@ nav{
     background:#f1eff5;
     border-radius:7px;
     overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .slideshow img{
@@ -594,11 +596,79 @@ const currentPhoto = document.getElementById("currentPhoto");
 const totalPhotos = document.getElementById("totalPhotos");
 const playButton = document.getElementById("playButton");
 
+/* Prépare les chemins possibles */
+
+function getPhotoPaths(filename){
+
+    filename = String(filename).trim();
+
+    if(filename.startsWith("http://") || filename.startsWith("https://")){
+        return [filename];
+    }
+
+    if(filename.startsWith("images/")){
+        return [
+            filename,
+            filename.substring(7)
+        ];
+    }
+
+    return [
+        filename,
+        "images/" + filename
+    ];
+}
+
+/* Charge une photo avec plusieurs chemins possibles */
+
+function loadSlideImage(filename){
+
+    const paths = getPhotoPaths(filename);
+
+    let attempt = 0;
+
+    function tryPath(){
+
+        const image = new Image();
+
+        image.onload = function(){
+
+            slide.src = image.src;
+            slide.alt = "Souvenir de la promotion AG II";
+            slide.style.opacity = "1";
+
+        };
+
+        image.onerror = function(){
+
+            attempt++;
+
+            if(attempt < paths.length){
+                tryPath();
+            }else{
+
+                slide.removeAttribute("src");
+                slide.alt = "Photographie indisponible";
+
+                console.error("Photo introuvable :", filename);
+            }
+
+        };
+
+        image.src = paths[attempt];
+    }
+
+    slide.style.opacity = "0";
+    tryPath();
+}
+
+/* Chargement de photos.json */
+
 async function loadPhotos(){
 
     try{
 
-        const response = await fetch("photos.json");
+        const response = await fetch("./photos.json");
 
         if(!response.ok){
             throw new Error("Impossible de charger photos.json");
@@ -606,23 +676,11 @@ async function loadPhotos(){
 
         const data = await response.json();
 
-        const photoList = Array.isArray(data)
-            ? data
-            : data.photos;
+        photos = Array.isArray(data) ? data : data.photos;
 
-        if(!Array.isArray(photoList) || photoList.length === 0){
+        if(!Array.isArray(photos) || photos.length === 0){
             throw new Error("Aucune photographie trouvée.");
         }
-
-        photos = photoList.map(photo => {
-
-            const filename = typeof photo === "string"
-                ? photo
-                : photo.filename;
-
-            return "images/" + filename;
-
-        });
 
         totalPhotos.textContent = photos.length;
 
@@ -636,48 +694,53 @@ async function loadPhotos(){
         document.querySelector(".gallery-description").textContent =
             "Impossible de charger les photographies. Vérifiez photos.json.";
 
+        playButton.textContent = "Indisponible";
+        playButton.disabled = true;
+
     }
 }
 
+/* Afficher la photo actuelle */
+
 function showSlide(){
 
-    if(photos.length === 0) return;
+    if(!photos.length) return;
 
-    slide.style.opacity = "0";
+    const photo = photos[currentSlide];
 
-    const image = new Image();
+    const filename = typeof photo === "string"
+        ? photo
+        : photo.src || photo.url || photo.filename || photo.name;
 
-    image.onload = function(){
-        slide.src = image.src;
-        slide.style.opacity = "1";
-    };
-
-    image.onerror = function(){
-        console.error("Photo introuvable :", photos[currentSlide]);
-        slide.alt = "Photographie indisponible";
-        slide.style.opacity = "1";
-    };
-
-    image.src = photos[currentSlide];
+    loadSlideImage(filename);
 
     currentPhoto.textContent = currentSlide + 1;
 }
 
+/* Photo suivante */
+
 function nextSlide(){
 
-    if(photos.length === 0) return;
+    if(!photos.length) return;
 
     currentSlide = (currentSlide + 1) % photos.length;
+
     showSlide();
 }
+
+/* Photo précédente */
 
 function previousSlide(){
 
-    if(photos.length === 0) return;
+    if(!photos.length) return;
 
-    currentSlide = (currentSlide - 1 + photos.length) % photos.length;
+    currentSlide =
+        (currentSlide - 1 + photos.length) % photos.length;
+
     showSlide();
 }
+
+/* Démarrer le diaporama */
 
 function startSlideshow(){
 
@@ -689,6 +752,8 @@ function startSlideshow(){
     timer = setInterval(nextSlide, 5000);
 }
 
+/* Arrêter le diaporama */
+
 function stopSlideshow(){
 
     clearInterval(timer);
@@ -696,6 +761,8 @@ function stopSlideshow(){
     playing = false;
     playButton.textContent = "Lecture";
 }
+
+/* Bouton pause / lecture */
 
 function toggleSlideshow(){
 
@@ -706,10 +773,11 @@ function toggleSlideshow(){
     }
 }
 
+/* Initialisation */
+
 loadPhotos();
 
 </script>
 
 </body>
 </html>
-```
