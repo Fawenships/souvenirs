@@ -1,1 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24113f">
 
+<title>Nos personnalités | Mes Souvenirs AG II</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f7f8fc;
+    color:#242333;
+}
+
+header{
+    background:#24113f;
+    color:white;
+    padding:22px 7%;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+}
+
+.hero{
+    text-align:center;
+    padding:65px 20px 45px;
+}
+
+.hero h1{
+    font-size:36px;
+    color:#24113f;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:#777;
+    line-height:1.7;
+}
+
+.line{
+    width:65px;
+    height:4px;
+    background:#4b2481;
+    margin:22px auto;
+    border-radius:5px;
+}
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:20px;
+}
+
+.search{
+    width:100%;
+    max-width:450px;
+    display:block;
+    margin:10px auto 35px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border:1px solid #eceaf2;
+    border-radius:9px;
+    transition:.2s;
+}
+
+.card:hover{
+    border-color:#4b2481;
+    transform:translateY(-3px);
+}
+
+.number{
+    color:#4b2481;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+
+.card h3{
+    font-size:17px;
+    color:#24113f;
+    margin-bottom:13px;
+}
+
+.card p{
+    font-size:14px;
+    color:#666;
+    line-height:1.7;
+}
+
+footer{
+    text-align:center;
+    background:#24113f;
+    color:white;
+    padding:25px;
+    margin-top:65px;
+    font-size:13px;
+}
+
+@media(max-width:800px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav a{
+        margin:5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">MES SOUVENIRS</div>
+
+    <div>
+        <a href="index.html">Accueil</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="personnalites.html">Personnalités</a>
+    </div>
+</nav>
+</header>
+
+<section class="hero">
+
+    <h1>Nos personnalités</h1>
+
+    <div class="line"></div>
+
+    <p>
+        Une promotion ne se construit pas uniquement avec
+        des cours et des examens. Elle se construit aussi
+        avec des caractères, des habitudes, des ambitions
+        et des personnalités qui rendent chaque journée différente.
+        Voici les personnalités qui composent notre AG II.
+    </p>
+
+</section>
+
+<main class="container">
+
+<input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="Rechercher un étudiant..."
+>
+
+<div class="grid" id="students"></div>
+
+</main>
+
+<footer>
+    <p>MES SOUVENIRS — AGRONOMIE AUC</p>
+    <p style="margin-top:8px">
+        Une promotion, 41 personnalités, des souvenirs.
+    </p>
+</footer>
+
+<script>
+
+const students = [
+
+{
+name:"JOSEPH Rony Andy Paola",
+description:"Portrait à compléter."
+},
+
+{
+name:"JOSEPH Ruth-Mania",
+description:"Calme et réservée, elle apporte sa discrétion à la promotion."
+},
+
+{
+name:"LAGUERRE Ernst",
+description:"Très calme, il avance à son propre rythme dans cette aventure agronomique."
+},
+
+{
+name:"LALOIRE Mikele",
+description:"Passionné d'élevage, il possède déjà une belle expérience du monde agricole."
+},
+
+{
+name:"LAPEINE Frantzy",
+description:"Communicatif et motivant, il aime parler d'agronomie et encourager les autres."
+},
+
+{
+name:"LAURENT Adler",
+description:"Très réservé et calme, il préfère observer plutôt que prendre la parole."
+},
+
+{
+name:"LEVEILLE Schadrac",
+description:"Populaire pour son style et son comportement, il aime communiquer avec les autres."
+},
+
+{
+name:"LOMING Naica",
+description:"Très calme et concentrée."
+},
+
+{
+name:"LOUIS Doriane Rose Naica",
+description:"Concentrée et motivée, elle s'intéresse particulièrement à l'agronomie."
+},
+
+{
+name:"LOUIS Melissa",
+description:"Réservée, calme et motivée."
+},
+
+{
+name:"LOUIS Shavensky",
+description:"Discret, calme et motivé dans son parcours."
+},
+
+{
+name:"LOZIN Prinneciano",
+description:"Il réalise les choses avec précision et discipline. Très réservé, il préfère rester discret."
+},
+
+{
+name:"LUCAS Jean Richard",
+description:"Il fait partie de ceux qui savent mettre de l'ambiance dans la salle."
+},
+
+{
+name:"MAITRE Woodley",
+description:"Le roi de l'ambiance, toujours fier de sa promotion et particulièrement motivé."
+},
+
+{
+name:"MARDY Matthew Marlens",
+description:"Sérieux, concentré et motivé dans son parcours."
+},
+
+{
+name:"MATILUS Celline",
+description:"Très calme et particulièrement réservée. Elle ne parle à personne sans que cette personne vienne vers elle."
+},
+
+{
+name:"METELUS Jephté",
+description:"Le comédien de la salle, mais aussi celui qui motive le plus les étudiants à travailler."
+},
+
+{
+name:"METELUS John Junior Schneider",
+description:"Président de la classe, il apporte de la discipline, de l'ordre et un sens des responsabilités."
+},
+
+{
+name:"METTELUS Luderson",
+description:"L'un des grands cerveaux de la salle. Précis, il aime prendre la parole et partager ses idées."
+},
+
+{
+name:"MICHEL Thaïly-Shmyr Francess N",
+description:"Très calme et réservée."
+},
+
+{
+name:"MONTINE Wolph-Kender",
+description:"Le gamer de la salle. Il aime motiver les étudiants et travaille beaucoup pour sa réussite."
+},
+
+{
+name:"MONVIL Vanessa",
+description:"Portrait à compléter."
+},
+
+{
+name:"NOURRISSANT Esmeralda",
+description:"Portrait à compléter."
+},
+
+{
+name:"NUMA Doodly",
+description:"Portrait à compléter."
+},
+
+{
+name:"ORESTAL John Kerry",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE LOUIS Widline",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE Nadjie",
+description:"Portrait à compléter."
+},
+
+{
+name:"PIERRE Nehissa Christie",
+description:"Portrait à compléter."
+},
+
+{
+name:"POULARD Daana Yves-Flore",
+description:"Portrait à compléter."
+},
+
+{
+name:"REGIS Fawenbert Ashley",
+description:"Portrait à compléter."
+},
+
+{
+name:"ROBERT Kersy",
+description:"Portrait à compléter."
+},
+
+{
+name:"ROMELUS Woodro Brucelee",
+description:"Portrait à compléter."
+},
+
+{
+name:"SALOMON Jaira Sanduleika",
+description:"Portrait à compléter."
+},
+
+{
+name:"SENAT Achmyr Kervens",
+description:"Portrait à compléter."
+},
+
+{
+name:"SIMILCA Dave Meller",
+description:"Portrait à compléter."
+},
+
+{
+name:"SIMON Jude Braumanoir",
+description:"Portrait à compléter."
+},
+
+{
+name:"SINVIL Merlande",
+description:"Portrait à compléter."
+},
+
+{
+name:"ST MARTIN Yonglee",
+description:"Portrait à compléter."
+},
+
+{
+name:"ST-DIC Pierre Lens Aguéro",
+description:"Portrait à compléter."
+},
+
+{
+name:"THEOPHILE Lucie",
+description:"Portrait à compléter."
+},
+
+{
+name:"TREZIL Roodeline",
+description:"Portrait à compléter."
+}
+
+];
+
+const container = document.getElementById("students");
+
+function displayStudents(list){
+
+    container.innerHTML = "";
+
+    list.forEach((student,index)=>{
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const number = document.createElement("div");
+        number.className = "number";
+        number.textContent = "ÉTUDIANT " + String(students.indexOf(student)+1).padStart(2,"0");
+
+        const name = document.createElement("h3");
+        name.textContent = student.name;
+
+        const description = document.createElement("p");
+        description.textContent = student.description;
+
+        card.append(number,name,description);
+        container.appendChild(card);
+
+    });
+
+}
+
+displayStudents(students);
+
+document.getElementById("search").addEventListener("input",function(){
+
+    const value = this.value.toLowerCase();
+
+    const filtered = students.filter(student=>
+        student.name.toLowerCase().includes(value)
+    );
+
+    displayStudents(filtered);
+
+});
+
+</script>
+
+</body>
+</html>
