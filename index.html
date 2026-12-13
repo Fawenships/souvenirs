@@ -3,123 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Mémoires — Agronomie AUC</title>
 
-<meta name="description" content="Un espace de souvenirs consacré à la promotion d'agronomie de l'Université Américaine des Caraïbes.">
-
-<meta name="theme-color" content="#14243A">
-
 <style>
-:root {
-    --navy: #14243A;
-    --gold: #B69A63;
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#14243A;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.slideshow{
+    position:relative;
+    width:100%;
+    height:100%;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--navy);
-    font-family: Arial, sans-serif;
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 1.5s ease;
 }
 
-.slideshow {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    background: var(--navy);
+.slide.active{opacity:1}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
-/* PHOTOGRAPHIES */
-
-.slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-        opacity 1.5s ease,
-        visibility 1.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.progress{
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:3px;
+    width:0;
+    background:#B69A63;
+    z-index:10;
 }
 
-.slide.active {
-    opacity: 1;
-    visibility: visible;
-    z-index: 1;
-}
-
-.slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-/* PROGRESSION */
-
-.progress {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 0;
-    background: var(--gold);
-    z-index: 10;
-}
-
-/* CHARGEMENT */
-
-.loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-align: center;
-    padding: 20px;
-    z-index: 5;
-}
-
-.loading.hidden {
-    display: none;
-}
-
-/* ERREUR */
-
-.error {
-    color: white;
-    text-align: center;
-    padding: 25px;
-    line-height: 1.8;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-    .slide img {
-        object-fit: contain;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .slide {
-        transition: opacity 0.3s ease;
-    }
+.message{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:25px;
 }
 </style>
 </head>
@@ -127,187 +65,103 @@ html, body {
 <body>
 
 <main class="slideshow" id="slideshow">
-
-    <div class="loading" id="loading">
-        Chargement des souvenirs...
-    </div>
-
+    <div class="message" id="message">Chargement des souvenirs...</div>
     <div class="progress" id="progress"></div>
-
 </main>
 
 <script>
-/* =====================================
-   CONFIGURATION
-===================================== */
-
-const CONFIG = {
-    owner: "Fawenships",
-    repository: "kedassa",
-    branch: "main",
-    interval: 5000,
-    extensions: [".jpg", ".jpeg", ".png", ".webp"]
-};
-
-/* =====================================
-   ELEMENTS
-===================================== */
+const OWNER = "Fawenships";
+const REPO = "kedassa";
+const BRANCH = "main";
+const DURATION = 5000;
 
 const slideshow = document.getElementById("slideshow");
+const message = document.getElementById("message");
 const progress = document.getElementById("progress");
-const loading = document.getElementById("loading");
 
 let slides = [];
 let current = 0;
-let timer = null;
-let progressionTimer = null;
+let timer;
 
-/* =====================================
-   RECUPERATION DES PHOTOS
-===================================== */
+async function chargerPhotos(){
 
-async function chargerPhotos() {
+    try{
 
-    try {
+        const url =
+        `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`;
 
-        const apiURL =
-            `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repository}/contents/?ref=${CONFIG.branch}`;
+        const response = await fetch(url);
 
-        const response = await fetch(apiURL);
-
-        if (!response.ok) {
-            throw new Error(
-                "Impossible de récupérer les fichiers GitHub."
-            );
+        if(!response.ok){
+            throw new Error("Impossible de consulter le dépôt GitHub.");
         }
 
         const fichiers = await response.json();
 
-        if (!Array.isArray(fichiers)) {
-            throw new Error("Réponse GitHub invalide.");
-        }
-
         const photos = fichiers
-            .filter(fichier => {
+        .filter(fichier =>
+            fichier.type === "file" &&
+            /\.(jpg|jpeg|png|webp)$/i.test(fichier.name)
+        )
+        .sort((a,b) =>
+            a.name.localeCompare(b.name,undefined,{numeric:true})
+        );
 
-                if (fichier.type !== "file") {
-                    return false;
-                }
-
-                const nom = fichier.name.toLowerCase();
-
-                return CONFIG.extensions.some(extension =>
-                    nom.endsWith(extension)
-                );
-
-            })
-            .sort((a, b) =>
-                a.name.localeCompare(
-                    b.name,
-                    undefined,
-                    { numeric: true, sensitivity: "base" }
-                )
-            );
-
-        if (photos.length === 0) {
-            throw new Error(
-                "Aucune photo trouvée à la racine du dépôt."
-            );
+        if(photos.length === 0){
+            message.textContent =
+            "Aucune photo trouvée. Ajoute tes photos à la racine du dépôt Kedassa.";
+            return;
         }
 
-        await afficherPhotos(photos);
+        const chargements = photos.map(photo => {
 
-    } catch (error) {
+            return new Promise(resolve => {
 
-        console.error("Erreur :", error);
+                const slide = document.createElement("div");
+                slide.className = "slide";
 
-        loading.innerHTML = `
-            <div class="error">
-                <h2>Impossible de charger les photographies.</h2>
-                <p>${error.message}</p>
-                <p>Vérifie que les photos sont bien à la racine du dépôt GitHub.</p>
-            </div>
-        `;
-    }
-}
+                const img = document.createElement("img");
+                img.alt = "Souvenir de la promotion Agronomie AUC";
+                img.src = photo.download_url;
 
-/* =====================================
-   CREATION DES DIAPOSITIVES
-===================================== */
+                img.onload = () => {
+                    slideshow.insertBefore(slide,progress);
+                    slides.push(slide);
+                    resolve(true);
+                };
 
-async function afficherPhotos(photos) {
+                img.onerror = () => resolve(false);
 
-    const chargements = photos.map(photo => {
-
-        return new Promise(resolve => {
-
-            const slide = document.createElement("section");
-            slide.className = "slide";
-
-            const img = document.createElement("img");
-
-            img.src = photo.download_url;
-            img.alt = "Souvenir de la promotion Agronomie AUC";
-            img.loading = "eager";
-            img.decoding = "async";
-
-            img.onload = () => {
-                resolve({ slide, valide: true });
-            };
-
-            img.onerror = () => {
-                console.warn("Photo inaccessible :", photo.name);
-                resolve({ slide, valide: false });
-            };
-
-            slide.appendChild(img);
+                slide.appendChild(img);
+            });
 
         });
 
-    });
+        await Promise.all(chargements);
 
-    const resultats = await Promise.all(chargements);
-
-    resultats.forEach(resultat => {
-
-        if (resultat.valide) {
-            slideshow.insertBefore(resultat.slide, progress);
+        if(slides.length === 0){
+            message.textContent = "Les photos n'ont pas pu être chargées.";
+            return;
         }
 
-    });
+        message.remove();
 
-    slides = Array.from(
-        slideshow.querySelectorAll(".slide")
-    );
+        slides[0].classList.add("active");
 
-    if (slides.length === 0) {
-        throw new Error("Aucune photographie n'a pu être affichée.");
+        if(slides.length > 1){
+            demarrerDiaporama();
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        message.textContent =
+        "Erreur de chargement. Vérifie la connexion et le dépôt GitHub.";
     }
-
-    slides[0].classList.add("active");
-
-    loading.classList.add("hidden");
-
-    if (slides.length > 1) {
-        demarrerDiaporama();
-    }
-
-    console.log(
-        `${slides.length} photographies chargées.`
-    );
 }
 
-/* =====================================
-   DIAPORAMA AUTOMATIQUE
-===================================== */
-
-function demarrerDiaporama() {
-
-    clearInterval(timer);
-
-    clearInterval(progressionTimer);
-
-    progression();
+function demarrerDiaporama(){
 
     timer = setInterval(() => {
 
@@ -317,40 +171,31 @@ function demarrerDiaporama() {
 
         slides[current].classList.add("active");
 
-        progression();
-
-    }, CONFIG.interval);
-}
-
-/* =====================================
-   BARRE DE PROGRESSION
-===================================== */
-
-function progression() {
-
-    progress.style.transition = "none";
-    progress.style.width = "0";
-
-    requestAnimationFrame(() => {
+        progress.style.transition = "none";
+        progress.style.width = "0";
 
         requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progress.style.transition =
+                `width ${DURATION}ms linear`;
 
-            progress.style.transition =
-                `width ${CONFIG.interval}ms linear`;
-
-            progress.style.width = "100%";
-
+                progress.style.width = "100%";
+            });
         });
 
+    },DURATION);
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            progress.style.transition =
+            `width ${DURATION}ms linear`;
+
+            progress.style.width = "100%";
+        });
     });
 }
 
-/* =====================================
-   LANCEMENT
-===================================== */
-
 chargerPhotos();
-
 </script>
 
 </body>
