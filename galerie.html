@@ -1,0 +1,623 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Galerie | Mémoires Agronomie AUC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#14243A;
+  --gold:#B69A63;
+  --white:#fff;
+  --gray:#F3F5F7;
+  --muted:#77818C;
+  --border:#E5E9ED;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:#343A40;
+  background:white;
+  line-height:1.7;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1150px,90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  height:82px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:white;
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:700;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.nav-links {
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a {
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--gold);
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--navy);
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:var(--navy);
+  color:white;
+  padding:95px 0;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,58px);
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.hero p {
+  max-width:600px;
+  color:#CDD5DF;
+  font-size:14px;
+}
+
+/* GALERIE */
+
+.gallery-section {
+  padding:80px 0 100px;
+}
+
+.section-heading {
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:35px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+
+.gallery-count {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.gallery-card {
+  position:relative;
+  height:270px;
+  overflow:hidden;
+  background:var(--gray);
+  cursor:pointer;
+  border:0;
+  padding:0;
+  text-align:left;
+}
+
+.gallery-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s;
+}
+
+.gallery-card:hover img {
+  transform:scale(1.07);
+}
+
+.gallery-card:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.gallery-card::after {
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(transparent,rgba(20,36,58,.8));
+  pointer-events:none;
+}
+
+.photo-caption {
+  position:absolute;
+  bottom:17px;
+  left:19px;
+  color:white;
+  z-index:2;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* VISIONNEUSE */
+
+.lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(7,14,24,.96);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:70px 65px;
+}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox-content {
+  max-width:1000px;
+  width:100%;
+  text-align:center;
+}
+
+.lightbox img {
+  max-width:100%;
+  max-height:75vh;
+  object-fit:contain;
+  margin:auto;
+}
+
+.lightbox-caption {
+  color:white;
+  font-size:14px;
+  margin-top:15px;
+}
+
+.lightbox-count {
+  color:var(--gold);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position:absolute;
+  border:0;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  font-size:32px;
+  padding:12px;
+}
+
+.lightbox-close {
+  top:20px;
+  right:25px;
+}
+
+.lightbox-prev {
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.lightbox-next {
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.lightbox button:hover {
+  color:var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+  background:#101C2B;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+
+footer p {
+  color:#AEB8C4;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px 5%;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  .gallery-grid {
+    grid-template-columns:1fr;
+  }
+
+  .gallery-card {
+    height:260px;
+  }
+
+  .hero {
+    padding:75px 0;
+  }
+
+  .lightbox {
+    padding:60px 15px;
+  }
+
+  .lightbox-prev {
+    left:0;
+  }
+
+  .lightbox-next {
+    right:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">MÉMOIRES<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="promotion.html">Promotion</a>
+      <a href="galerie.html" class="active">Galerie</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="evenements.html">Événements</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="eyebrow">MÉMOIRES — AGRONOMIE AUC</div>
+
+    <h1>Une histoire<br>en images.</h1>
+
+    <p>
+      Chaque photographie conserve un instant,
+      une rencontre ou un souvenir de notre parcours.
+      Retrouvez ici les moments qui ont marqué notre promotion.
+    </p>
+
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">COLLECTION PHOTOGRAPHIQUE</div>
+      <h2>Notre galerie</h2>
+      <p>Explorez les souvenirs de notre promotion.</p>
+    </div>
+
+    <div class="gallery-count" id="galleryCount"></div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+  </div>
+</section>
+
+<!-- VISIONNEUSE -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de photographies">
+
+  <button class="lightbox-close" id="closeLightbox" aria-label="Fermer">×</button>
+
+  <button class="lightbox-prev" id="prevPhoto" aria-label="Photo précédente">‹</button>
+
+  <div class="lightbox-content">
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-count" id="lightboxCount"></div>
+  </div>
+
+  <button class="lightbox-next" id="nextPhoto" aria-label="Photo suivante">›</button>
+
+</div>
+
+<footer>
+  <p>© <span id="year"></span> MÉMOIRES — AGRONOMIE AUC. Tous droits réservés.</p>
+</footer>
+
+<script>
+
+/*
+  AJOUTER LES PHOTOS DANS LE DOSSIER images/
+  PUIS RENSEIGNER LEURS NOMS ICI.
+*/
+
+const photos = [
+  {
+    src:"images/photo1.jpg",
+    title:"Notre parcours"
+  },
+  {
+    src:"images/photo2.jpg",
+    title:"Nos rencontres"
+  },
+  {
+    src:"images/photo3.jpg",
+    title:"Activités universitaires"
+  },
+  {
+    src:"images/photo4.jpg",
+    title:"Moments partagés"
+  },
+  {
+    src:"images/photo5.jpg",
+    title:"Souvenirs de promotion"
+  },
+  {
+    src:"images/photo6.jpg",
+    title:"Notre histoire"
+  },
+  {
+    src:"images/photo7.jpg",
+    title:"La vie universitaire"
+  },
+  {
+    src:"images/photo8.jpg",
+    title:"Ensemble"
+  }
+];
+
+const galleryGrid = document.getElementById("galleryGrid");
+const galleryCount = document.getElementById("galleryCount");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxCount = document.getElementById("lightboxCount");
+
+let currentIndex = 0;
+let previousFocus = null;
+
+function createGallery() {
+
+  galleryGrid.innerHTML = "";
+
+  photos.forEach((photo,index) => {
+
+    const card = document.createElement("button");
+    card.className = "gallery-card";
+    card.type = "button";
+    card.setAttribute("aria-label", "Afficher " + photo.title);
+
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = photo.title;
+    img.loading = "lazy";
+
+    const caption = document.createElement("div");
+    caption.className = "photo-caption";
+    caption.textContent = photo.title;
+
+    card.append(img,caption);
+
+    card.addEventListener("click", () => {
+      openLightbox(index, card);
+    });
+
+    galleryGrid.appendChild(card);
+
+  });
+
+  galleryCount.textContent =
+    photos.length + " photographies dans cette collection";
+}
+
+function openLightbox(index, trigger) {
+
+  currentIndex = index;
+  previousFocus = trigger;
+
+  updateLightbox();
+
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("closeLightbox").focus();
+}
+
+function updateLightbox() {
+
+  const photo = photos[currentIndex];
+
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.title;
+  lightboxCaption.textContent = photo.title;
+
+  lightboxCount.textContent =
+    (currentIndex + 1) + " / " + photos.length;
+}
+
+function closeLightbox() {
+
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+
+  if(previousFocus) {
+    previousFocus.focus();
+  }
+}
+
+function nextPhoto() {
+
+  currentIndex = (currentIndex + 1) % photos.length;
+  updateLightbox();
+}
+
+function prevPhoto() {
+
+  currentIndex =
+    (currentIndex - 1 + photos.length) % photos.length;
+
+  updateLightbox();
+}
+
+document.getElementById("closeLightbox")
+  .addEventListener("click",closeLightbox);
+
+document.getElementById("nextPhoto")
+  .addEventListener("click",nextPhoto);
+
+document.getElementById("prevPhoto")
+  .addEventListener("click",prevPhoto);
+
+lightbox.addEventListener("click",event => {
+  if(event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown",event => {
+
+  if(!lightbox.classList.contains("open")) return;
+
+  if(event.key === "Escape") closeLightbox();
+  if(event.key === "ArrowRight") nextPhoto();
+  if(event.key === "ArrowLeft") prevPhoto();
+
+});
+
+/* MENU MOBILE */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded",isOpen);
+  menuToggle.textContent = isOpen ? "×" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.textContent = "☰";
+
+  });
+
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+createGallery();
+
+</script>
+
+</body>
+</html>
+```
