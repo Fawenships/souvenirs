@@ -1,0 +1,980 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14243A">
+<title>Mes Souvenirs | Agronomie AUC</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:#101c2d;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    background:#14243A;
+    border-bottom:1px solid #34445a;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.logo span{color:#B69A63}
+
+.header-info{
+    color:#c5cbd3;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+nav{
+    background:#172941;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:15px;
+    border-bottom:1px solid #34445a;
+}
+
+nav a{
+    color:#dce2e9;
+    text-decoration:none;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{color:#B69A63}
+
+/* ACCUEIL */
+
+main{
+    min-height:calc(100vh - 130px);
+    display:grid;
+    grid-template-columns:290px 1fr;
+}
+
+/* LISTE DES ÉTUDIANTS */
+
+.students{
+    background:#14243A;
+    border-right:1px solid #34445a;
+    padding:25px 20px;
+    overflow:hidden;
+}
+
+.students-title{
+    font-size:12px;
+    letter-spacing:3px;
+    color:#B69A63;
+    margin-bottom:8px;
+}
+
+.students-subtitle{
+    font-size:21px;
+    margin-bottom:22px;
+}
+
+.students-window{
+    height:calc(100vh - 230px);
+    overflow:hidden;
+    position:relative;
+    mask-image:linear-gradient(
+        transparent,black 8%,black 92%,transparent
+    );
+}
+
+.students-track{
+    display:flex;
+    flex-direction:column;
+    animation:scrollNames 65s linear infinite;
+}
+
+.students-window:hover .students-track{
+    animation-play-state:paused;
+}
+
+.student{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 5px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.student:hover{
+    background:rgba(182,154,99,.12);
+    padding-left:12px;
+}
+
+.number{
+    color:#B69A63;
+    font-size:11px;
+    min-width:23px;
+}
+
+.name{
+    font-size:13px;
+    color:#e4e8ee;
+    line-height:1.4;
+}
+
+@keyframes scrollNames{
+    from{transform:translateY(0)}
+    to{transform:translateY(-50%)}
+}
+
+/* DIAPORAMA */
+
+.gallery{
+    position:relative;
+    background:#101c2d;
+    height:calc(100vh - 130px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 1.5s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.gallery-label{
+    position:absolute;
+    top:30px;
+    left:35px;
+    z-index:5;
+    pointer-events:none;
+}
+
+.gallery-label small{
+    color:#B69A63;
+    letter-spacing:3px;
+    font-size:11px;
+}
+
+.gallery-label h1{
+    font-size:26px;
+    margin-top:8px;
+    font-weight:500;
+}
+
+.progress{
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:3px;
+    background:#B69A63;
+    width:0;
+    z-index:10;
+}
+
+.message{
+    color:#d8dee7;
+    text-align:center;
+    padding:25px;
+    line-height:1.7;
+}
+
+/* SECTION PORTRAITS */
+
+.portraits{
+    padding:75px 6%;
+    background:#f4f2ed;
+    color:#14243A;
+}
+
+.section-heading{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 45px;
+}
+
+.section-heading small{
+    color:#9b804b;
+    font-size:11px;
+    letter-spacing:4px;
+}
+
+.section-heading h2{
+    font-family:Georgia,serif;
+    font-size:36px;
+    font-weight:normal;
+    margin:15px 0;
+}
+
+.section-heading p{
+    color:#687384;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.gold-line{
+    width:55px;
+    height:2px;
+    background:#B69A63;
+    margin:20px auto;
+}
+
+/* RECHERCHE */
+
+.search-container{
+    max-width:550px;
+    margin:0 auto 40px;
+}
+
+.search-container input{
+    width:100%;
+    padding:16px 20px;
+    border:1px solid #d8d5ce;
+    background:white;
+    font-size:14px;
+    outline:none;
+    border-radius:3px;
+}
+
+.search-container input:focus{
+    border-color:#B69A63;
+}
+
+.counter{
+    text-align:center;
+    color:#7a8491;
+    font-size:12px;
+    margin-top:12px;
+}
+
+/* CARTES */
+
+.portrait-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    max-width:1250px;
+    margin:auto;
+}
+
+.portrait-card{
+    background:white;
+    border:1px solid #e6e2da;
+    transition:.3s;
+    overflow:hidden;
+}
+
+.portrait-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(20,36,58,.10);
+}
+
+.portrait-photo{
+    height:210px;
+    background:#e9e6df;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.portrait-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.initials{
+    color:#14243A;
+    font-family:Georgia,serif;
+    font-size:45px;
+}
+
+.portrait-number{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#14243A;
+    color:#B69A63;
+    padding:7px 10px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.portrait-info{
+    padding:20px;
+}
+
+.portrait-info h3{
+    font-family:Georgia,serif;
+    font-size:17px;
+    font-weight:normal;
+    line-height:1.5;
+    margin-bottom:12px;
+}
+
+.portrait-info p{
+    color:#697383;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.portrait-tag{
+    display:inline-block;
+    margin-top:15px;
+    color:#9b804b;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.no-result{
+    text-align:center;
+    color:#687384;
+    padding:40px;
+    display:none;
+    grid-column:1/-1;
+}
+
+/* FOOTER */
+
+footer{
+    background:#14243A;
+    text-align:center;
+    padding:35px 15px;
+    color:#aeb8c5;
+    font-size:12px;
+    line-height:2;
+}
+
+footer span{color:#B69A63}
+
+@media(max-width:1000px){
+    .portrait-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:700px){
+
+    header{
+        height:65px;
+        padding:0 18px;
+    }
+
+    .logo{font-size:17px}
+    .header-info{font-size:9px}
+
+    nav{
+        gap:20px;
+        padding:14px 5px;
+    }
+
+    nav a{font-size:11px}
+
+    main{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .gallery{
+        order:1;
+        height:55vh;
+        min-height:330px;
+    }
+
+    .students{
+        order:2;
+        height:280px;
+        border-right:none;
+        border-top:1px solid #34445a;
+    }
+
+    .students-window{height:180px}
+
+    .gallery-label{
+        top:15px;
+        left:18px;
+    }
+
+    .gallery-label h1{font-size:20px}
+
+    .portraits{padding:55px 18px}
+
+    .section-heading h2{font-size:29px}
+
+    .portrait-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .portrait-photo{height:160px}
+
+    .portrait-info{padding:13px}
+
+    .portrait-info h3{font-size:14px}
+
+    .portrait-info p{font-size:12px}
+}
+
+@media(max-width:380px){
+    .portrait-grid{grid-template-columns:1fr}
+    .portrait-photo{height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MES <span>SOUVENIRS</span></div>
+    <div class="header-info">AGRONOMIE AUC · AG II</div>
+</header>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#portraits">Notre promotion</a>
+    <a href="#souvenirs">Souvenirs</a>
+</nav>
+
+<main id="accueil">
+
+    <aside class="students">
+        <div class="students-title">NOTRE PROMOTION</div>
+        <div class="students-subtitle">Les étudiants</div>
+
+        <div class="students-window">
+            <div class="students-track" id="studentsTrack"></div>
+        </div>
+    </aside>
+
+    <section class="gallery" id="souvenirs">
+
+        <div class="gallery-label">
+            <small>NOS MOMENTS · NOS HISTOIRES</small>
+            <h1>Les souvenirs de AG II</h1>
+        </div>
+
+        <div class="message" id="message">
+            Chargement des photographies...
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+    </section>
+
+</main>
+
+<section class="portraits" id="portraits">
+
+    <div class="section-heading">
+        <small>UNE PROMOTION · 41 PERSONNALITÉS</small>
+        <h2>Ce qui nous rend uniques</h2>
+        <div class="gold-line"></div>
+        <p>
+            Derrière chaque nom se trouve une personnalité,
+            une histoire et une manière particulière de vivre
+            cette aventure universitaire.
+        </p>
+    </div>
+
+    <div class="search-container">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Rechercher un étudiant par son nom..."
+            aria-label="Rechercher un étudiant"
+        >
+        <div class="counter" id="counter">
+            41 étudiants
+        </div>
+    </div>
+
+    <div class="portrait-grid" id="portraitGrid">
+        <div class="no-result" id="noResult">
+            Aucun étudiant trouvé.
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>MES <span>SOUVENIRS</span> · AGRONOMIE AUC · AG II</p>
+    <p>Une promotion, des personnalités, des souvenirs inoubliables.</p>
+</footer>
+
+<script>
+
+/* DONNÉES DES ÉTUDIANTS */
+
+const students = [
+{
+name:"JOSEPH Rony Andy Paola",
+description:"Un membre de notre promotion dont le portrait reste à découvrir."
+},
+{
+name:"JOSEPH Ruth-Mania",
+description:"Calme et réservée, elle préfère la discrétion et la tranquillité."
+},
+{
+name:"LAGUERRE Ernst",
+description:"Très calme, il possède une particularité amusante : malgré son nom qui rappelle l'agronomie, il semble parfois en avoir peur !"
+},
+{
+name:"LALOIRE Mikele",
+description:"Un agronome très calme, passionné par l'élevage et riche d'une expérience dans le domaine agricole."
+},
+{
+name:"LAPEINE Frantzy",
+description:"Un étudiant communicatif qui aime parler et motiver les autres à s'intéresser davantage à l'agronomie."
+},
+{
+name:"LAURENT Adler",
+description:"Extrêmement réservé et très calme. Il préfère observer plutôt que parler."
+},
+{
+name:"LEVEILLE Schadrac",
+description:"L'un des étudiants les plus populaires de la promotion. Connu pour son style, son comportement et son goût pour les échanges."
+},
+{
+name:"LOMING Naica",
+description:"Une étudiante très calme et concentrée."
+},
+{
+name:"LOUIS Doriane Rose Naica",
+description:"Très concentrée et motivée, elle montre un véritable intérêt pour l'agronomie."
+},
+{
+name:"LOUIS Melissa",
+description:"Réservée, calme et motivée. Elle avance avec discrétion et détermination."
+},
+{
+name:"LOUIS Shavensky",
+description:"Un étudiant calme, réservé et motivé."
+},
+{
+name:"LOZIN Prinneciano",
+description:"Un étudiant très discipliné et précis dans tout ce qu'il entreprend. Extrêmement réservé."
+},
+{
+name:"LUCAS Jean Richard",
+description:"Celui qui sait le mieux faire bouger la salle ! Très motivé, il apporte beaucoup d'énergie à la promotion."
+},
+{
+name:"MAITRE Woodley",
+description:"Le roi de l'ambiance ! Fier d'être agronome et toujours motivé, il sait donner de la vie à la promotion."
+},
+{
+name:"MARDY Matthew Marlens",
+description:"Un étudiant très motivé, sérieux et réservé, qui préfère rester concentré sur ses objectifs."
+},
+{
+name:"MATILUS Celline",
+description:"Très calme et particulièrement réservée. Elle préfère que les autres prennent l'initiative de venir vers elle."
+},
+{
+name:"METELUS Jephté",
+description:"Le comédien de la promotion ! Il sait faire rire les autres et possède une grande capacité à motiver ses camarades."
+},
+{
+name:"METELUS John Junior Schneider",
+description:"Le président de la promotion. Responsable, il veille à la discipline et à l'ordre dans la salle."
+},
+{
+name:"METTELUS Luderson",
+description:"L'un des grands cerveaux de la promotion. Précis dans ses idées et toujours prêt à prendre la parole."
+},
+{
+name:"MICHEL Thaïly-Shmyr Francess N",
+description:"Une étudiante très calme et réservée, qui préfère la discrétion."
+},
+{
+name:"MONTINE Wolph-Kender",
+description:"Le gamer de la promotion ! Il aime motiver ses camarades et travaille dur pour atteindre ses objectifs."
+},
+{
+name:"MONVIL Vanessa",
+description:"Une étudiante très calme et motivée."
+},
+{
+name:"NOURRISSANT Esmeralda",
+description:"Calme et motivée, elle sait être discrète tout en appréciant les conversations."
+},
+{
+name:"NUMA Doodly",
+description:"Un étudiant calme et réservé qui aime travailler."
+},
+{
+name:"ORESTAL John Kerry",
+description:"Le requin de la salle ! Amateur de natation et très motivé à devenir un agronome accompli."
+},
+{
+name:"PIERRE LOUIS Widline",
+description:"Une étudiante sage et motivée, qui manifeste un réel intérêt pour l'agronomie."
+},
+{
+name:"PIERRE Nadjie",
+description:"Une étudiante qui aime parler et qui apprécie particulièrement l'agronomie."
+},
+{
+name:"PIERRE Nehissa Christie",
+description:"Très calme, elle aime discuter et raconter des histoires. Elle semble avoir une belle affinité avec l'agronomie."
+},
+{
+name:"POULARD Daana Yves-Flore",
+description:"La vice-présidente de la promotion. Curieuse et toujours désireuse de comprendre, elle motive les autres. Sa maturité se remarque surtout dans son comportement."
+},
+{
+name:"REGIS Fawenbert Ashley",
+description:"Un étudiant calme et motivé, déterminé à progresser et à développer ses connaissances en agronomie."
+},
+{
+name:"ROBERT Kersy",
+description:"Celui qui porte avec humour le surnom du plus paresseux de la promotion !"
+},
+{
+name:"ROMELUS Woodro Brucelee",
+description:"Un étudiant extrêmement réservé, très discret et peu bavard."
+},
+{
+name:"SALOMON Jaira Sanduleika",
+description:"Une étudiante calme et réservée, discrète dans ses attitudes."
+},
+{
+name:"CENAT Achmyr Kervens",
+description:"Un étudiant motivé et curieux, toujours prêt à découvrir de nouvelles choses et à approfondir ses connaissances en agronomie."
+},
+{
+name:"SIMILCA Dave Meller",
+description:"Très réservé dans la salle, il possède pourtant un charme particulier qui ne passe pas inaperçu auprès des étudiantes de l'université."
+},
+{
+name:"SIMON Jude Braumanoir",
+description:"Un étudiant très réservé, mais qui possède un charme particulier. Discret dans la salle, il sait néanmoins attirer l'attention à l'université."
+},
+{
+name:"SINVIL Merlande",
+description:"Une étudiante motivée et réservée, discrète dans ses attitudes, mais déterminée à avancer dans son parcours en agronomie."
+},
+{
+name:"ST MARTIN Yonglee",
+description:"L'un des étudiants les plus passionnés d'agronomie de la promotion. Très curieux, il cherche constamment à apprendre et à approfondir ses connaissances."
+},
+{
+name:"ST-DIC Pierre Lens Aguéro",
+description:"Le plus observateur de la promotion. Très calme, il parle peu, mais reste attentif à tout ce qui se passe autour de lui."
+},
+{
+name:"THEOPHILE Lucie",
+description:"Une étudiante calme, motivée et curieuse. Elle aime apprendre, découvrir et approfondir ses connaissances en agronomie."
+},
+{
+name:"TREZIL Roodeline",
+description:"Une étudiante calme et réservée, discrète dans ses attitudes et tranquille au sein de la promotion."
+}
+];
+
+/* AFFICHAGE DE LA LISTE DÉFILANTE */
+
+const track = document.getElementById("studentsTrack");
+
+[...students,...students].forEach((student,index)=>{
+
+    const ligne=document.createElement("div");
+    ligne.className="student";
+
+    const numero=document.createElement("span");
+    numero.className="number";
+    numero.textContent=String(index%students.length+1).padStart(2,"0");
+
+    const nom=document.createElement("span");
+    nom.className="name";
+    nom.textContent=student.name;
+
+    ligne.append(numero,nom);
+    track.appendChild(ligne);
+
+});
+
+/* CRÉATION DES CARTES */
+
+const portraitGrid=document.getElementById("portraitGrid");
+const noResult=document.getElementById("noResult");
+
+function initiales(nom){
+    return nom.split(" ")
+        .filter(mot=>mot.length>0)
+        .slice(0,2)
+        .map(mot=>mot[0])
+        .join("");
+}
+
+function afficherPortraits(){
+
+    students.forEach((student,index)=>{
+
+        const card=document.createElement("article");
+        card.className="portrait-card";
+        card.dataset.name=student.name.toLowerCase();
+
+        const photo=document.createElement("div");
+        photo.className="portrait-photo";
+
+        const placeholder=document.createElement("span");
+        placeholder.className="initials";
+        placeholder.textContent=initiales(student.name);
+
+        photo.appendChild(placeholder);
+
+        const img=document.createElement("img");
+        img.src=`portraits/${String(index+1).padStart(2,"0")}.jpg`;
+        img.alt=`Photo de ${student.name}`;
+        img.loading="lazy";
+        img.style.display="none";
+
+        img.onload=()=>{
+            img.style.display="block";
+            placeholder.style.display="none";
+        };
+
+        img.onerror=()=>{
+            img.style.display="none";
+        };
+
+        photo.appendChild(img);
+
+        const badge=document.createElement("span");
+        badge.className="portrait-number";
+        badge.textContent=String(index+1).padStart(2,"0");
+
+        photo.appendChild(badge);
+
+        const info=document.createElement("div");
+        info.className="portrait-info";
+
+        const titre=document.createElement("h3");
+        titre.textContent=student.name;
+
+        const description=document.createElement("p");
+        description.textContent=student.description;
+
+        const tag=document.createElement("span");
+        tag.className="portrait-tag";
+        tag.textContent="Promotion AG II";
+
+        info.append(titre,description,tag);
+        card.append(photo,info);
+
+        portraitGrid.insertBefore(card,noResult);
+
+    });
+
+}
+
+afficherPortraits();
+
+/* RECHERCHE */
+
+const searchInput=document.getElementById("searchInput");
+const counter=document.getElementById("counter");
+
+searchInput.addEventListener("input",()=>{
+
+    const recherche=searchInput.value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .trim();
+
+    let total=0;
+
+    document.querySelectorAll(".portrait-card").forEach(card=>{
+
+        const nom=card.dataset.name
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"");
+
+        const visible=nom.includes(recherche);
+
+        card.style.display=visible?"block":"none";
+
+        if(visible) total++;
+
+    });
+
+    noResult.style.display=total===0?"block":"none";
+
+    counter.textContent=`${total} étudiant${total>1?"s":""} trouvé${total>1?"s":""}`;
+
+});
+
+/* DIAPORAMA GITHUB */
+
+const OWNER="Fawenships";
+const REPO="mes-souvenirs";
+const BRANCH="main";
+const DURATION=5000;
+
+const gallery=document.getElementById("souvenirs");
+const message=document.getElementById("message");
+const progress=document.getElementById("progress");
+
+let slides=[];
+let current=0;
+
+function chargerImage(photo){
+
+    return new Promise(resolve=>{
+
+        const img=new Image();
+
+        img.onload=()=>{
+
+            const slide=document.createElement("div");
+            slide.className="slide";
+
+            slide.appendChild(img);
+            resolve(slide);
+
+        };
+
+        img.onerror=()=>resolve(null);
+
+        img.src=photo.download_url;
+        img.alt="Souvenir de la promotion Agronomie AUC";
+
+    });
+
+}
+
+async function chargerPhotos(){
+
+    try{
+
+        const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`;
+
+        const response=await fetch(url);
+
+        if(!response.ok){
+            throw new Error("Dépôt GitHub inaccessible");
+        }
+
+        const fichiers=await response.json();
+
+        const photos=fichiers
+            .filter(f=>
+                f.type==="file" &&
+                /\.(jpg|jpeg|png|webp)$/i.test(f.name)
+            )
+            .sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+
+        if(photos.length===0){
+            message.textContent="Aucune photographie trouvée.";
+            return;
+        }
+
+        const resultats=await Promise.all(photos.map(chargerImage));
+
+        slides=resultats.filter(Boolean);
+
+        if(slides.length===0){
+            message.textContent="Impossible de charger les photographies.";
+            return;
+        }
+
+        slides.forEach(slide=>{
+            gallery.insertBefore(slide,progress);
+        });
+
+        message.remove();
+
+        slides[0].classList.add("active");
+
+        if(slides.length>1){
+            demarrerDiaporama();
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        message.textContent="Erreur de chargement. Vérifie le dépôt GitHub.";
+
+    }
+
+}
+
+function demarrerDiaporama(){
+
+    setInterval(()=>{
+
+        slides[current].classList.remove("active");
+
+        current=(current+1)%slides.length;
+
+        slides[current].classList.add("active");
+
+        progress.style.transition="none";
+        progress.style.width="0";
+
+        requestAnimationFrame(()=>{
+
+            requestAnimationFrame(()=>{
+
+                progress.style.transition=`width ${DURATION}ms linear`;
+                progress.style.width="100%";
+
+            });
+
+        });
+
+    },DURATION);
+
+    requestAnimationFrame(()=>{
+
+        requestAnimationFrame(()=>{
+
+            progress.style.transition=`width ${DURATION}ms linear`;
+            progress.style.width="100%";
+
+        });
+
+    });
+
+}
+
+chargerPhotos();
+
+</script>
+
+</body>
+</html>
+```
