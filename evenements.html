@@ -1,0 +1,476 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les événements et les moments importants de la promotion d'Agronomie de l'AUC.">
+  <title>Événements | Mémoires Agronomie AUC</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #14243A;
+      --white: #FFFFFF;
+      --light: #F3F5F7;
+      --gray: #343A40;
+      --gold: #B69A63;
+      --muted: #737D88;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e8ebef;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray);
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--navy);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 390px;
+      background:
+        linear-gradient(rgba(20, 36, 58, .78), rgba(20, 36, 58, .82)),
+        url("images/promotion.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      margin: auto;
+      padding: 70px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: #e0e5eb;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      padding: 75px 0 35px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 40px);
+      margin: 12px 0;
+    }
+
+    .intro p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    /* EVENTS */
+
+    .events {
+      padding: 45px 0 90px;
+      background: var(--light);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .event-card {
+      background: white;
+      border: 1px solid #e8ebef;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(20, 36, 58, .09);
+    }
+
+    .event-image {
+      height: 260px;
+      overflow: hidden;
+      background: #e5e9ed;
+    }
+
+    .event-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .event-card:hover .event-image img {
+      transform: scale(1.04);
+    }
+
+    .event-content {
+      padding: 25px;
+    }
+
+    .event-date {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .event-content h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .event-content p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* MESSAGE */
+
+    .closing {
+      padding: 75px 0;
+      text-align: center;
+      background: var(--navy);
+      color: white;
+    }
+
+    .closing h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 4vw, 38px);
+      margin-bottom: 15px;
+    }
+
+    .closing p {
+      max-width: 650px;
+      margin: auto;
+      color: #d5dce5;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #101d2e;
+      color: #c5ccd5;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 5% 20px;
+        border-bottom: 1px solid #e8ebef;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 12px 0;
+      }
+
+      .event-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-image {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">MÉMOIRES<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="promotion.html">Promotion</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="evenements.html" class="active">Événements</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">Notre parcours</span>
+    <h1>Les moments qui nous rassemblent</h1>
+    <p>
+      Chaque événement représente une partie de notre histoire.
+      Des moments d'apprentissage, de partage et de fraternité
+      qui resteront gravés dans nos mémoires.
+    </p>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="container">
+    <span class="section-label">Nos souvenirs</span>
+    <h2>Une histoire à raconter</h2>
+    <p>
+      Derrière chaque photographie se cache un souvenir.
+      Cette page rassemble quelques-uns des moments importants
+      vécus tout au long de notre parcours universitaire.
+    </p>
+  </div>
+</section>
+
+<section class="events">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Notre histoire en images</span>
+      <h2>Les événements de la promotion</h2>
+    </div>
+
+    <div class="event-grid">
+
+      <article class="event-card">
+        <div class="event-image">
+          <img src="images/photo1.jpg" alt="Souvenir de la promotion">
+        </div>
+        <div class="event-content">
+          <span class="event-date">À compléter</span>
+          <h3>Les premiers moments</h3>
+          <p>
+            Les débuts de notre aventure universitaire,
+            les premières rencontres et la découverte
+            de notre nouvelle communauté.
+          </p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-image">
+          <img src="images/photo2.jpg" alt="Activité académique">
+        </div>
+        <div class="event-content">
+          <span class="event-date">À compléter</span>
+          <h3>Activités académiques</h3>
+          <p>
+            Des expériences enrichissantes qui nous ont
+            permis de développer nos connaissances
+            et notre passion pour l'agronomie.
+          </p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-image">
+          <img src="images/photo3.jpg" alt="Moment de partage entre étudiants">
+        </div>
+        <div class="event-content">
+          <span class="event-date">À compléter</span>
+          <h3>Moments de partage</h3>
+          <p>
+            Des instants de convivialité, de collaboration
+            et d'amitié qui ont renforcé les liens
+            entre les membres de notre promotion.
+          </p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-image">
+          <img src="images/photo4.jpg" alt="Souvenir collectif de la promotion">
+        </div>
+        <div class="event-content">
+          <span class="event-date">À compléter</span>
+          <h3>Souvenirs collectifs</h3>
+          <p>
+            Des moments précieux qui témoignent
+            de notre parcours et de l'histoire
+            que nous construisons ensemble.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container">
+    <h2>Les années passent, les souvenirs restent.</h2>
+    <p>
+      Notre parcours ne se résume pas aux cours et aux examens.
+      Il est aussi fait de rencontres, d'efforts partagés
+      et de moments que nous garderons longtemps en mémoire.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> <strong>Mémoires — Agronomie AUC</strong>. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+    menuToggle.textContent = isOpen ? "×" : "☰";
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+```
