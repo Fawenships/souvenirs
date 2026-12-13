@@ -1,0 +1,479 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notre promotion | Mémoires Agronomie AUC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#14243A;
+  --gold:#B69A63;
+  --white:#FFFFFF;
+  --gray:#F3F5F7;
+  --text:#343A40;
+  --muted:#77818C;
+  --border:#E5E9ED;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.7;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  height:82px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:white;
+  z-index:100;
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:700;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.nav-links {
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a {
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--gold);
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--navy);
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:var(--navy);
+  color:white;
+  padding:100px 0;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,58px);
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.hero p {
+  color:#CDD5DF;
+  max-width:600px;
+  font-size:14px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  padding:65px 0;
+  text-align:center;
+}
+
+.intro h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.intro p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+  font-size:14px;
+}
+
+/* LISTE */
+
+.students-section {
+  background:var(--gray);
+  padding:70px 0 90px;
+}
+
+.section-heading {
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:35px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+
+.search-box {
+  width:100%;
+  max-width:500px;
+  margin-bottom:30px;
+}
+
+.search-box input {
+  width:100%;
+  padding:16px 19px;
+  border:1px solid var(--border);
+  outline:none;
+  font-family:inherit;
+  font-size:14px;
+  background:white;
+}
+
+.search-box input:focus {
+  border-color:var(--gold);
+}
+
+.students-count {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.students-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.student {
+  background:white;
+  border:1px solid var(--border);
+  padding:19px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  transition:.3s;
+}
+
+.student:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.student-number {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:white;
+  font-size:12px;
+  flex-shrink:0;
+}
+
+.student-name {
+  font-size:13px;
+  font-weight:600;
+  color:var(--navy);
+}
+
+.empty-message {
+  display:none;
+  color:var(--muted);
+  padding:30px 0;
+}
+
+/* FOOTER */
+
+footer {
+  background:#101C2B;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+
+footer p {
+  color:#AEB8C4;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px 5%;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .students-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  .students-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:75px 0;
+  }
+
+  .section-heading h2 {
+    font-size:29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">MÉMOIRES<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="promotion.html" class="active">Promotion</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="evenements.html">Événements</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="eyebrow">AGRONOMIE — AUC</div>
+
+    <h1>Les visages de<br>notre promotion.</h1>
+
+    <p>
+      Derrière chaque nom se trouve une personne,
+      une expérience et une histoire qui participent
+      à la mémoire de notre promotion.
+    </p>
+
+  </div>
+</section>
+
+<section class="intro">
+  <div class="container">
+
+    <h2>Une histoire collective</h2>
+
+    <p>
+      Cette liste rassemble les étudiants de notre promotion.
+      Elle constitue un souvenir de notre passage à l'université
+      et des liens construits au fil de notre parcours.
+    </p>
+
+  </div>
+</section>
+
+<section class="students-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">NOTRE COMMUNAUTÉ</div>
+      <h2>Les étudiants</h2>
+      <p>Retrouvez facilement un membre de la promotion.</p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher un étudiant..."
+        aria-label="Rechercher un étudiant"
+      >
+    </div>
+
+    <div class="students-count" id="studentsCount"></div>
+
+    <div class="students-grid" id="studentsGrid"></div>
+
+    <p class="empty-message" id="emptyMessage">
+      Aucun étudiant ne correspond à cette recherche.
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> MÉMOIRES — AGRONOMIE AUC. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+/*
+  REMPLACE LES NOMS CI-DESSOUS PAR LES VRAIS NOMS
+  DES ÉTUDIANTS, AVEC LEUR ACCORD.
+*/
+
+const students = [
+  "Nom de l'étudiant 1",
+  "Nom de l'étudiant 2",
+  "Nom de l'étudiant 3",
+  "Nom de l'étudiant 4",
+  "Nom de l'étudiant 5",
+  "Nom de l'étudiant 6",
+  "Nom de l'étudiant 7",
+  "Nom de l'étudiant 8",
+  "Nom de l'étudiant 9",
+  "Nom de l'étudiant 10",
+  "Nom de l'étudiant 11",
+  "Nom de l'étudiant 12"
+];
+
+const searchInput = document.getElementById("searchInput");
+const studentsGrid = document.getElementById("studentsGrid");
+const studentsCount = document.getElementById("studentsCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+const sortedStudents = [...students].sort((a,b) =>
+  a.localeCompare(b, "fr", {sensitivity:"base"})
+);
+
+function displayStudents(search = "") {
+
+  const filtered = sortedStudents.filter(name =>
+    name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  studentsGrid.innerHTML = "";
+
+  filtered.forEach((name,index) => {
+
+    const card = document.createElement("div");
+    card.className = "student";
+
+    const number = document.createElement("div");
+    number.className = "student-number";
+    number.textContent = String(index + 1).padStart(2,"0");
+
+    const studentName = document.createElement("div");
+    studentName.className = "student-name";
+    studentName.textContent = name;
+
+    card.append(number, studentName);
+    studentsGrid.appendChild(card);
+
+  });
+
+  studentsCount.textContent =
+    filtered.length + " étudiant(s) affiché(s)";
+
+  emptyMessage.style.display =
+    filtered.length === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", event => {
+  displayStudents(event.target.value.trim());
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+displayStudents();
+</script>
+
+</body>
+</html>
+```
