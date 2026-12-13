@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Mémoires Agronomie AUC : un espace dédié aux souvenirs, aux étudiants et aux moments marquants de notre promotion.">
+  <meta name="description" content="Mémoires Agronomie AUC : un espace dédié aux étudiants, aux souvenirs et aux moments marquants de notre promotion.">
+  <meta name="theme-color" content="#14243A">
 
-  <title>Mémoires | Agronomie AUC</title>
+  <title>MÉMOIRES — Agronomie AUC</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -20,6 +22,9 @@
       --gray: #343A40;
       --gold: #B69A63;
       --muted: #737D88;
+      --border: #E8EBEF;
+      --dark: #101D2E;
+      --shadow: 0 15px 35px rgba(20,36,58,.08);
     }
 
     * {
@@ -44,6 +49,10 @@
       color: inherit;
     }
 
+    button {
+      font: inherit;
+    }
+
     img {
       display: block;
       width: 100%;
@@ -58,7 +67,7 @@
 
     header {
       background: var(--white);
-      border-bottom: 1px solid #e8ebef;
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -69,6 +78,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: relative;
     }
 
     .logo {
@@ -93,7 +103,7 @@
       color: var(--gray);
       font-size: 14px;
       font-weight: 600;
-      transition: .3s;
+      transition: color .3s;
     }
 
     .nav-links a:hover,
@@ -108,6 +118,7 @@
       font-size: 28px;
       color: var(--navy);
       cursor: pointer;
+      padding: 5px 10px;
     }
 
     /* HERO */
@@ -115,8 +126,9 @@
     .hero {
       min-height: 590px;
       background:
-        linear-gradient(rgba(20,36,58,.70), rgba(20,36,58,.82)),
+        linear-gradient(rgba(20,36,58,.70), rgba(20,36,58,.84)),
         url("images/promotion.jpg") center/cover no-repeat;
+
       display: flex;
       align-items: center;
       color: white;
@@ -144,7 +156,7 @@
 
     .hero p {
       max-width: 600px;
-      color: #e1e6ed;
+      color: #E1E6ED;
       font-size: 16px;
     }
 
@@ -169,7 +181,7 @@
     }
 
     .btn-primary:hover {
-      background: #9d824f;
+      background: #9D824F;
       transform: translateY(-2px);
     }
 
@@ -208,16 +220,21 @@
     }
 
     .marquee-track {
-      display: inline-flex;
+      display: flex;
+      width: max-content;
       align-items: center;
       animation: scrollNames 35s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
     }
 
     .marquee-track span {
       display: inline-block;
       padding: 0 25px;
       font-size: 14px;
-      color: #e0e5eb;
+      color: #E0E5EB;
     }
 
     .marquee-track span::after {
@@ -230,6 +247,7 @@
       from {
         transform: translateX(0);
       }
+
       to {
         transform: translateX(-50%);
       }
@@ -299,6 +317,11 @@
       border-bottom: 2px solid var(--gold);
       padding-bottom: 5px;
       margin-top: 10px;
+      transition: color .3s;
+    }
+
+    .text-link:hover {
+      color: var(--gold);
     }
 
     /* STATISTICS */
@@ -375,6 +398,10 @@
       margin-bottom: 40px;
     }
 
+    .access-heading .section-description {
+      margin: auto;
+    }
+
     .access-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -384,13 +411,13 @@
     .access-card {
       background: white;
       padding: 35px 28px;
-      border: 1px solid #e8ebef;
+      border: 1px solid var(--border);
       transition: .3s;
     }
 
     .access-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(20,36,58,.08);
+      box-shadow: var(--shadow);
     }
 
     .card-number {
@@ -442,8 +469,8 @@
     /* FOOTER */
 
     footer {
-      background: #101d2e;
-      color: #c5ccd5;
+      background: var(--dark);
+      color: #C5CCD5;
       padding: 50px 0 25px;
     }
 
@@ -468,7 +495,7 @@
 
     .footer-brand p {
       font-size: 13px;
-      color: #aeb8c5;
+      color: #AEB8C5;
     }
 
     .footer-links {
@@ -492,6 +519,7 @@
     /* RESPONSIVE */
 
     @media (max-width: 768px) {
+
       .menu-toggle {
         display: block;
       }
@@ -504,9 +532,11 @@
         width: 100%;
         background: white;
         flex-direction: column;
+        align-items: stretch;
         gap: 0;
         padding: 10px 5% 20px;
-        border-bottom: 1px solid #e8ebef;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 20px rgba(20,36,58,.06);
       }
 
       .nav-links.show {
@@ -524,6 +554,10 @@
 
       .hero {
         min-height: 520px;
+      }
+
+      .hero-content {
+        padding: 80px 0;
       }
 
       .presentation-grid {
@@ -564,7 +598,29 @@
       }
     }
 
+    @media (max-width: 420px) {
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-rows: 190px 145px 145px;
+        gap: 10px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -573,7 +629,9 @@
         animation: none;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
       }
     }
@@ -582,289 +640,588 @@
 
 <body>
 
-<header>
-  <div class="container navbar">
-    <a href="index.html" class="logo">MÉMOIRES<span>.</span></a>
+  <!-- NAVIGATION -->
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Ouvrir le menu" aria-expanded="false">
-      ☰
-    </button>
+  <header>
+    <div class="container navbar">
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">Accueil</a></li>
-      <li><a href="promotion.html">Promotion</a></li>
-      <li><a href="galerie.html">Galerie</a></li>
-      <li><a href="evenements.html">Événements</a></li>
-    </ul>
-  </div>
-</header>
+      <a href="index.html" class="logo">
+        MÉMOIRES<span>.</span>
+      </a>
 
-<!-- HERO -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button"
+      >
+        ☰
+      </button>
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <span class="eyebrow">Université · Agronomie · Promotion</span>
+      <ul class="nav-links" id="navLinks">
 
-      <h1>Une promotion.<br>Une histoire.<br>Des souvenirs.</h1>
+        <li>
+          <a href="index.html" class="active" aria-current="page">
+            Accueil
+          </a>
+        </li>
 
-      <p>
-        Un espace dédié à notre parcours universitaire,
-        aux personnes qui ont marqué notre chemin et
-        aux moments que nous souhaitons garder en mémoire.
-      </p>
+        <li>
+          <a href="promotion.html">Promotion</a>
+        </li>
 
-      <div class="hero-buttons">
-        <a href="promotion.html" class="btn btn-primary">Découvrir la promotion</a>
-        <a href="galerie.html" class="btn btn-outline">Voir les souvenirs</a>
+        <li>
+          <a href="galerie.html">Galerie</a>
+        </li>
+
+        <li>
+          <a href="evenements.html">Événements</a>
+        </li>
+
+      </ul>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          Université · Agronomie · Promotion
+        </span>
+
+        <h1>
+          Une promotion.<br>
+          Une histoire.<br>
+          Des souvenirs.
+        </h1>
+
+        <p>
+          Un espace dédié à notre parcours universitaire,
+          aux personnes qui ont marqué notre chemin et
+          aux moments que nous souhaitons garder en mémoire.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="promotion.html" class="btn btn-primary">
+            Découvrir la promotion
+          </a>
+
+          <a href="galerie.html" class="btn btn-outline">
+            Voir les souvenirs
+          </a>
+
+        </div>
+
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- NOMS DES ETUDIANTS -->
-
-<section class="marquee-section">
-  <div class="marquee-label">Les membres de notre promotion</div>
-
-  <div class="marquee">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>Nom de l'étudiant 1</span>
-      <span>Nom de l'étudiant 2</span>
-      <span>Nom de l'étudiant 3</span>
-      <span>Nom de l'étudiant 4</span>
-      <span>Nom de l'étudiant 5</span>
-      <span>Nom de l'étudiant 6</span>
-      <span>Nom de l'étudiant 1</span>
-      <span>Nom de l'étudiant 2</span>
-      <span>Nom de l'étudiant 3</span>
-      <span>Nom de l'étudiant 4</span>
-      <span>Nom de l'étudiant 5</span>
-      <span>Nom de l'étudiant 6</span>
-    </div>
-  </div>
-</section>
-
-<!-- PRESENTATION -->
-
-<section class="section">
-  <div class="container presentation-grid">
-
-    <div class="presentation-image">
-      <img src="images/photo1.jpg" alt="Souvenir de la promotion d'agronomie">
     </div>
 
-    <div class="presentation-text">
-      <span class="section-label">Notre identité</span>
+  </section>
 
-      <h2 class="section-title">Bien plus qu'un parcours universitaire</h2>
 
-      <p>
-        L'université est une expérience faite de découvertes,
-        d'apprentissages, de défis et de rencontres.
-        Chaque étape contribue à construire notre histoire.
-      </p>
+  <!-- NOMS DES ETUDIANTS -->
 
-      <p>
-        À travers cet espace, nous souhaitons conserver une trace
-        de notre passage, présenter les membres de notre promotion
-        et rassembler les souvenirs qui nous unissent.
-      </p>
+  <section class="marquee-section">
 
-      <a href="promotion.html" class="text-link">Découvrir nos étudiants</a>
+    <div class="marquee-label">
+      Les membres de notre promotion
     </div>
 
-  </div>
-</section>
+    <div class="marquee">
 
-<!-- STATISTIQUES -->
+      <div class="marquee-track" id="marqueeTrack">
+      </div>
 
-<section class="stats">
-  <div class="container stats-grid">
-
-    <div class="stat-item">
-      <strong id="studentCount">À compléter</strong>
-      <span>Étudiants dans la promotion</span>
     </div>
 
-    <div class="stat-item">
-      <strong>01</strong>
-      <span>Communauté universitaire</span>
+  </section>
+
+
+  <!-- PRESENTATION -->
+
+  <section class="section">
+
+    <div class="container presentation-grid">
+
+      <div class="presentation-image">
+
+        <img
+          src="images/photo1.jpg"
+          alt="Souvenir de la promotion d'agronomie"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="presentation-text">
+
+        <span class="section-label">
+          Notre identité
+        </span>
+
+        <h2 class="section-title">
+          Bien plus qu'un parcours universitaire
+        </h2>
+
+        <p>
+          L'université est une expérience faite de découvertes,
+          d'apprentissages, de défis et de rencontres.
+          Chaque étape contribue à construire notre histoire.
+        </p>
+
+        <p>
+          À travers cet espace, nous souhaitons conserver une trace
+          de notre passage, présenter les membres de notre promotion
+          et rassembler les souvenirs qui nous unissent.
+        </p>
+
+        <a href="promotion.html" class="text-link">
+          Découvrir nos étudiants
+        </a>
+
+      </div>
+
     </div>
 
-    <div class="stat-item">
-      <strong>∞</strong>
-      <span>Souvenirs à préserver</span>
+  </section>
+
+
+  <!-- STATISTIQUES -->
+
+  <section class="stats">
+
+    <div class="container stats-grid">
+
+      <div class="stat-item">
+
+        <strong id="studentCount">À venir</strong>
+
+        <span>Étudiants dans la promotion</span>
+
+      </div>
+
+      <div class="stat-item">
+
+        <strong>01</strong>
+
+        <span>Communauté universitaire</span>
+
+      </div>
+
+      <div class="stat-item">
+
+        <strong>∞</strong>
+
+        <span>Souvenirs à préserver</span>
+
+      </div>
+
     </div>
 
-  </div>
-</section>
+  </section>
 
-<!-- GALERIE -->
 
-<section class="section">
-  <div class="container">
+  <!-- GALERIE -->
 
-    <div class="gallery-heading">
-      <div>
-        <span class="section-label">Notre mémoire collective</span>
-        <h2 class="section-title">Quelques instants précieux</h2>
+  <section class="section">
+
+    <div class="container">
+
+      <div class="gallery-heading">
+
+        <div>
+
+          <span class="section-label">
+            Notre mémoire collective
+          </span>
+
+          <h2 class="section-title">
+            Quelques instants précieux
+          </h2>
+
+          <p class="section-description">
+            Des images qui racontent une partie de notre histoire.
+          </p>
+
+        </div>
+
+        <a href="galerie.html" class="text-link">
+          Toute la galerie
+        </a>
+
+      </div>
+
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+
+          <img
+            src="images/photo1.jpg"
+            alt="Souvenir de la promotion"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div class="gallery-item">
+
+          <img
+            src="images/photo2.jpg"
+            alt="Moment entre étudiants"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div class="gallery-item">
+
+          <img
+            src="images/photo3.jpg"
+            alt="Activité de la promotion"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div class="gallery-item">
+
+          <img
+            src="images/photo4.jpg"
+            alt="Souvenir universitaire"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div class="gallery-item">
+
+          <img
+            src="images/photo5.jpg"
+            alt="Photo de groupe"
+            loading="lazy"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ACCES AUX PAGES -->
+
+  <section class="section access-section">
+
+    <div class="container">
+
+      <div class="access-heading">
+
+        <span class="section-label">
+          Explorer
+        </span>
+
+        <h2 class="section-title">
+          Découvrez notre univers
+        </h2>
+
         <p class="section-description">
-          Des images qui racontent une partie de notre histoire.
+          Retrouvez les différents espaces consacrés à notre promotion.
         </p>
+
       </div>
 
-      <a href="galerie.html" class="text-link">Toute la galerie</a>
-    </div>
 
-    <div class="gallery-grid">
+      <div class="access-grid">
 
-      <div class="gallery-item">
-        <img src="images/photo1.jpg" alt="Souvenir de la promotion">
-      </div>
+        <article class="access-card">
 
-      <div class="gallery-item">
-        <img src="images/photo2.jpg" alt="Moment entre étudiants">
-      </div>
+          <span class="card-number">
+            01 — PROMOTION
+          </span>
 
-      <div class="gallery-item">
-        <img src="images/photo3.jpg" alt="Activité de la promotion">
-      </div>
+          <h3>Nos étudiants</h3>
 
-      <div class="gallery-item">
-        <img src="images/photo4.jpg" alt="Souvenir universitaire">
-      </div>
+          <p>
+            Découvrez les membres de notre promotion
+            et les personnes qui composent notre communauté.
+          </p>
 
-      <div class="gallery-item">
-        <img src="images/photo5.jpg" alt="Photo de groupe">
-      </div>
+          <a href="promotion.html" class="text-link">
+            Voir les étudiants
+          </a>
 
-    </div>
+        </article>
 
-  </div>
-</section>
 
-<!-- ACCES AUX PAGES -->
+        <article class="access-card">
 
-<section class="section access-section">
-  <div class="container">
+          <span class="card-number">
+            02 — GALERIE
+          </span>
 
-    <div class="access-heading">
-      <span class="section-label">Explorer</span>
-      <h2 class="section-title">Découvrez notre univers</h2>
-      <p class="section-description" style="margin:auto">
-        Retrouvez les différents espaces consacrés à notre promotion.
-      </p>
-    </div>
+          <h3>Nos photographies</h3>
 
-    <div class="access-grid">
+          <p>
+            Retrouvez les images et les souvenirs
+            qui témoignent de notre parcours.
+          </p>
 
-      <article class="access-card">
-        <span class="card-number">01 — PROMOTION</span>
-        <h3>Nos étudiants</h3>
-        <p>
-          Découvrez les membres de notre promotion
-          et les personnes qui composent notre communauté.
-        </p>
-        <a href="promotion.html" class="text-link">Voir les étudiants</a>
-      </article>
+          <a href="galerie.html" class="text-link">
+            Visiter la galerie
+          </a>
 
-      <article class="access-card">
-        <span class="card-number">02 — GALERIE</span>
-        <h3>Nos photographies</h3>
-        <p>
-          Retrouvez les images et les souvenirs
-          qui témoignent de notre parcours.
-        </p>
-        <a href="galerie.html" class="text-link">Visiter la galerie</a>
-      </article>
+        </article>
 
-      <article class="access-card">
-        <span class="card-number">03 — ÉVÉNEMENTS</span>
-        <h3>Nos moments forts</h3>
-        <p>
-          Revivez les activités, les rencontres
-          et les événements importants de la promotion.
-        </p>
-        <a href="evenements.html" class="text-link">Découvrir les événements</a>
-      </article>
 
-    </div>
-  </div>
-</section>
+        <article class="access-card">
 
-<!-- CITATION -->
+          <span class="card-number">
+            03 — ÉVÉNEMENTS
+          </span>
 
-<section class="quote">
-  <div class="container">
-    <blockquote>
-      « Les années passent, les expériences nous construisent
-      et les souvenirs nous rappellent le chemin parcouru. »
-    </blockquote>
+          <h3>Nos moments forts</h3>
 
-    <span>Mémoires — Agronomie AUC</span>
-  </div>
-</section>
+          <p>
+            Revivez les activités, les rencontres
+            et les événements importants de la promotion.
+          </p>
 
-<!-- FOOTER -->
+          <a href="evenements.html" class="text-link">
+            Découvrir les événements
+          </a>
 
-<footer>
-  <div class="container">
+        </article>
 
-    <div class="footer-content">
-
-      <div class="footer-brand">
-        <h3>MÉMOIRES — AGRONOMIE AUC</h3>
-        <p>
-          Un espace consacré à notre promotion,
-          à notre histoire et aux souvenirs que nous partageons.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="index.html">Accueil</a>
-        <a href="promotion.html">Promotion</a>
-        <a href="galerie.html">Galerie</a>
-        <a href="evenements.html">Événements</a>
       </div>
 
     </div>
 
-    <div class="copyright">
-      © <span id="year"></span> Mémoires — Agronomie AUC. Tous droits réservés.
+  </section>
+
+
+  <!-- CITATION -->
+
+  <section class="quote">
+
+    <div class="container">
+
+      <blockquote>
+        « Les années passent, les expériences nous construisent
+        et les souvenirs nous rappellent le chemin parcouru. »
+      </blockquote>
+
+      <span>
+        Mémoires — Agronomie AUC
+      </span>
+
     </div>
 
-  </div>
-</footer>
+  </section>
 
-<script>
-  // MENU MOBILE
 
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+  <!-- FOOTER -->
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("show");
+  <footer>
 
-    menuToggle.textContent = isOpen ? "×" : "☰";
-    menuToggle.setAttribute("aria-expanded", isOpen);
-  });
+    <div class="container">
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
+      <div class="footer-content">
+
+        <div class="footer-brand">
+
+          <h3>
+            MÉMOIRES — AGRONOMIE AUC
+          </h3>
+
+          <p>
+            Un espace consacré à notre promotion,
+            à notre histoire et aux souvenirs que nous partageons.
+          </p>
+
+        </div>
+
+
+        <nav class="footer-links" aria-label="Navigation secondaire">
+
+          <a href="index.html">Accueil</a>
+
+          <a href="promotion.html">Promotion</a>
+
+          <a href="galerie.html">Galerie</a>
+
+          <a href="evenements.html">Événements</a>
+
+        </nav>
+
+      </div>
+
+
+      <div class="copyright">
+
+        © <span id="year"></span>
+        Mémoires — Agronomie AUC. Tous droits réservés.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* LISTE DES ETUDIANTS */
+
+    /*
+      Ajoute les vrais noms dans cette liste.
+      Le compteur et le défilement se mettront à jour automatiquement.
+    */
+
+    const students = [
+      // "Nom et prénom",
+      // "Nom et prénom",
+      // "Nom et prénom"
+    ];
+
+
+    /* COMPTEUR */
+
+    const studentCount = document.getElementById("studentCount");
+
+    if (students.length > 0) {
+      studentCount.textContent = students.length;
+    } else {
+      studentCount.textContent = "À venir";
+    }
+
+
+    /* DEFILEMENT DES NOMS */
+
+    const marqueeTrack = document.getElementById("marqueeTrack");
+
+    if (students.length > 0) {
+
+      const createNames = () => {
+
+        students.forEach(name => {
+
+          const item = document.createElement("span");
+
+          item.textContent = name;
+
+          marqueeTrack.appendChild(item);
+
+        });
+
+      };
+
+      createNames();
+
+      // Deuxième série pour rendre le défilement continu.
+
+      createNames();
+
+    } else {
+
+      const message = document.createElement("span");
+
+      message.textContent =
+        "Les noms des étudiants seront ajoutés prochainement.";
+
+      marqueeTrack.appendChild(message);
+
+      marqueeTrack.style.animation = "none";
+
+    }
+
+
+    /* MENU MOBILE */
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.getElementById("navLinks");
+
+
+    function closeMenu() {
+
       navLinks.classList.remove("show");
+
       menuToggle.textContent = "☰";
+
       menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+
+    }
+
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = navLinks.classList.toggle("show");
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
+
     });
-  });
 
-  // ANNEE AUTOMATIQUE
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+    // Fermer le menu après sélection d'une page.
 
-</script>
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", closeMenu);
+
+    });
+
+
+    // Fermer le menu avec la touche Échap.
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+
+    });
+
+
+    // Fermer le menu si l'écran redevient large.
+
+    window.addEventListener("resize", () => {
+
+      if (window.innerWidth > 768) {
+        closeMenu();
+      }
+
+    });
+
+
+    /* ANNEE AUTOMATIQUE */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
 
 </body>
 </html>
