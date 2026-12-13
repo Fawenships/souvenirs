@@ -5,226 +5,501 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14243A">
 
-<title>Mémoires — Agronomie AUC</title>
+<title>Mes Souvenirs | Agronomie AUC</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#101c2d;
+    color:white;
+    font-family:Arial,sans-serif;
+    height:100vh;
+    overflow:hidden;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #14243A;
-    font-family: Arial, sans-serif;
+header{
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    background:#14243A;
+    border-bottom:1px solid #34445a;
 }
 
-.slideshow {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: #14243A;
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    letter-spacing:3px;
 }
 
-.slide {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 1.5s ease;
+.logo span{color:#B69A63}
+
+.header-info{
+    color:#c5cbd3;
+    font-size:12px;
+    letter-spacing:2px;
 }
 
-.slide.active {
-    opacity: 1;
+main{
+    height:calc(100vh - 75px);
+    display:grid;
+    grid-template-columns:290px 1fr;
 }
 
-.slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+/* COLONNE DES ÉTUDIANTS */
+
+.students{
+    background:#14243A;
+    border-right:1px solid #34445a;
+    padding:25px 20px;
+    overflow:hidden;
 }
 
-.progress {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 0;
-    background: #B69A63;
-    z-index: 10;
+.students-title{
+    font-size:12px;
+    letter-spacing:3px;
+    color:#B69A63;
+    margin-bottom:8px;
 }
 
-.message {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    line-height: 1.7;
+.students-subtitle{
+    font-size:21px;
+    margin-bottom:22px;
 }
 
+.students-window{
+    height:calc(100% - 85px);
+    overflow:hidden;
+    position:relative;
+    mask-image:linear-gradient(
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.students-track{
+    display:flex;
+    flex-direction:column;
+    animation:scrollNames 65s linear infinite;
+}
+
+.students-window:hover .students-track{
+    animation-play-state:paused;
+}
+
+.student{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 5px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    transition:.3s;
+}
+
+.student:hover{
+    background:rgba(182,154,99,.12);
+    padding-left:12px;
+}
+
+.number{
+    color:#B69A63;
+    font-size:11px;
+    min-width:23px;
+}
+
+.name{
+    font-size:13px;
+    color:#e4e8ee;
+    line-height:1.4;
+}
+
+@keyframes scrollNames{
+    from{transform:translateY(0)}
+    to{transform:translateY(-50%)}
+}
+
+/* DIAPORAMA */
+
+.gallery{
+    position:relative;
+    background:#101c2d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 1.5s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.gallery-label{
+    position:absolute;
+    top:30px;
+    left:35px;
+    z-index:5;
+    pointer-events:none;
+}
+
+.gallery-label small{
+    color:#B69A63;
+    letter-spacing:3px;
+    font-size:11px;
+}
+
+.gallery-label h1{
+    font-size:26px;
+    margin-top:8px;
+    font-weight:500;
+}
+
+.progress{
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:3px;
+    background:#B69A63;
+    width:0;
+    z-index:10;
+}
+
+.message{
+    color:#d8dee7;
+    text-align:center;
+    padding:25px;
+    line-height:1.7;
+}
+
+@media(max-width:700px){
+
+    body{
+        overflow:auto;
+        height:auto;
+        min-height:100vh;
+    }
+
+    header{
+        height:65px;
+        padding:0 18px;
+    }
+
+    .logo{font-size:17px}
+    .header-info{font-size:9px}
+
+    main{
+        height:auto;
+        min-height:calc(100vh - 65px);
+        display:flex;
+        flex-direction:column;
+    }
+
+    .gallery{
+        order:1;
+        height:55vh;
+        min-height:330px;
+    }
+
+    .students{
+        order:2;
+        height:280px;
+        border-right:none;
+        border-top:1px solid #34445a;
+    }
+
+    .students-window{
+        height:180px;
+    }
+
+    .gallery-label{
+        top:15px;
+        left:18px;
+    }
+
+    .gallery-label h1{font-size:20px}
+}
 </style>
 </head>
 
 <body>
 
-<main class="slideshow" id="slideshow">
+<header>
+    <div class="logo">MES <span>SOUVENIRS</span></div>
+    <div class="header-info">AGRONOMIE AUC · AG II</div>
+</header>
 
-    <div class="message" id="message">
-        Chargement des souvenirs...
-    </div>
+<main>
 
-    <div class="progress" id="progress"></div>
+    <aside class="students">
+
+        <div class="students-title">NOTRE PROMOTION</div>
+        <div class="students-subtitle">Les étudiants</div>
+
+        <div class="students-window">
+            <div class="students-track" id="studentsTrack"></div>
+        </div>
+
+    </aside>
+
+    <section class="gallery" id="gallery">
+
+        <div class="gallery-label">
+            <small>NOS MOMENTS · NOS HISTOIRES</small>
+            <h1>Les souvenirs de AG II</h1>
+        </div>
+
+        <div class="message" id="message">
+            Chargement des photographies...
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+    </section>
 
 </main>
 
 <script>
 
+/* LISTE DES 41 ÉTUDIANTS */
+
+const students = [
+"JOSEPH Rony Andy Paola",
+"JOSEPH Ruth-Mania",
+"LAGUERRE Ernst",
+"LALOIRE Mikele",
+"LAPEINE Frantzy",
+"LAURENT Adler",
+"LEVEILLE Schadrac",
+"LOMING Naica",
+"LOUIS Doriane Rose Naica",
+"LOUIS Melissa",
+"LOUIS Shavensky",
+"LOZIN Prinneciano",
+"LUCAS Jean Richard",
+"MAITRE Woodley",
+"MARDY Matthew Marlens",
+"MATILUS Celline",
+"METELUS Jephté",
+"METELUS John Junior Schneider",
+"METTELUS Luderson",
+"MICHEL Thaïly-Shmyr Francess N",
+"MONTINE Wolph-Kender",
+"MONVIL Vanessa",
+"NOURRISSANT Esmeralda",
+"NUMA Doodly",
+"ORESTAL John Kerry",
+"PIERRE LOUIS Widline",
+"PIERRE Nadjie",
+"PIERRE Nehissa Christie",
+"POULARD Daana Yves-Flore",
+"REGIS Fawenbert Ashley",
+"ROBERT Kersy",
+"ROMELUS Woodro Brucelee",
+"SALOMON Jaira Sanduleika",
+"SENAT Achmyr Kervens",
+"SIMILCA Dave Meller",
+"SIMON Jude Braumanoir",
+"SINVIL Merlande",
+"ST MARTIN Yonglee",
+"ST-DIC Pierre Lens Aguéro",
+"THEOPHILE Lucie",
+"TREZIL Roodeline"
+];
+
+/* AFFICHAGE DES NOMS */
+
+const track = document.getElementById("studentsTrack");
+
+function afficherNoms(){
+
+    const liste = [...students, ...students];
+
+    liste.forEach((nom,index)=>{
+
+        const ligne = document.createElement("div");
+        ligne.className = "student";
+
+        const numero = document.createElement("span");
+        numero.className = "number";
+        numero.textContent = String(index % students.length + 1).padStart(2,"0");
+
+        const nomElement = document.createElement("span");
+        nomElement.className = "name";
+        nomElement.textContent = nom;
+
+        ligne.append(numero,nomElement);
+        track.appendChild(ligne);
+
+    });
+
+}
+
+afficherNoms();
+
+/* CHARGEMENT AUTOMATIQUE DES PHOTOS GITHUB */
+
 const OWNER = "Fawenships";
-const REPO = "kedassa";
+const REPO = "mes-souvenirs";
 const BRANCH = "main";
 
 const DURATION = 5000;
 
-const slideshow = document.getElementById("slideshow");
+const gallery = document.getElementById("gallery");
 const message = document.getElementById("message");
 const progress = document.getElementById("progress");
 
 let slides = [];
 let current = 0;
 
-async function chargerPhotos() {
+function chargerImage(photo){
 
-    try {
+    return new Promise(resolve=>{
+
+        const img = new Image();
+
+        img.onload = ()=>{
+
+            const slide = document.createElement("div");
+            slide.className = "slide";
+
+            slide.appendChild(img);
+
+            resolve(slide);
+
+        };
+
+        img.onerror = ()=>resolve(null);
+
+        img.src = photo.download_url;
+        img.alt = "Souvenir de la promotion Agronomie AUC";
+
+    });
+
+}
+
+async function chargerPhotos(){
+
+    try{
 
         const url =
         `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`;
 
         const response = await fetch(url);
 
-        if (!response.ok) {
-            throw new Error("Erreur de connexion à GitHub.");
+        if(!response.ok){
+            throw new Error("Dépôt GitHub inaccessible");
         }
 
         const fichiers = await response.json();
 
         const photos = fichiers
-            .filter(fichier =>
-                fichier.type === "file" &&
-                /\.(jpg|jpeg|png|webp)$/i.test(fichier.name)
+            .filter(f =>
+                f.type === "file" &&
+                /\.(jpg|jpeg|png|webp)$/i.test(f.name)
             )
-            .sort((a, b) =>
-                a.name.localeCompare(b.name, undefined, {
-                    numeric: true
-                })
+            .sort((a,b)=>
+                a.name.localeCompare(b.name,undefined,{numeric:true})
             );
 
-        if (photos.length === 0) {
-            message.textContent =
-            "Aucune photographie trouvée dans le dépôt.";
+        if(photos.length===0){
+            message.textContent="Aucune photographie trouvée.";
             return;
         }
 
         const resultats = await Promise.all(
-            photos.map(photo => chargerImage(photo))
+            photos.map(chargerImage)
         );
 
         slides = resultats.filter(Boolean);
 
-        if (slides.length === 0) {
-            message.textContent =
-            "Les photographies n'ont pas pu être chargées.";
+        if(slides.length===0){
+            message.textContent="Impossible de charger les photographies.";
             return;
         }
 
-        slides.forEach(slide => {
-            slideshow.insertBefore(slide, progress);
+        slides.forEach(slide=>{
+            gallery.insertBefore(slide,progress);
         });
 
         message.remove();
 
         slides[0].classList.add("active");
 
-        if (slides.length > 1) {
+        if(slides.length>1){
             demarrerDiaporama();
         }
 
-    } catch (error) {
+    }catch(error){
 
         console.error(error);
 
-        message.textContent =
-        "Impossible de charger les photographies. Vérifie ta connexion.";
+        message.textContent=
+        "Erreur de chargement. Vérifie le dépôt GitHub.";
+
     }
+
 }
 
-function chargerImage(photo) {
+/* DÉFILEMENT DES PHOTOGRAPHIES */
 
-    return new Promise(resolve => {
+function demarrerDiaporama(){
 
-        const slide = document.createElement("div");
-        slide.className = "slide";
-
-        const img = document.createElement("img");
-
-        img.src = photo.download_url;
-        img.alt = "Souvenir de la promotion Agronomie AUC";
-
-        img.onload = () => resolve(slide);
-        img.onerror = () => resolve(null);
-
-        slide.appendChild(img);
-
-    });
-}
-
-function demarrerDiaporama() {
-
-    setInterval(() => {
+    setInterval(()=>{
 
         slides[current].classList.remove("active");
 
-        current = (current + 1) % slides.length;
+        current=(current+1)%slides.length;
 
         slides[current].classList.add("active");
 
-        progress.style.transition = "none";
-        progress.style.width = "0";
+        progress.style.transition="none";
+        progress.style.width="0";
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(()=>{
 
-            requestAnimationFrame(() => {
+            requestAnimationFrame(()=>{
 
-                progress.style.transition =
+                progress.style.transition=
                 `width ${DURATION}ms linear`;
 
-                progress.style.width = "100%";
+                progress.style.width="100%";
 
             });
 
         });
 
-    }, DURATION);
+    },DURATION);
 
-    requestAnimationFrame(() => {
+    requestAnimationFrame(()=>{
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(()=>{
 
-            progress.style.transition =
+            progress.style.transition=
             `width ${DURATION}ms linear`;
 
-            progress.style.width = "100%";
+            progress.style.width="100%";
 
         });
 
     });
+
 }
 
 chargerPhotos();
@@ -233,3 +508,4 @@ chargerPhotos();
 
 </body>
 </html>
+```
