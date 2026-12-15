@@ -6,7 +6,13 @@
 <meta name="theme-color" content="#24113f">
 
 <title>Mes Souvenirs | Agronomie AUC</title>
-<meta name="description" content="Les souvenirs de la promotion Agronomie de l'AUC.">
+
+<meta name="description" content="Découvrez les souvenirs, les photographies et les personnalités de notre parcours universitaire à l'AUC. Une mémoire à retrouver au fil des années.">
+
+<meta name="author" content="Fawenbert Régis">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://fawenships.github.io/souvenirs/">
 
 <style>
 :root{
@@ -19,15 +25,23 @@
     --border:#e9e7ef;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html{
+    scroll-behavior:smooth;
+}
 
 body{
     font-family:Arial,sans-serif;
     background:var(--background);
     color:var(--text);
 }
+
+/* HEADER */
 
 header{
     background:white;
@@ -72,6 +86,8 @@ nav{
     color:var(--secondary);
     font-weight:bold;
 }
+
+/* HERO */
 
 .hero{
     background:white;
@@ -133,14 +149,20 @@ nav{
     color:white;
 }
 
-.btn-primary:hover{background:var(--secondary)}
+.btn-primary:hover{
+    background:var(--secondary);
+}
 
 .btn-outline{
     border:1px solid var(--primary);
     color:var(--primary);
 }
 
-.btn-outline:hover{background:#f1edf8}
+.btn-outline:hover{
+    background:#f1edf8;
+}
+
+/* CONTAINER */
 
 .container{
     max-width:1150px;
@@ -164,6 +186,8 @@ nav{
     font-size:14px;
     line-height:1.8;
 }
+
+/* CARDS */
 
 .cards{
     display:grid;
@@ -210,6 +234,8 @@ nav{
     font-size:14px;
     font-weight:bold;
 }
+
+/* GALLERY */
 
 .gallery{
     background:white;
@@ -279,9 +305,13 @@ nav{
     font-size:14px;
 }
 
-.slide-controls button:hover{background:var(--secondary)}
+.slide-controls button:hover{
+    background:var(--secondary);
+}
 
-.slide-controls .play{background:var(--blue)}
+.slide-controls .play{
+    background:var(--blue);
+}
 
 .gallery-link{
     display:inline-block;
@@ -291,6 +321,8 @@ nav{
     font-size:14px;
     font-weight:bold;
 }
+
+/* HISTORY */
 
 .history{
     max-width:800px;
@@ -302,6 +334,7 @@ nav{
 .history h2{
     color:var(--primary);
     font-size:29px;
+    line-height:1.4;
     margin-bottom:20px;
 }
 
@@ -309,7 +342,22 @@ nav{
     color:var(--muted);
     font-size:15px;
     line-height:2;
+    margin-bottom:20px;
 }
+
+.history-link{
+    display:inline-block;
+    color:var(--secondary);
+    font-weight:bold;
+    text-decoration:none;
+    margin:10px 0 20px;
+}
+
+.history-link:hover{
+    text-decoration:underline;
+}
+
+/* FOOTER */
 
 footer{
     background:var(--primary);
@@ -329,13 +377,31 @@ footer .copyright{
     font-size:12px;
 }
 
+footer a{
+    color:white;
+    text-decoration:underline;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
 @media(max-width:850px){
-    .cards{grid-template-columns:repeat(2,1fr)}
-    .hero h1{font-size:40px}
-    .slideshow{height:420px}
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .slideshow{
+        height:420px;
+    }
 }
 
 @media(max-width:600px){
+
     nav{
         flex-direction:column;
         gap:18px;
@@ -346,38 +412,71 @@ footer .copyright{
         gap:15px;
     }
 
-    .nav-links a{font-size:12px}
+    .nav-links a{
+        font-size:12px;
+    }
 
-    .hero{padding:70px 20px}
+    .hero{
+        padding:70px 20px;
+    }
 
-    .hero h1{font-size:32px}
+    .hero h1{
+        font-size:32px;
+    }
 
-    .hero p{font-size:14px}
+    .hero p{
+        font-size:14px;
+    }
 
-    .cards{grid-template-columns:1fr}
+    .cards{
+        grid-template-columns:1fr;
+    }
 
-    .slideshow{height:300px}
+    .slideshow{
+        height:300px;
+    }
+
+    .history h2{
+        font-size:24px;
+    }
+
+    .history p{
+        font-size:14px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
 <nav>
+
     <div class="logo">MES SOUVENIRS</div>
 
     <div class="nav-links">
+
         <a href="index.html" class="active">Accueil</a>
+
         <a href="personnalites.html">Personnalités</a>
+
         <a href="galerie.html">Galerie</a>
+
     </div>
+
 </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
 
-    <div class="hero-label">AGRONOMIE — AUC — </div>
+    <div class="hero-label">
+        AGRONOMIE — AUC
+    </div>
 
     <h1>
         Une promotion,<br>
@@ -390,13 +489,14 @@ footer .copyright{
         Bienvenue dans notre espace de souvenirs.
 
         Un endroit consacré à notre parcours universitaire,
-        et des nouveaux amis.
+        à nos rencontres et aux nouveaux amis que nous avons rencontrés.
 
         Parce que certaines rencontres et certaines expériences
         méritent de rester dans nos mémoires.
     </p>
 
     <div class="buttons">
+
         <a href="personnalites.html" class="btn btn-primary">
             Découvrir nos personnalités
         </a>
@@ -404,63 +504,99 @@ footer .copyright{
         <a href="galerie.html" class="btn btn-outline">
             Voir nos souvenirs
         </a>
+
     </div>
 
 </section>
 
+<!-- NOTRE UNIVERS -->
+
 <main class="container">
 
     <div class="section-title">
+
         <h2>Notre univers</h2>
+
         <p>
             Découvrez les personnes et les moments
             qui composent notre aventure universitaire.
         </p>
+
     </div>
 
     <div class="cards">
 
         <article class="card">
-            <div class="card-number">01 — ÉTUDIANTS</div>
+
+            <div class="card-number">
+                01 — ÉTUDIANTS
+            </div>
+
             <h3>Nos étudiants</h3>
+
             <p>
-                Découvrez les 41 étudiants qui composent
-                notre promotion AG II.
+                Découvrez les étudiants qui composent
+                notre promotion et les visages de notre parcours.
             </p>
-            <a href="personnalites.html">Découvrir les étudiants →</a>
+
+            <a href="personnalites.html">
+                Découvrir les étudiants →
+            </a>
+
         </article>
 
         <article class="card">
-            <div class="card-number">02 — PERSONNALITÉS</div>
+
+            <div class="card-number">
+                02 — PERSONNALITÉS
+            </div>
+
             <h3>Nos personnalités</h3>
+
             <p>
                 Des caractères différents, des habitudes,
                 des qualités et des comportements qui rendent
                 chacun unique.
             </p>
-            <a href="personnalites.html">Découvrir les portraits →</a>
+
+            <a href="personnalites.html">
+                Découvrir les portraits →
+            </a>
+
         </article>
 
         <article class="card">
-            <div class="card-number">03 — PHOTOGRAPHIES</div>
+
+            <div class="card-number">
+                03 — PHOTOGRAPHIES
+            </div>
+
             <h3>Notre galerie</h3>
+
             <p>
                 Retrouvez les photographies de notre parcours,
                 les moments partagés et les souvenirs
                 de notre promotion.
             </p>
-            <a href="galerie.html">Explorer la galerie →</a>
+
+            <a href="galerie.html">
+                Explorer la galerie →
+            </a>
+
         </article>
 
     </div>
 
 </main>
 
+<!-- GALERIE -->
+
 <section class="gallery">
 
     <div class="gallery-inner">
 
         <h2>Nos souvenirs en images</h2>
+
         <div class="divider"></div>
 
         <p class="gallery-description">
@@ -469,20 +605,40 @@ footer .copyright{
         </p>
 
         <div class="slideshow">
-            <img id="slide" src="" alt="Souvenir de la promotion AG II">
+
+            <img
+                id="slide"
+                src=""
+                alt="Souvenir de notre promotion"
+            >
+
         </div>
 
         <div class="photo-counter">
+
             Photo <span id="currentPhoto">0</span>
             sur <span id="totalPhotos">0</span>
+
         </div>
 
         <div class="slide-controls">
-            <button onclick="previousSlide()">Précédent</button>
-            <button class="play" id="playButton" onclick="toggleSlideshow()">
+
+            <button onclick="previousSlide()">
+                Précédent
+            </button>
+
+            <button
+                class="play"
+                id="playButton"
+                onclick="toggleSlideshow()"
+            >
                 Pause
             </button>
-            <button onclick="nextSlide()">Suivant</button>
+
+            <button onclick="nextSlide()">
+                Suivant
+            </button>
+
         </div>
 
         <a href="galerie.html" class="gallery-link">
@@ -493,219 +649,421 @@ footer .copyright{
 
 </section>
 
+<!-- HISTOIRE ET SOUVENIRS -->
+
 <section class="history">
 
-    <h2>Une aventure commune</h2>
+    <h2>Un jour, nous reviendrons ici…</h2>
+
     <div class="divider"></div>
 
     <p>
-        # RENDEZ-VOUS DANS 5 ANS…
+        Il y a des périodes dans la vie que l'on ne peut pas
+        recommencer, mais que l'on peut garder en mémoire.
+    </p>
 
- # UN JOUR, NOUS REVIENDRONS ICI…
+    <p>
+        Notre passage à l'AUC fait partie de ces moments.
+        Nous avons partagé des journées, des apprentissages,
+        des expériences, des difficultés et des instants qui,
+        avec le temps, prendront encore plus de valeur.
+    </p>
 
-Il y a des périodes dans la vie que l'on ne peut pas recommencer, mais que l'on peut garder en mémoire.
+    <p>
+        Aujourd'hui, ces souvenirs sont réunis ici.
+        Ce site est une trace de notre histoire, un témoignage
+        de notre passage et une manière de préserver ce que
+        le temps ne doit pas effacer.
+    </p>
 
-Notre passage à l'AUC fait partie de ces moments. Nous avons partagé des journées, des apprentissages, des expériences, des difficultés et des instants qui, avec le temps, prendront encore plus de valeur.
+    <h2 style="margin-top:45px;">
+        Comment retrouver cet espace plus tard ?
+    </h2>
 
-Aujourd'hui, ces souvenirs sont réunis ici. Ce site est une trace de notre histoire, un témoignage de notre passage et une manière de préserver ce que le temps ne doit pas effacer.
+    <p>
+        Pour revenir sur cette plateforme dans cinq, dix ou
+        quinze ans, recherchez « Mes Souvenirs – Agronomie AUC »
+        sur Google.
+    </p>
 
-## COMMENT RETROUVER CET ESPACE PLUS TARD ?
+    <p>
+        Vous pouvez également retrouver le projet à travers
+        le portfolio de son créateur, Fawenbert Régis.
+    </p>
 
-Même si les années passent, voici le chemin pour revenir :
+    <a
+        href="https://fawenships.github.io/souvenirs/"
+        class="history-link"
+    >
+        Accéder à notre espace de souvenirs →
+    </a>
 
-**1. Rechercher le nom du projet**
+    <p>
+        Pensez à conserver cette adresse et à la partager
+        avec vos anciens camarades.
+    </p>
 
-Sur Google, recherchez :
-« Mes Souvenirs – Agronomie AUC ».
+    <h2 style="margin-top:45px;">
+        Rendez-vous en 2031
+    </h2>
 
-**2. Retrouver le créateur**
+    <p>
+        À vous qui ouvrirez cette page dans cinq ans…
+    </p>
 
-Recherchez « Fawenbert Régis » ou consultez son portfolio, où ce projet est présenté.
+    <p>
+        Prenez le temps de regarder ces images.
+        Peut-être reconnaîtrez-vous des camarades que vous
+        n'avez pas revus depuis longtemps.
+        Peut-être retrouverez-vous des moments que vous
+        aviez presque oubliés.
+    </p>
 
-**3. Utiliser notre adresse officielle**
+    <p>
+        Les années auront certainement changé beaucoup de choses.
+        Nos chemins auront pris différentes directions,
+        mais nous aurons toujours cette histoire en commun.
+    </p>
 
-https://fawenships.github.io/souvenirs/
+    <p>
+        Ce site est notre petite capsule de souvenirs.
+        Il ne prétend pas raconter toute notre histoire,
+        mais il en conserve quelques pages précieuses.
+    </p>
 
-Pensez à conserver cette adresse et à la partager avec les autres étudiants.
+    <p style="margin-top:30px;color:var(--primary);font-weight:bold;">
 
-## RENDEZ-VOUS EN 2031
+        Un jour, nous étions réunis à l'AUC.
+        Aujourd'hui, nous gardons une trace de ce passage.
+        Demain, nous pourrons revenir la découvrir.
 
-À vous qui ouvrirez cette page dans cinq ans…
+    </p>
 
-Prenez le temps de regarder ces images. Peut-être reconnaîtrez-vous des camarades que vous n'avez pas revus depuis longtemps. Peut-être retrouverez-vous des moments que vous aviez presque oubliés.
+    <p style="margin-top:20px;font-style:italic;">
 
-Les années auront certainement changé beaucoup de choses. Nos chemins auront pris différentes directions, mais nous aurons toujours cette histoire en commun.
+        Les années passent. Les chemins changent.
+        Les souvenirs restent.
 
-Ce site est notre petite capsule de souvenirs. Il ne prétend pas raconter toute notre histoire, mais il en conserve quelques pages précieuses.
+    </p>
 
-**Un jour, nous étions réunis à l'AUC. Aujourd'hui, nous gardons une trace de ce passage. Demain, nous pourrons revenir la découvrir.**
-
-*Les années passent. Les chemins changent. Les souvenirs restent.*
-
-Créé par Fawenbert Régis. nous conduira, n'oublions jamais d'où nous venue
+    <p style="margin-top:25px;">
+        Créé par Fawenbert Régis.
     </p>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    <p>MES SOUVENIRS — RENDEZ-VOUS DANS 5 ANS…</p>
-    <p class="copyright">
-        ING Fawenbert Regis.
+
+    <p>
+        MES SOUVENIRS — RENDEZ-VOUS DANS 5 ANS…
     </p>
 
-<p style="margin-top:15px;">
-    <a href="https://fawenships.github.io/porfolio/"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="color:white; text-decoration:underline; font-size:13px;">
-        Portfolio
-    </a>
-</p>
+    <p class="copyright">
+        Créé par Fawenbert Régis.
+    </p>
+
+    <p style="margin-top:15px;">
+
+        <a
+            href="https://fawenships.github.io/porfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Portfolio
+        </a>
+
+    </p>
 
 </footer>
-</footer>
+
+<!-- JAVASCRIPT -->
 
 <script>
+
 let photos = [];
 let currentSlide = 0;
 let playing = true;
 let timer = null;
 
 const slide = document.getElementById("slide");
-const currentPhoto = document.getElementById("currentPhoto");
-const totalPhotos = document.getElementById("totalPhotos");
-const playButton = document.getElementById("playButton");
+
+const currentPhoto =
+    document.getElementById("currentPhoto");
+
+const totalPhotos =
+    document.getElementById("totalPhotos");
+
+const playButton =
+    document.getElementById("playButton");
+
+
+/* CHEMINS DES PHOTOGRAPHIES */
 
 function getPhotoPaths(filename){
+
     filename = String(filename).trim();
 
-    if(filename.startsWith("http://") || filename.startsWith("https://")){
+    if(
+        filename.startsWith("http://") ||
+        filename.startsWith("https://")
+    ){
         return [filename];
     }
 
     if(filename.startsWith("images/")){
-        return [filename, filename.substring(7)];
+
+        return [
+            filename,
+            filename.substring(7)
+        ];
+
     }
 
-    return [filename, "images/" + filename];
+    return [
+        filename,
+        "images/" + filename
+    ];
+
 }
 
+
+/* CHARGER UNE PHOTOGRAPHIE */
+
 function loadSlideImage(filename){
+
     const paths = getPhotoPaths(filename);
+
     let attempt = 0;
 
     function tryPath(){
+
         const image = new Image();
 
         image.onload = function(){
+
             slide.src = image.src;
-            slide.alt = "Souvenir de la promotion AG II";
+
+            slide.alt =
+                "Souvenir de notre promotion";
+
             slide.style.opacity = "1";
+
         };
 
         image.onerror = function(){
+
             attempt++;
 
             if(attempt < paths.length){
+
                 tryPath();
+
             }else{
+
                 slide.removeAttribute("src");
-                slide.alt = "Photographie indisponible";
-                console.error("Photo introuvable :", filename);
+
+                slide.alt =
+                    "Photographie indisponible";
+
+                console.error(
+                    "Photo introuvable :",
+                    filename
+                );
+
             }
+
         };
 
         image.src = paths[attempt];
+
     }
 
     slide.style.opacity = "0";
+
     tryPath();
+
 }
 
+
+/* CHARGEMENT DES PHOTOS */
+
 async function loadPhotos(){
+
     try{
-        const response = await fetch("./photos.json");
+
+        const response =
+            await fetch("./photos.json");
 
         if(!response.ok){
-            throw new Error("Impossible de charger photos.json");
+
+            throw new Error(
+                "Impossible de charger photos.json"
+            );
+
         }
 
         const data = await response.json();
 
-        photos = Array.isArray(data) ? data : data.photos;
+        photos = Array.isArray(data)
+            ? data
+            : data.photos;
 
-        if(!Array.isArray(photos) || photos.length === 0){
-            throw new Error("Aucune photographie trouvée.");
+        if(
+            !Array.isArray(photos) ||
+            photos.length === 0
+        ){
+
+            throw new Error(
+                "Aucune photographie trouvée."
+            );
+
         }
 
-        totalPhotos.textContent = photos.length;
+        totalPhotos.textContent =
+            photos.length;
 
         showSlide();
+
         startSlideshow();
 
     }catch(error){
+
         console.error(error);
 
-        document.querySelector(".gallery-description").textContent =
+        document.querySelector(
+            ".gallery-description"
+        ).textContent =
             "Impossible de charger les photographies. Vérifiez photos.json.";
 
-        playButton.textContent = "Indisponible";
+        playButton.textContent =
+            "Indisponible";
+
         playButton.disabled = true;
+
     }
+
 }
 
+
+/* AFFICHER UNE PHOTO */
+
 function showSlide(){
+
     if(!photos.length) return;
 
     const photo = photos[currentSlide];
 
-    const filename = typeof photo === "string"
+    const filename =
+        typeof photo === "string"
         ? photo
-        : photo.src || photo.url || photo.filename || photo.name;
+        : photo.src ||
+          photo.url ||
+          photo.filename ||
+          photo.name;
+
+    if(!filename){
+
+        console.error(
+            "Nom de photographie invalide."
+        );
+
+        return;
+
+    }
 
     loadSlideImage(filename);
-    currentPhoto.textContent = currentSlide + 1;
+
+    currentPhoto.textContent =
+        currentSlide + 1;
+
 }
+
+
+/* PHOTO SUIVANTE */
 
 function nextSlide(){
+
     if(!photos.length) return;
 
-    currentSlide = (currentSlide + 1) % photos.length;
+    currentSlide =
+        (currentSlide + 1) % photos.length;
+
     showSlide();
+
 }
+
+
+/* PHOTO PRECEDENTE */
 
 function previousSlide(){
+
     if(!photos.length) return;
 
-    currentSlide = (currentSlide - 1 + photos.length) % photos.length;
+    currentSlide =
+        (currentSlide - 1 + photos.length)
+        % photos.length;
+
     showSlide();
+
 }
 
+
+/* DEMARRER LE DIAPORAMA */
+
 function startSlideshow(){
+
     clearInterval(timer);
 
     playing = true;
-    playButton.textContent = "Pause";
 
-    timer = setInterval(nextSlide, 1000);
+    playButton.textContent =
+        "Pause";
+
+    timer = setInterval(
+        nextSlide,
+        3000
+    );
+
 }
 
+
+/* ARRETER LE DIAPORAMA */
+
 function stopSlideshow(){
+
     clearInterval(timer);
 
     playing = false;
-    playButton.textContent = "Lecture";
+
+    playButton.textContent =
+        "Lecture";
+
 }
+
+
+/* PAUSE / LECTURE */
 
 function toggleSlideshow(){
+
     if(playing){
+
         stopSlideshow();
+
     }else{
+
         startSlideshow();
+
     }
+
 }
 
+
+/* INITIALISATION */
+
 loadPhotos();
+
 </script>
 
 </body>
